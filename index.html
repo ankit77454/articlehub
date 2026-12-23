@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem("ah-theme");
+    if (t !== "dark" && t !== "light"){
+      t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  }catch(e){}
+})();
+</script>
 <link rel="icon" href="data:,">
 <title>ArticleHub — Discover Ideas, Explore Knowledge</title>
 <meta name="description" content="ArticleHub: cricket, technology, travel, fitness, Bollywood aur motivation par Hindi aur English mein articles.">
@@ -16,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Public+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --bg:#faf6ee; --surface:#fffdf8; --surface-alt:#f3ecdd;
   --text:#1c1917; --dim:#6f6558; --border:#e6dcc8;
   --accent:#1f4d3a; --on-accent:#ffffff;
@@ -25,17 +36,19 @@
   --serif:"Playfair Display","Noto Serif Devanagari",Georgia,"Times New Roman",serif;
   --sans:"Public Sans","Noto Sans Devanagari",system-ui,-apple-system,sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#161310; --surface:#201b16; --surface-alt:#2a231b;
-    --text:#f2ead9; --dim:#b3a68f; --border:#3a3226;
-    --accent:#7fc8a9; --on-accent:#0e241a;
-    --ink-btn:#f2ead9; --on-ink-btn:#171412;
-  }
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14110d; --surface:#221c15; --surface-alt:#2d251b;
+  --text:#f4ecdb; --dim:#bcae94; --border:#443a2c;
+  --accent:#86d2b2; --on-accent:#0e241a;
+  --ink-btn:#f4ecdb; --on-ink-btn:#171412;
 }
+:root[data-theme="dark"] .card:hover{box-shadow:0 14px 30px rgba(0,0,0,.45)}
+:root[data-theme="dark"] .comment .c-del,
+:root[data-theme="dark"] .owner-btn.danger{color:#f0937f}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{background:var(--bg);color:var(--text);transition:background-color .25s ease,color .25s ease;font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer;min-height:36px}
@@ -51,6 +64,9 @@ nav.main a.active{border-bottom-color:var(--text);font-weight:600}
 .header-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
 .icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:var(--text)}
 .icon-btn svg{width:18px;height:18px}
+.theme-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:0 15px;font-weight:600;font-size:.9rem;min-height:40px;white-space:nowrap}
+.theme-btn svg{width:17px;height:17px;flex:none}
+.theme-btn #themeIcon{display:grid;place-items:center}
 .lang-switch{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface)}
 .lang-switch button{border:0;background:transparent;color:var(--dim);font-weight:600;font-size:.9rem;padding:0 14px;min-height:40px}
 .lang-switch button.on{background:var(--ink-btn);color:var(--on-ink-btn)}
@@ -139,7 +155,7 @@ nav.main a.active{border-bottom-color:var(--text);font-weight:600}
 .device-note{text-align:center;color:var(--dim);font-size:.86rem;margin-top:16px;line-height:1.5}
 .auth-error{display:none;background:#fbe9e7;color:#8c2b1d;border-radius:12px;padding:11px 14px;font-size:.92rem;font-weight:600;margin-bottom:14px}
 .auth-error.show{display:block}
-@media (prefers-color-scheme:dark){.auth-error{background:#3d211b;color:#f3b8a8}}
+:root[data-theme="dark"] .auth-error{background:#3d211b;color:#f3b8a8}
 .comments{margin-top:34px}
 .comments h2{font-family:var(--serif);font-size:1.55rem;margin-bottom:16px}
 .comment{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 18px;margin-bottom:12px}
@@ -175,6 +191,14 @@ nav.main a.active{border-bottom-color:var(--text);font-weight:600}
 .footer-owner{background:none;border:0;color:var(--dim);font-weight:600;padding:6px 0;font-size:1rem;text-align:left}
 .footer-owner:hover{color:var(--text)}
 
+.contact-section{margin-top:64px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:30px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px}
+.contact-section h2{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin-bottom:6px}
+.contact-section p{color:var(--dim);max-width:30rem}
+.contact-mail{display:inline-flex;align-items:center;gap:10px;background:var(--ink-btn);color:var(--on-ink-btn);text-decoration:none;font-weight:700;border-radius:999px;padding:14px 24px;overflow-wrap:anywhere}
+.contact-mail svg{width:18px;height:18px;flex:none}
+.footer-email{margin-top:14px}
+.footer-email a{color:var(--accent);font-weight:700;text-decoration:none;overflow-wrap:anywhere;padding:6px 0;display:inline-block}
+.footer-email a:hover{text-decoration:underline}
 footer{border-top:1px solid var(--border);margin-top:64px;padding:44px 0 40px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
 footer .logo{font-size:1.6rem}
@@ -206,10 +230,13 @@ footer li a:hover{color:var(--text)}
   .logo svg{width:22px;height:22px}
   .header-in{gap:9px}
   .lang-switch button{padding:0 10px}
+  .theme-btn{padding:0 11px;font-size:.85rem}
+  .contact-section{padding:24px 20px}
+  .contact-mail{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .card,.toast{transition:none}
+  .card,.toast,body{transition:none}
 }
 </style>
 </head>
@@ -226,6 +253,9 @@ footer li a:hover{color:var(--text)}
       <div class="header-actions">
         <button class="icon-btn" id="searchToggle" aria-label="Search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        </button>
+        <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true"></span><span id="themeLabel"></span>
         </button>
         <div class="lang-switch" role="group" aria-label="Language">
           <button id="langHi" type="button">हिंदी</button>
@@ -277,6 +307,19 @@ footer li a:hover{color:var(--text)}
   <section class="owner-view" id="ownerView"></section>
 </main>
 
+<section class="wrap" id="contact" aria-labelledby="contactTitle">
+  <div class="contact-section">
+    <div>
+      <h2 id="contactTitle"></h2>
+      <p id="contactText"></p>
+    </div>
+    <a class="contact-mail" href="mailto:ac4955917@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      ac4955917@gmail.com
+    </a>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="footer-grid">
@@ -286,6 +329,7 @@ footer li a:hover{color:var(--text)}
           ArticleHub
         </span>
         <p class="tagline" id="footerTagline"></p>
+        <p class="footer-email"><a href="mailto:ac4955917@gmail.com">ac4955917@gmail.com</a></p>
       </div>
       <div>
         <h4 id="footerCatTitle"></h4>
@@ -371,6 +415,9 @@ var STR = {
   hi:{
     nav:["होम","आर्टिकल","श्रेणियाँ","हमारे बारे में","संपर्क"],
     subscribe:"सब्सक्राइब",
+    themeDark:"डार्क मोड", themeLight:"लाइट मोड",
+    contactTitle:"संपर्क करें",
+    contactText:"सवाल, सुझाव या article के लिए हमें ईमेल करें।",
     searchPh:"आर्टिकल खोजें… जैसे: रोहित, कश्मीर, बैटरी",
     heroTitle:"विचार खोजें,<br>ज्ञान तलाशें",
     heroSub:"जिज्ञासु मन के लिए एक जगह — हमारे चुने हुए आर्टिकल पढ़ें, सीखें और आगे बढ़ें।",
@@ -435,6 +482,9 @@ var STR = {
   en:{
     nav:["Home","Articles","Categories","About","Contact"],
     subscribe:"Subscribe",
+    themeDark:"Dark mode", themeLight:"Light mode",
+    contactTitle:"Contact Us",
+    contactText:"Email us with questions, suggestions or article ideas.",
     searchPh:"Search articles… e.g. Rohit, Kashmir, battery",
     heroTitle:"Discover Ideas,<br>Explore Knowledge",
     heroSub:"A place for curious minds — read, learn and grow with our handpicked articles.",
@@ -991,6 +1041,9 @@ var ARTICLES = [
     $("latestTitle").textContent = s.latest;
     $("viewAll").textContent = s.viewAll;
     $("relatedTitle").textContent = s.related;
+    $("contactTitle").textContent = s.contactTitle;
+    $("contactText").textContent = s.contactText;
+    renderTheme();
     $("footerTagline").textContent = s.footerTagline;
     $("footerCatTitle").textContent = s.footerCats;
     $("footerLinksTitle").textContent = s.footerLinks;
@@ -1013,7 +1066,10 @@ var ARTICLES = [
         var idx = this.getAttribute("data-nav");
         if (idx === "1" || idx === "2"){
           ev.preventDefault(); goHome(); scrollToLatest();
-        } else if (idx === "3" || idx === "4"){
+        } else if (idx === "4"){
+          ev.preventDefault(); goHome();
+          $("contact").scrollIntoView({behavior: "smooth"});
+        } else if (idx === "3"){
           ev.preventDefault(); goHome();
           window.scrollTo({top: document.body.scrollHeight, behavior: "smooth"});
         } else {
@@ -1435,6 +1491,39 @@ var ARTICLES = [
         if (ARTICLES[i].id === currentId){ renderArticle(ARTICLES[i]); break; }
       }
     }
+  }
+
+  var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  function currentTheme(){
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+  function renderTheme(){
+    var dark = currentTheme() === "dark";
+    var label = dark ? STR[lang].themeLight : STR[lang].themeDark;
+    $("themeIcon").innerHTML = dark ? SUN_SVG : MOON_SVG;
+    $("themeLabel").textContent = label;
+    $("themeToggle").setAttribute("aria-label", label);
+    $("themeToggle").setAttribute("aria-pressed", dark ? "true" : "false");
+    $("themeToggle").title = label;
+  }
+  $("themeToggle").addEventListener("click", function(){
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("ah-theme", next); } catch(e){}
+    renderTheme();
+  });
+  if (window.matchMedia){
+    var themeMq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onSystemTheme = function(ev){
+      var saved = null;
+      try { saved = localStorage.getItem("ah-theme"); } catch(e){}
+      if (saved === "dark" || saved === "light") return;
+      document.documentElement.setAttribute("data-theme", ev.matches ? "dark" : "light");
+      renderTheme();
+    };
+    if (themeMq.addEventListener) themeMq.addEventListener("change", onSystemTheme);
+    else if (themeMq.addListener) themeMq.addListener(onSystemTheme);
   }
 
   $("langHi").addEventListener("click", function(){ setLang("hi"); });
