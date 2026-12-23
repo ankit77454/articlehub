@@ -117,6 +117,64 @@ nav.main a.active{border-bottom-color:var(--text);font-weight:600}
 .modal .go{display:inline-block;background:var(--ink-btn);color:var(--on-ink-btn);text-decoration:none;font-weight:700;border-radius:999px;padding:13px 28px}
 .modal .close{display:block;margin:14px auto 0;background:none;border:0;color:var(--dim);font-weight:600;padding:8px 16px}
 
+.auth-area{display:flex;align-items:center;gap:8px}
+.login-btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:0 20px;font-weight:700;font-size:.95rem;min-height:42px}
+.user-chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:0 14px;min-height:42px;font-weight:700;max-width:170px}
+.user-chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-chip .avatar{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:.85rem;flex:none}
+.logout-btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:0 14px;font-weight:600;min-height:42px}
+.note-strip .strip-login{background:var(--ink-btn);color:var(--on-ink-btn);border:0;border-radius:999px;padding:0 18px;font-weight:700;min-height:38px}
+.modal{text-align:left;max-height:92vh;overflow:auto}
+.modal h3{text-align:center}
+.modal .sub{text-align:center;color:var(--dim);margin-bottom:18px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-alt);border:1px solid var(--border);border-radius:999px;padding:4px;margin-bottom:20px}
+.auth-tabs button{border:0;background:transparent;color:var(--dim);font-weight:700;border-radius:999px;min-height:42px;font-size:.98rem}
+.auth-tabs button.on{background:var(--ink-btn);color:var(--on-ink-btn)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;font-family:inherit;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--accent)}
+.auth-submit{width:100%;background:var(--ink-btn);color:var(--on-ink-btn);border:0;border-radius:999px;font-weight:700;font-size:1rem;min-height:50px;margin-top:4px}
+.guest-btn{width:100%;background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;font-weight:700;font-size:1rem;min-height:50px;margin-top:10px}
+.device-note{text-align:center;color:var(--dim);font-size:.86rem;margin-top:16px;line-height:1.5}
+.auth-error{display:none;background:#fbe9e7;color:#8c2b1d;border-radius:12px;padding:11px 14px;font-size:.92rem;font-weight:600;margin-bottom:14px}
+.auth-error.show{display:block}
+@media (prefers-color-scheme:dark){.auth-error{background:#3d211b;color:#f3b8a8}}
+.comments{margin-top:34px}
+.comments h2{font-family:var(--serif);font-size:1.55rem;margin-bottom:16px}
+.comment{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 18px;margin-bottom:12px}
+.comment .c-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:5px}
+.comment .c-name{font-weight:700}
+.comment .c-date{color:var(--dim);font-size:.84rem}
+.comment .c-del{margin-left:auto;background:none;border:0;color:#b23a2a;font-weight:700;padding:4px 8px;min-height:32px}
+.comment p{font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.no-comments{color:var(--dim);padding:8px 0 18px}
+.comment-form{margin-top:8px}
+.comment-form textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1rem;font-family:inherit;outline:none;resize:vertical;min-height:86px}
+.comment-form textarea:focus{border-color:var(--accent)}
+.comment-form button{margin-top:10px;background:var(--ink-btn);color:var(--on-ink-btn);border:0;border-radius:999px;padding:0 26px;font-weight:700;min-height:46px}
+.login-prompt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius);padding:15px 18px}
+.login-prompt button{background:var(--ink-btn);color:var(--on-ink-btn);border:0;border-radius:999px;padding:0 20px;font-weight:700;min-height:40px}
+.owner-view{max-width:920px;margin:0 auto;padding:34px 20px 10px}
+.owner-view h1{font-family:var(--serif);font-size:clamp(1.9rem,5vw,2.7rem);margin:12px 0 8px}
+.owner-view .owner-sub{color:var(--dim);margin-bottom:26px}
+.owner-view h2{font-family:var(--serif);font-size:1.45rem;margin:34px 0 14px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center}
+.stat-card .num{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1.1}
+.stat-card .lbl{color:var(--dim);font-size:.9rem;margin-top:4px}
+.owner-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:10px}
+.owner-row .grow{flex:1;min-width:180px}
+.owner-row .dim{color:var(--dim);font-size:.88rem}
+.owner-row .tag{font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface-alt);color:var(--dim)}
+.owner-row .tag.hidden-tag{background:#f6dcd6;color:#8c2b1d}
+.owner-btn{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:0 16px;font-weight:700;min-height:40px}
+.owner-btn.danger{color:#b23a2a}
+.owner-empty{color:var(--dim);padding:6px 0}
+.owner-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.footer-owner{background:none;border:0;color:var(--dim);font-weight:600;padding:6px 0;font-size:1rem;text-align:left}
+.footer-owner:hover{color:var(--text)}
+
 footer{border-top:1px solid var(--border);margin-top:64px;padding:44px 0 40px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
 footer .logo{font-size:1.6rem}
@@ -137,7 +195,13 @@ footer li a:hover{color:var(--text)}
   .grid{grid-template-columns:1fr}
   .related .grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
-  .subscribe-btn{padding:0 15px}
+  .header-in{flex-wrap:wrap}
+  .header-actions{flex-wrap:wrap;justify-content:flex-end}
+  .subscribe-btn{padding:0 14px;font-size:.88rem}
+  .login-btn{padding:0 15px}
+  .user-chip{max-width:118px;padding:0 10px}
+  .logout-btn{padding:0 10px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
   .logo{font-size:1.22rem}
   .logo svg{width:22px;height:22px}
   .header-in{gap:9px}
@@ -167,6 +231,7 @@ footer li a:hover{color:var(--text)}
           <button id="langHi" type="button">हिंदी</button>
           <button id="langEn" type="button">EN</button>
         </div>
+        <div class="auth-area" id="authArea"></div>
         <button class="subscribe-btn" id="subscribeBtn" type="button">Subscribe</button>
       </div>
     </div>
@@ -208,6 +273,10 @@ footer li a:hover{color:var(--text)}
   </section>
 </main>
 
+<main id="ownerWrap" hidden>
+  <section class="owner-view" id="ownerView"></section>
+</main>
+
 <footer>
   <div class="wrap">
     <div class="footer-grid">
@@ -227,6 +296,7 @@ footer li a:hover{color:var(--text)}
         <ul>
           <li><a href="https://muse.ai/s/articlehub-x0xm6y5ucvxt1xf/d9fKKWk-2RpGw3GvI9qXCP9S4pVndw8Q2UpimpkR75A" target="_blank" rel="noopener" id="footerRealLink"></a></li>
           <li><a href="https://ankit77454.github.io" target="_blank" rel="noopener">Ankit Travel Diaries</a></li>
+          <li><button type="button" class="footer-owner" id="ownerLoginBtn"></button></li>
         </ul>
       </div>
     </div>
@@ -237,12 +307,49 @@ footer li a:hover{color:var(--text)}
   </div>
 </footer>
 
-<div class="modal-bg" id="subscribeModal" role="dialog" aria-modal="true">
+<div class="modal-bg" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="modal">
-    <h3 id="modalTitle"></h3>
-    <p id="modalText"></p>
-    <a class="go" href="https://muse.ai/s/articlehub-x0xm6y5ucvxt1xf/d9fKKWk-2RpGw3GvI9qXCP9S4pVndw8Q2UpimpkR75A" target="_blank" rel="noopener" id="modalGo"></a>
-    <button class="close" id="modalClose" type="button"></button>
+    <h3 id="authTitle"></h3>
+    <p class="sub" id="authSub"></p>
+    <div class="auth-tabs" role="group">
+      <button type="button" id="tabLogin"></button>
+      <button type="button" id="tabSignup"></button>
+    </div>
+    <div class="auth-error" id="authError" role="alert"></div>
+    <form id="authForm" novalidate>
+      <div class="field" id="nameField">
+        <label for="authName" id="nameLabel"></label>
+        <input type="text" id="authName" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="authEmail" id="emailLabel"></label>
+        <input type="email" id="authEmail" autocomplete="email" inputmode="email">
+      </div>
+      <div class="field">
+        <label for="authPass" id="passLabel"></label>
+        <input type="password" id="authPass" autocomplete="current-password">
+      </div>
+      <button type="submit" class="auth-submit" id="authSubmit"></button>
+    </form>
+    <button type="button" class="guest-btn" id="guestBtn"></button>
+    <p class="device-note" id="deviceNote"></p>
+    <button class="close" id="authClose" type="button"></button>
+  </div>
+</div>
+
+<div class="modal-bg" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
+  <div class="modal">
+    <h3 id="ownerModalTitle"></h3>
+    <p class="sub" id="ownerModalSub"></p>
+    <div class="auth-error" id="ownerError" role="alert"></div>
+    <form id="ownerForm" novalidate>
+      <div class="field">
+        <label for="ownerPass" id="ownerPassLabel"></label>
+        <input type="password" id="ownerPass" autocomplete="current-password">
+      </div>
+      <button type="submit" class="auth-submit" id="ownerSubmit"></button>
+    </form>
+    <button class="close" id="ownerClose" type="button"></button>
   </div>
 </div>
 
@@ -268,8 +375,9 @@ var STR = {
     heroTitle:"विचार खोजें,<br>ज्ञान तलाशें",
     heroSub:"जिज्ञासु मन के लिए एक जगह — हमारे चुने हुए आर्टिकल पढ़ें, सीखें और आगे बढ़ें।",
     explore:"आर्टिकल देखें →",
-    note:"यह ArticleHub की पढ़ने वाली कॉपी है। Login और रोज़ नए articles के लिए असली ArticleHub देखें।",
-    noteLink:"असली ArticleHub खोलें →",
+    note:"रोज़ नए articles असली ArticleHub पर मिलते हैं। यहाँ login करके like, bookmark और comment करें।",
+    noteLink:"असली ArticleHub →",
+    noteLogin:"Login करें",
     latest:"ताज़ा आर्टिकल",
     viewAll:"सभी आर्टिकल देखें →",
     all:"सभी",
@@ -283,13 +391,46 @@ var STR = {
     related:"और पढ़ें",
     footerTagline:"जिज्ञासु मन के लिए — क्रिकेट, यात्रा, टेक्नोलॉजी और ज़िंदगी पर हिंदी और English में आर्टिकल।",
     footerCats:"श्रेणियाँ", footerLinks:"लिंक",
-    footerReal:"असली ArticleHub (Login + रोज़ नए आर्टिकल)",
+    footerReal:"असली ArticleHub (रोज़ नए आर्टिकल)",
     footerCopy:"© 2026 ArticleHub",
     footerMade:"Ankit द्वारा बनाया गया",
-    modalTitle:"रोज़ नए आर्टिकल पाएँ",
-    modalText:"Login, guest account और रोज़ सुबह नए articles असली ArticleHub पर मिलते हैं। वहाँ जाकर पढ़ना शुरू करें।",
-    modalGo:"असली ArticleHub खोलें →",
-    modalClose:"बंद करें"
+    login:"Login", signup:"Signup", logout:"Logout", guest:"Guest",
+    authTitle:"ArticleHub में आपका स्वागत है",
+    authSub:"Login करके articles को like, bookmark और comment करें।",
+    nameLabel:"नाम", namePh:"आपका नाम",
+    emailLabel:"Email", emailPh:"you@example.com",
+    passLabel:"Password", passPh:"कम से कम 6 अक्षर",
+    loginBtn:"Login करें", signupBtn:"Account बनाएँ",
+    guestBtn:"Guest के रूप में पढ़ें",
+    deviceNote:"ये account सिर्फ़ इस device पर save होता है। दूसरे phone पर यही account नहीं चलेगा।",
+    close:"बंद करें",
+    welcome:"स्वागत है, ", loggedOut:"Logout हो गया।",
+    guestMode:"Guest mode — बिना account के पढ़ें।",
+    accountCreated:"Account बन गया! स्वागत है, ",
+    loginFirst:"इसके लिए पहले login करें।",
+    errFill:"सभी जानकारी भरें।",
+    errEmail:"सही email डालें।",
+    errPass:"Password कम से कम 6 अक्षर का हो।",
+    errExists:"इस email से account पहले से है। Login करें।",
+    errWrong:"Email या password गलत है।",
+    errHash:"इस browser में सुरक्षित login उपलब्ध नहीं है।",
+    myBookmarks:"मेरे सेव किए",
+    comments:"Comments", commentPh:"अपनी राय लिखें…",
+    postComment:"Comment करें", noComments:"अभी कोई comment नहीं है। पहला comment आप करें!",
+    commentLogin:"Comment करने के लिए login करें।",
+    delete:"Delete", commentDeleted:"Comment delete हो गया।",
+    ownerLogin:"Owner Login", ownerPanel:"Owner Panel",
+    ownerModalSub:"Website का control सिर्फ़ owner के पास है।",
+    ownerPassLabel:"Owner password", ownerSubmit:"Panel खोलें",
+    ownerWrong:"Password गलत है।",
+    ownerSub:"इस device के users, comments और articles का control।",
+    statUsers:"Users", statComments:"Comments", statLikes:"Likes", statBookmarks:"Bookmarks",
+    ownerUsers:"इस device के users", ownerComments:"सभी comments", ownerArticles:"Articles",
+    noUsers:"अभी इस device पर कोई user account नहीं है।",
+    joined:"जुड़े", onArticle:"पर",
+    hide:"Hide करें", unhide:"Unhide करें", hiddenTag:"Hidden", visibleTag:"Visible",
+    ownerLogout:"Owner Logout", backHome:"← Website पर वापस",
+    articleHidden:"Article hide हो गया।", articleShown:"Article फिर दिखने लगा।"
   },
   en:{
     nav:["Home","Articles","Categories","About","Contact"],
@@ -298,8 +439,9 @@ var STR = {
     heroTitle:"Discover Ideas,<br>Explore Knowledge",
     heroSub:"A place for curious minds — read, learn and grow with our handpicked articles.",
     explore:"Explore Articles →",
-    note:"This is the reading copy of ArticleHub. For login and fresh articles every day, visit the real ArticleHub.",
-    noteLink:"Open the real ArticleHub →",
+    note:"Fresh articles every day live on the real ArticleHub. Login here to like, bookmark and comment.",
+    noteLink:"Real ArticleHub →",
+    noteLogin:"Login",
     latest:"Latest Articles",
     viewAll:"View All Articles →",
     all:"All",
@@ -313,13 +455,46 @@ var STR = {
     related:"Keep Reading",
     footerTagline:"For curious minds — articles on cricket, travel, technology and life, in Hindi and English.",
     footerCats:"Categories", footerLinks:"Links",
-    footerReal:"Real ArticleHub (Login + daily articles)",
+    footerReal:"Real ArticleHub (daily articles)",
     footerCopy:"© 2026 ArticleHub",
     footerMade:"Made by Ankit",
-    modalTitle:"Get fresh articles daily",
-    modalText:"Login, guest account and new articles every morning live on the real ArticleHub. Head there to start reading.",
-    modalGo:"Open the real ArticleHub →",
-    modalClose:"Close"
+    login:"Login", signup:"Signup", logout:"Logout", guest:"Guest",
+    authTitle:"Welcome to ArticleHub",
+    authSub:"Login to like, bookmark and comment on articles.",
+    nameLabel:"Name", namePh:"Your name",
+    emailLabel:"Email", emailPh:"you@example.com",
+    passLabel:"Password", passPh:"At least 6 characters",
+    loginBtn:"Login", signupBtn:"Create account",
+    guestBtn:"Read as Guest",
+    deviceNote:"This account is saved only on this device. It will not work on another phone.",
+    close:"Close",
+    welcome:"Welcome, ", loggedOut:"Logged out.",
+    guestMode:"Guest mode — read without an account.",
+    accountCreated:"Account created! Welcome, ",
+    loginFirst:"Please login first.",
+    errFill:"Please fill in everything.",
+    errEmail:"Enter a valid email.",
+    errPass:"Password must be at least 6 characters.",
+    errExists:"An account with this email already exists. Please login.",
+    errWrong:"Wrong email or password.",
+    errHash:"Secure login is not available in this browser.",
+    myBookmarks:"My Bookmarks",
+    comments:"Comments", commentPh:"Write your thoughts…",
+    postComment:"Post comment", noComments:"No comments yet. Be the first!",
+    commentLogin:"Login to comment.",
+    delete:"Delete", commentDeleted:"Comment deleted.",
+    ownerLogin:"Owner Login", ownerPanel:"Owner Panel",
+    ownerModalSub:"Website control stays with the owner only.",
+    ownerPassLabel:"Owner password", ownerSubmit:"Open panel",
+    ownerWrong:"Wrong password.",
+    ownerSub:"Control this device's users, comments and articles.",
+    statUsers:"Users", statComments:"Comments", statLikes:"Likes", statBookmarks:"Bookmarks",
+    ownerUsers:"Users on this device", ownerComments:"All comments", ownerArticles:"Articles",
+    noUsers:"No user accounts on this device yet.",
+    joined:"Joined", onArticle:"on",
+    hide:"Hide", unhide:"Unhide", hiddenTag:"Hidden", visibleTag:"Visible",
+    ownerLogout:"Owner Logout", backHome:"← Back to website",
+    articleHidden:"Article hidden.", articleShown:"Article is visible again."
   }
 };
 </script>
@@ -679,6 +854,78 @@ var ARTICLES = [
     toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
   }
 
+  var OWNER_HASH = "9ea24bdfc792ef252ff484f2b24691161f2e9bab99c4342bd7be366418332c44";
+  var authMode = "login";
+  function loadJSON(key, fallback){
+    try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
+    catch(e){ return fallback; }
+  }
+  function saveJSON(key, val){
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){}
+  }
+  function getUsers(){ return loadJSON("ah-users", []); }
+  function getSession(){ return loadJSON("ah-session", null); }
+  function currentUser(){
+    var sess = getSession();
+    if (!sess || !sess.email) return null;
+    var users = getUsers();
+    for (var i = 0; i < users.length; i++)
+      if (users[i].email === sess.email) return users[i];
+    return null;
+  }
+  function isGuest(){ var sess = getSession(); return !!(sess && sess.guest); }
+  function isOwner(){
+    try { return sessionStorage.getItem("ah-owner") === "1"; } catch(e){ return false; }
+  }
+  function userData(email){
+    var all = loadJSON("ah-user-data", {});
+    if (!all[email]) all[email] = {likes:[], bookmarks:[]};
+    return all;
+  }
+  function myData(){
+    var u = currentUser();
+    if (!u) return {likes:[], bookmarks:[]};
+    return userData(u.email)[u.email];
+  }
+  function saveMyData(data){
+    var u = currentUser(); if (!u) return;
+    var all = userData(u.email); all[u.email] = data;
+    saveJSON("ah-user-data", all);
+  }
+  function migrateLegacy(email){
+    var all = userData(email);
+    var d = all[email];
+    if (!d.likes.length && !d.bookmarks.length){
+      d.likes = store("ah-likes"); d.bookmarks = store("ah-bookmarks");
+      all[email] = d; saveJSON("ah-user-data", all);
+    }
+  }
+  function likeCount(id){
+    var all = loadJSON("ah-user-data", {}), n = 0;
+    for (var email in all)
+      if (all[email].likes && all[email].likes.indexOf(id) !== -1) n++;
+    return n;
+  }
+  function getComments(){ return loadJSON("ah-comments", []); }
+  function hiddenIds(){ return loadJSON("ah-hidden", []); }
+  function isHidden(id){ return hiddenIds().indexOf(id) !== -1; }
+  function sha256Hex(text){
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder)
+      return Promise.reject(new Error("no-crypto"));
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+      var bytes = new Uint8Array(buf), out = "";
+      for (var i = 0; i < bytes.length; i++)
+        out += ("0" + bytes[i].toString(16)).slice(-2);
+      return out;
+    });
+  }
+  function requireLogin(){
+    if (currentUser()) return true;
+    toast(STR[lang].loginFirst);
+    openAuth("login");
+    return false;
+  }
+
   function cardHTML(a){
     var c = a[lang];
     return '<a class="card" href="#a/' + a.id + '">' +
@@ -692,8 +939,12 @@ var ARTICLES = [
   }
 
   function renderGrid(){
+    var saved = myData().bookmarks;
     var list = ARTICLES.filter(function(a){
-      if (activeCat !== "All" && a.cat !== activeCat) return false;
+      if (isHidden(a.id)) return false;
+      if (activeCat === "__saved"){
+        if (saved.indexOf(a.id) === -1) return false;
+      } else if (activeCat !== "All" && a.cat !== activeCat) return false;
       if (!query) return true;
       var q = query.toLowerCase();
       var hay = (a.en.title + " " + a.hi.title + " " + a.en.excerpt + " " + a.hi.excerpt + " " + a.cat + " " + CAT_HI[a.cat]).toLowerCase();
@@ -706,8 +957,10 @@ var ARTICLES = [
 
   function renderChips(){
     var cats = ["All"].concat(CATEGORIES);
+    if (currentUser()) cats.push("__saved");
     $("catChips").innerHTML = cats.map(function(cat){
-      var label = cat === "All" ? STR[lang].all : catName(cat);
+      var label = cat === "All" ? STR[lang].all
+        : cat === "__saved" ? STR[lang].myBookmarks : catName(cat);
       return '<button type="button" class="chip' + (activeCat === cat ? " on" : "") +
         '" data-cat="' + cat + '">' + esc(label) + '</button>';
     }).join("");
@@ -731,7 +984,10 @@ var ARTICLES = [
     $("heroSub").textContent = s.heroSub;
     $("exploreBtn").textContent = s.explore;
     $("noteStrip").innerHTML = '<span>' + esc(s.note) + '</span>' +
-      '<a href="' + REAL_LINK + '" target="_blank" rel="noopener">' + esc(s.noteLink) + '</a>';
+      '<a href="' + REAL_LINK + '" target="_blank" rel="noopener">' + esc(s.noteLink) + '</a>' +
+      (currentUser() ? '' : '<button type="button" class="strip-login" id="stripLogin">' + esc(s.noteLogin) + '</button>');
+    var stripBtn = $("stripLogin");
+    if (stripBtn) stripBtn.addEventListener("click", function(){ openAuth("login"); });
     $("latestTitle").textContent = s.latest;
     $("viewAll").textContent = s.viewAll;
     $("relatedTitle").textContent = s.related;
@@ -741,10 +997,10 @@ var ARTICLES = [
     $("footerRealLink").textContent = s.footerReal;
     $("footerCopy").textContent = s.footerCopy;
     $("footerMade").textContent = s.footerMade;
-    $("modalTitle").textContent = s.modalTitle;
-    $("modalText").textContent = s.modalText;
-    $("modalGo").textContent = s.modalGo;
-    $("modalClose").textContent = s.modalClose;
+    $("ownerLoginBtn").textContent = isOwner() ? s.ownerPanel : s.ownerLogin;
+    renderAuthArea();
+    renderAuthModal();
+    renderOwnerModal();
 
     var navTargets = ["#", "#latest", "#latest", "#", "#"];
     $("mainNav").innerHTML = s.nav.map(function(label, i){
@@ -794,16 +1050,35 @@ var ARTICLES = [
   function showHome(){
     $("homeView").hidden = false;
     $("articleWrap").hidden = true;
+    $("ownerWrap").hidden = true;
     document.title = "ArticleHub — Discover Ideas, Explore Knowledge";
   }
 
   function renderArticle(a){
     var s = STR[lang];
     var c = a[lang];
-    var likes = store("ah-likes"), marks = store("ah-bookmarks");
-    var liked = likes.indexOf(a.id) !== -1;
-    var marked = marks.indexOf(a.id) !== -1;
+    var me = currentUser();
+    var data = myData();
+    var liked = data.likes.indexOf(a.id) !== -1;
+    var marked = data.bookmarks.indexOf(a.id) !== -1;
+    var likes = likeCount(a.id);
     document.title = c.title + " — ArticleHub";
+    var comments = getComments().filter(function(cm){ return cm.articleId === a.id; });
+    var commentsHTML = comments.length ? comments.map(function(cm){
+      var canDel = isOwner() || (me && me.email === cm.email);
+      return '<div class="comment"><div class="c-head">' +
+        '<span class="c-name">' + esc(cm.name) + '</span>' +
+        '<span class="c-date">' + esc(fmtDate(cm.date)) + '</span>' +
+        (canDel ? '<button type="button" class="c-del" data-del="' + esc(cm.id) + '">' + esc(s.delete) + '</button>' : '') +
+        '</div><p>' + esc(cm.text) + '</p></div>';
+    }).join("") : '<p class="no-comments">' + esc(s.noComments) + '</p>';
+    var commentArea = me
+      ? '<form class="comment-form" id="commentForm">' +
+          '<textarea id="commentText" maxlength="600" placeholder="' + esc(s.commentPh) + '" aria-label="' + esc(s.comments) + '"></textarea>' +
+          '<button type="submit">' + esc(s.postComment) + '</button></form>'
+      : '<div class="login-prompt"><span>' + esc(s.commentLogin) + '</span>' +
+          '<button type="button" id="commentLoginBtn">' + esc(s.login) + '</button>' +
+          '<button type="button" id="commentGuestBtn">' + esc(s.guestBtn) + '</button></div>';
     $("articleView").innerHTML =
       '<button type="button" class="back-btn" id="backBtn">' + esc(s.back) + '</button>' +
       '<div><span class="cat-tag cat-' + a.cat + '">' + esc(catName(a.cat)) + '</span></div>' +
@@ -814,7 +1089,7 @@ var ARTICLES = [
       '<div class="article-actions">' +
         '<button type="button" class="act-btn' + (liked ? " on" : "") + '" id="likeBtn">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' +
-          '<span>' + esc(liked ? s.liked : s.like) + '</span></button>' +
+          '<span>' + esc(liked ? s.liked : s.like) + (likes ? ' · ' + likes : '') + '</span></button>' +
         '<button type="button" class="act-btn' + (marked ? " on" : "") + '" id="markBtn">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>' +
           '<span>' + esc(marked ? s.bookmarked : s.bookmark) + '</span></button>' +
@@ -822,25 +1097,29 @@ var ARTICLES = [
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>' +
           '<span>' + esc(s.share) + '</span></button>' +
       '</div>' +
-      '<div class="note-strip" style="margin-top:22px"><span>' + esc(s.note) + '</span>' +
+      '<section class="comments"><h2>' + esc(s.comments) + (comments.length ? ' (' + comments.length + ')' : '') + '</h2>' +
+        commentsHTML + commentArea + '</section>' +
+      '<div class="note-strip" style="margin-top:26px"><span>' + esc(s.note) + '</span>' +
       '<a href="' + REAL_LINK + '" target="_blank" rel="noopener">' + esc(s.noteLink) + '</a></div>';
 
     $("backBtn").addEventListener("click", function(){
       goHome(); scrollToLatest();
     });
     $("likeBtn").addEventListener("click", function(){
-      var arr = store("ah-likes");
-      var i = arr.indexOf(a.id);
-      if (i === -1) arr.push(a.id); else arr.splice(i, 1);
-      saveStore("ah-likes", arr);
+      if (!requireLogin()) return;
+      var d = myData();
+      var i = d.likes.indexOf(a.id);
+      if (i === -1) d.likes.push(a.id); else d.likes.splice(i, 1);
+      saveMyData(d);
       renderArticle(a);
     });
     $("markBtn").addEventListener("click", function(){
-      var arr = store("ah-bookmarks");
-      var i = arr.indexOf(a.id);
-      if (i === -1) arr.push(a.id); else arr.splice(i, 1);
-      saveStore("ah-bookmarks", arr);
-      renderArticle(a);
+      if (!requireLogin()) return;
+      var d = myData();
+      var i = d.bookmarks.indexOf(a.id);
+      if (i === -1) d.bookmarks.push(a.id); else d.bookmarks.splice(i, 1);
+      saveMyData(d);
+      renderArticle(a); renderGrid();
     });
     $("shareBtn").addEventListener("click", function(){
       var url = SITE_LINK + "#a/" + a.id;
@@ -853,11 +1132,272 @@ var ARTICLES = [
         toast(url);
       }
     });
+    var delBtns = $("articleView").querySelectorAll("[data-del]");
+    for (var k = 0; k < delBtns.length; k++){
+      delBtns[k].addEventListener("click", function(){
+        deleteComment(this.getAttribute("data-del"));
+        renderArticle(a);
+      });
+    }
+    var cForm = $("commentForm");
+    if (cForm) cForm.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if (!requireLogin()) return;
+      var text = $("commentText").value.trim();
+      if (!text) return;
+      var u = currentUser();
+      var all = getComments();
+      all.unshift({
+        id: "c" + Date.now() + Math.floor(Math.random() * 100000),
+        articleId: a.id, email: u.email, name: u.name, text: text,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveJSON("ah-comments", all);
+      renderArticle(a);
+    });
+    var clBtn = $("commentLoginBtn");
+    if (clBtn) clBtn.addEventListener("click", function(){ openAuth("login"); });
+    var cgBtn = $("commentGuestBtn");
+    if (cgBtn) cgBtn.addEventListener("click", function(){ enterGuest(); renderArticle(a); });
 
-    var related = ARTICLES.filter(function(x){ return x.id !== a.id && x.cat === a.cat; })
-      .concat(ARTICLES.filter(function(x){ return x.id !== a.id && x.cat !== a.cat; }))
+    var related = ARTICLES.filter(function(x){ return x.id !== a.id && x.cat === a.cat && !isHidden(x.id); })
+      .concat(ARTICLES.filter(function(x){ return x.id !== a.id && x.cat !== a.cat && !isHidden(x.id); }))
       .slice(0, 3);
     $("relatedGrid").innerHTML = related.map(cardHTML).join("");
+  }
+
+  function deleteComment(id){
+    saveJSON("ah-comments", getComments().filter(function(cm){ return cm.id !== id; }));
+    toast(STR[lang].commentDeleted);
+  }
+
+  function renderAuthArea(){
+    var s = STR[lang];
+    var u = currentUser();
+    $("subscribeBtn").style.display = u ? "none" : "";
+    var area = $("authArea");
+    if (u){
+      area.innerHTML =
+        '<span class="user-chip"><span class="avatar">' + esc(u.name.charAt(0).toUpperCase()) + '</span>' +
+        '<span class="nm">' + esc(u.name) + '</span></span>' +
+        '<button type="button" class="logout-btn" id="logoutBtn">' + esc(s.logout) + '</button>';
+      $("logoutBtn").addEventListener("click", logout);
+    } else if (isGuest()){
+      area.innerHTML =
+        '<span class="user-chip"><span class="nm">' + esc(s.guest) + '</span></span>' +
+        '<button type="button" class="login-btn" id="headerLogin">' + esc(s.login) + '</button>';
+      $("headerLogin").addEventListener("click", function(){ openAuth("login"); });
+    } else {
+      area.innerHTML = '<button type="button" class="login-btn" id="headerLogin">' + esc(s.login) + '</button>';
+      $("headerLogin").addEventListener("click", function(){ openAuth("login"); });
+    }
+  }
+
+  function refreshAfterAuth(){
+    if (activeCat === "__saved" && !currentUser()) activeCat = "All";
+    renderStatic(); renderChips(); renderGrid();
+    if (!$("ownerWrap").hidden) renderOwnerPanel();
+    if (currentId){
+      for (var i = 0; i < ARTICLES.length; i++)
+        if (ARTICLES[i].id === currentId){ renderArticle(ARTICLES[i]); break; }
+    }
+    if (!$("ownerWrap").hidden) renderOwnerPanel();
+  }
+
+  function logout(){
+    try { localStorage.removeItem("ah-session"); } catch(e){}
+    toast(STR[lang].loggedOut);
+    refreshAfterAuth();
+  }
+
+  function enterGuest(){
+    saveJSON("ah-session", {guest:true});
+    $("authModal").classList.remove("open");
+    toast(STR[lang].guestMode);
+    refreshAfterAuth();
+  }
+
+  function authError(msg){
+    var el = $("authError");
+    el.textContent = msg || "";
+    el.classList.toggle("show", !!msg);
+  }
+
+  function renderAuthModal(){
+    var s = STR[lang];
+    $("authTitle").textContent = s.authTitle;
+    $("authSub").textContent = s.authSub;
+    $("tabLogin").textContent = s.login;
+    $("tabSignup").textContent = s.signup;
+    $("tabLogin").classList.toggle("on", authMode === "login");
+    $("tabSignup").classList.toggle("on", authMode === "signup");
+    $("nameField").style.display = authMode === "signup" ? "" : "none";
+    $("nameLabel").textContent = s.nameLabel;
+    $("authName").placeholder = s.namePh;
+    $("authName").setAttribute("aria-label", s.nameLabel);
+    $("authEmail").setAttribute("aria-label", s.emailLabel);
+    $("authPass").setAttribute("aria-label", s.passLabel);
+    $("emailLabel").textContent = s.emailLabel;
+    $("authEmail").placeholder = s.emailPh;
+    $("passLabel").textContent = s.passLabel;
+    $("authPass").placeholder = s.passPh;
+    $("authPass").setAttribute("autocomplete", authMode === "signup" ? "new-password" : "current-password");
+    $("authSubmit").textContent = authMode === "signup" ? s.signupBtn : s.loginBtn;
+    $("guestBtn").textContent = s.guestBtn;
+    $("deviceNote").textContent = s.deviceNote;
+    $("authClose").textContent = s.close;
+  }
+
+  function openAuth(mode){
+    authMode = mode || "login";
+    authError("");
+    renderAuthModal();
+    $("authModal").classList.add("open");
+    setTimeout(function(){
+      (authMode === "signup" ? $("authName") : $("authEmail")).focus();
+    }, 60);
+  }
+
+  function submitAuth(ev){
+    ev.preventDefault();
+    var s = STR[lang];
+    var name = $("authName").value.trim();
+    var email = $("authEmail").value.trim().toLowerCase();
+    var pass = $("authPass").value;
+    if (!email || !pass || (authMode === "signup" && !name)) return authError(s.errFill);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return authError(s.errEmail);
+    if (pass.length < 6) return authError(s.errPass);
+    sha256Hex(pass).then(function(hash){
+      var users = getUsers();
+      var found = null;
+      for (var i = 0; i < users.length; i++)
+        if (users[i].email === email) found = users[i];
+      if (authMode === "signup"){
+        if (found) return authError(s.errExists);
+        users.push({name:name, email:email, passHash:hash,
+          created:new Date().toISOString().slice(0,10)});
+        saveJSON("ah-users", users);
+        migrateLegacy(email);
+        saveJSON("ah-session", {email:email});
+        $("authModal").classList.remove("open");
+        $("authPass").value = "";
+        toast(s.accountCreated + name + "!");
+        refreshAfterAuth();
+      } else {
+        if (!found || found.passHash !== hash) return authError(s.errWrong);
+        migrateLegacy(email);
+        saveJSON("ah-session", {email:email});
+        $("authModal").classList.remove("open");
+        $("authPass").value = "";
+        toast(s.welcome + found.name + "!");
+        refreshAfterAuth();
+      }
+    }).catch(function(){ authError(s.errHash); });
+  }
+
+  function renderOwnerModal(){
+    var s = STR[lang];
+    $("ownerModalTitle").textContent = s.ownerLogin;
+    $("ownerModalSub").textContent = s.ownerModalSub;
+    $("ownerPassLabel").textContent = s.ownerPassLabel;
+    $("ownerPass").setAttribute("aria-label", s.ownerPassLabel);
+    $("ownerSubmit").textContent = s.ownerSubmit;
+    $("ownerClose").textContent = s.close;
+  }
+
+  function ownerError(msg){
+    var el = $("ownerError");
+    el.textContent = msg || "";
+    el.classList.toggle("show", !!msg);
+  }
+
+  function articleTitle(id){
+    for (var i = 0; i < ARTICLES.length; i++)
+      if (ARTICLES[i].id === id) return ARTICLES[i][lang].title;
+    return id;
+  }
+
+  function renderOwnerPanel(){
+    var s = STR[lang];
+    var users = getUsers();
+    var comments = getComments();
+    var allData = loadJSON("ah-user-data", {});
+    var totalLikes = 0, totalMarks = 0;
+    for (var email in allData){
+      totalLikes += (allData[email].likes || []).length;
+      totalMarks += (allData[email].bookmarks || []).length;
+    }
+    var usersHTML = users.length ? users.map(function(u){
+      var d = allData[u.email] || {likes:[], bookmarks:[]};
+      return '<div class="owner-row"><div class="grow"><strong>' + esc(u.name) + '</strong>' +
+        '<div class="dim">' + esc(u.email) + ' · ' + esc(s.joined) + ' ' + esc(fmtDate(u.created)) +
+        ' · ♥ ' + (d.likes || []).length + ' · ' + STR[lang].statBookmarks + ' ' + (d.bookmarks || []).length + '</div></div></div>';
+    }).join("") : '<p class="owner-empty">' + esc(s.noUsers) + '</p>';
+    var commentsHTML = comments.length ? comments.map(function(cm){
+      return '<div class="owner-row"><div class="grow"><strong>' + esc(cm.name) + '</strong> ' +
+        '<span class="dim">' + esc(fmtDate(cm.date)) + ' · ' + esc(s.onArticle) + ' ' + esc(articleTitle(cm.articleId)) + '</span>' +
+        '<div>' + esc(cm.text) + '</div></div>' +
+        '<button type="button" class="owner-btn danger" data-odel="' + esc(cm.id) + '">' + esc(s.delete) + '</button></div>';
+    }).join("") : '<p class="owner-empty">' + esc(s.noComments) + '</p>';
+    var hidden = hiddenIds();
+    var articlesHTML = ARTICLES.map(function(a){
+      var hid = hidden.indexOf(a.id) !== -1;
+      return '<div class="owner-row"><div class="grow"><strong>' + esc(a[lang].title) + '</strong>' +
+        '<div class="dim">' + esc(catName(a.cat)) + ' · ' + esc(fmtDate(a.date)) + '</div></div>' +
+        '<span class="tag' + (hid ? ' hidden-tag' : '') + '">' + esc(hid ? s.hiddenTag : s.visibleTag) + '</span>' +
+        '<button type="button" class="owner-btn" data-toggle-hide="' + esc(a.id) + '">' + esc(hid ? s.unhide : s.hide) + '</button></div>';
+    }).join("");
+    $("ownerView").innerHTML =
+      '<button type="button" class="back-btn" id="ownerBack">' + esc(s.backHome) + '</button>' +
+      '<h1>' + esc(s.ownerPanel) + '</h1>' +
+      '<p class="owner-sub">' + esc(s.ownerSub) + '</p>' +
+      '<div class="stat-grid">' +
+        '<div class="stat-card"><div class="num">' + users.length + '</div><div class="lbl">' + esc(s.statUsers) + '</div></div>' +
+        '<div class="stat-card"><div class="num">' + comments.length + '</div><div class="lbl">' + esc(s.statComments) + '</div></div>' +
+        '<div class="stat-card"><div class="num">' + totalLikes + '</div><div class="lbl">' + esc(s.statLikes) + '</div></div>' +
+        '<div class="stat-card"><div class="num">' + totalMarks + '</div><div class="lbl">' + esc(s.statBookmarks) + '</div></div>' +
+      '</div>' +
+      '<h2>' + esc(s.ownerUsers) + '</h2>' + usersHTML +
+      '<h2>' + esc(s.ownerComments) + '</h2>' + commentsHTML +
+      '<h2>' + esc(s.ownerArticles) + '</h2>' + articlesHTML +
+      '<div class="owner-actions"><button type="button" class="owner-btn danger" id="ownerLogoutBtn">' + esc(s.ownerLogout) + '</button></div>';
+    $("ownerBack").addEventListener("click", function(){
+      if (window.history && history.pushState) history.pushState(null, "", "#");
+      currentId = null; showHome(); window.scrollTo({top:0});
+    });
+    $("ownerLogoutBtn").addEventListener("click", function(){
+      try { sessionStorage.removeItem("ah-owner"); } catch(e){}
+      if (window.history && history.pushState) history.pushState(null, "", "#");
+      currentId = null; showHome(); renderStatic(); renderGrid();
+      window.scrollTo({top:0});
+    });
+    var dels = $("ownerView").querySelectorAll("[data-odel]");
+    for (var i = 0; i < dels.length; i++)
+      dels[i].addEventListener("click", function(){
+        deleteComment(this.getAttribute("data-odel"));
+        renderOwnerPanel();
+      });
+    var toggles = $("ownerView").querySelectorAll("[data-toggle-hide]");
+    for (var j = 0; j < toggles.length; j++)
+      toggles[j].addEventListener("click", function(){
+        var id = this.getAttribute("data-toggle-hide");
+        var hid = hiddenIds();
+        var idx = hid.indexOf(id);
+        if (idx === -1){ hid.push(id); toast(STR[lang].articleHidden); }
+        else { hid.splice(idx, 1); toast(STR[lang].articleShown); }
+        saveJSON("ah-hidden", hid);
+        renderOwnerPanel(); renderGrid();
+      });
+  }
+
+  function showOwnerPanel(){
+    currentId = null;
+    $("homeView").hidden = true;
+    $("articleWrap").hidden = true;
+    $("ownerWrap").hidden = false;
+    document.title = STR[lang].ownerPanel + " — ArticleHub";
+    renderOwnerPanel();
+    window.scrollTo({top:0});
   }
 
   function openArticle(id){
@@ -865,10 +1405,11 @@ var ARTICLES = [
     for (var i = 0; i < ARTICLES.length; i++){
       if (ARTICLES[i].id === id) { a = ARTICLES[i]; break; }
     }
-    if (!a){ showHome(); return; }
+    if (!a || (isHidden(a.id) && !isOwner())){ showHome(); return; }
     currentId = id;
     $("homeView").hidden = true;
     $("articleWrap").hidden = false;
+    $("ownerWrap").hidden = true;
     renderArticle(a);
     window.scrollTo({top: 0});
   }
@@ -877,6 +1418,8 @@ var ARTICLES = [
     var h = window.location.hash || "";
     if (h.indexOf("#a/") === 0){
       openArticle(h.slice(3));
+    } else if (h === "#owner" && isOwner()){
+      showOwnerPanel();
     } else {
       currentId = null;
       showHome();
@@ -921,13 +1464,59 @@ var ARTICLES = [
     renderGrid();
   });
   $("subscribeBtn").addEventListener("click", function(){
-    $("subscribeModal").classList.add("open");
+    if (currentUser()){ scrollToLatest(); goHome(); }
+    else openAuth("signup");
   });
-  $("modalClose").addEventListener("click", function(){
-    $("subscribeModal").classList.remove("open");
+  $("tabLogin").addEventListener("click", function(){
+    authMode = "login"; authError(""); renderAuthModal();
   });
-  $("subscribeModal").addEventListener("click", function(ev){
+  $("tabSignup").addEventListener("click", function(){
+    authMode = "signup"; authError(""); renderAuthModal();
+  });
+  $("authForm").addEventListener("submit", submitAuth);
+  $("guestBtn").addEventListener("click", enterGuest);
+  $("authClose").addEventListener("click", function(){
+    $("authModal").classList.remove("open");
+  });
+  $("authModal").addEventListener("click", function(ev){
     if (ev.target === this) this.classList.remove("open");
+  });
+  $("ownerLoginBtn").addEventListener("click", function(){
+    if (isOwner()){
+      if (window.history && history.pushState) history.pushState(null, "", "#owner");
+      showOwnerPanel();
+    } else {
+      ownerError("");
+      renderOwnerModal();
+      $("ownerModal").classList.add("open");
+      setTimeout(function(){ $("ownerPass").focus(); }, 60);
+    }
+  });
+  $("ownerForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var pass = $("ownerPass").value;
+    if (!pass) return ownerError(STR[lang].errFill);
+    sha256Hex(pass).then(function(hash){
+      if (hash !== OWNER_HASH) return ownerError(STR[lang].ownerWrong);
+      try { sessionStorage.setItem("ah-owner", "1"); } catch(e){}
+      $("ownerPass").value = "";
+      $("ownerModal").classList.remove("open");
+      if (window.history && history.pushState) history.pushState(null, "", "#owner");
+      renderStatic();
+      showOwnerPanel();
+    }).catch(function(){ ownerError(STR[lang].errHash); });
+  });
+  $("ownerClose").addEventListener("click", function(){
+    $("ownerModal").classList.remove("open");
+  });
+  $("ownerModal").addEventListener("click", function(ev){
+    if (ev.target === this) this.classList.remove("open");
+  });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape"){
+      $("authModal").classList.remove("open");
+      $("ownerModal").classList.remove("open");
+    }
   });
   window.addEventListener("hashchange", route);
 
