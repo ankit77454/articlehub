@@ -160,11 +160,12 @@ nav.main a.active{font-weight:600}
 .notif-panel[hidden]{display:none}
 .notif-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 6px 10px}
 .notif-head h3{font-family:var(--serif);font-size:1.18rem}
-.notif-markall{background:none;border:0;color:var(--accent);font-weight:700;padding:6px 4px;font-size:.9rem}
+.notif-markall{background:none;border:0;color:var(--accent);font-weight:700;padding:10px 8px;min-height:44px;font-size:.92rem;touch-action:manipulation;cursor:pointer}
 .notif-markall[disabled]{color:var(--dim);cursor:default}
-.notif-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:10px}
+.notif-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:10px;cursor:pointer;touch-action:manipulation}
 .notif-toggle-row .nt-label{font-weight:600;font-size:.94rem;line-height:1.4}
-.notif-switch{flex:none;width:50px;height:29px;border-radius:999px;border:1px solid var(--border);background:var(--surface);position:relative;padding:0;min-height:29px}
+.notif-switch{flex:none;width:50px;height:29px;border-radius:999px;border:1px solid var(--border);background:var(--surface);position:relative;padding:0;min-height:29px;touch-action:manipulation;cursor:pointer}
+.notif-switch::before{content:"";position:absolute;inset:-10px}
 .notif-switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--dim);transition:transform .25s ease,background .25s ease}
 .notif-switch[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
 .notif-switch[aria-checked="true"]::after{transform:translateX(21px);background:#fff}
@@ -177,6 +178,40 @@ nav.main a.active{font-weight:600}
 .notif-item .ni-meta{color:var(--dim);font-size:.83rem;margin-top:3px}
 .notif-new{flex:none;align-self:flex-start;background:#b23a2a;color:#fff;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:3px}
 .notif-empty{color:var(--dim);padding:12px 8px;font-size:.96rem}
+
+/* Live date/time strip (newspaper style) */
+.dt-strip{border-bottom:1px solid var(--border);text-align:center;padding:8px 16px 7px;font-family:var(--serif);font-size:.98rem;letter-spacing:.02em;color:var(--text)}
+.dt-strip .dt-clock{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.dt-strip .dt-dot{color:var(--dim);margin:0 6px}
+/* Browse by date */
+.date-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-8px 0 6px}
+.date-filter label{font-weight:700;font-size:.95rem}
+.date-filter input[type="date"]{font-family:inherit;font-size:.95rem;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:0 16px;min-height:40px;color-scheme:inherit}
+.date-chips{margin:0}
+.date-heading{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0 4px;font-family:var(--serif);font-size:1.15rem;font-weight:700}
+.date-heading[hidden]{display:none}
+.date-clear{border:1px solid var(--border);background:var(--surface);color:var(--accent);border-radius:999px;padding:0 16px;font-weight:700;font-size:.88rem;min-height:36px}
+
+
+/* Festival greeting banner + popup (Google Doodle style) */
+.fest-banner{position:relative;overflow:hidden;color:#fff;text-align:center;padding:9px 16px;font-size:.98rem;line-height:1.45}
+.fest-banner[hidden]{display:none}
+.fest-banner .fb-greet{font-family:var(--serif);font-weight:700;font-size:1.08rem}
+.fest-banner .fb-count{opacity:.92;font-weight:600}
+.fest-deco{position:absolute;top:-6px;color:rgba(255,255,255,.75);pointer-events:none;animation:festTwinkle 2.6s ease-in-out infinite}
+.fest-banner[data-anim="fall"] .fest-deco{animation:festFall 5.5s linear infinite}
+@keyframes festTwinkle{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.95;transform:translateY(3px)}}
+@keyframes festFall{0%{transform:translateY(-14px) rotate(0deg);opacity:0}15%{opacity:.95}100%{transform:translateY(46px) rotate(160deg);opacity:0}}
+.modal.fest-modal{text-align:center;position:relative;max-width:400px;padding:0 0 28px;overflow:hidden}
+.fest-hero{position:relative;height:104px;display:grid;place-items:center;color:#fff;overflow:hidden;margin-bottom:22px}
+.fest-hero .fh-icon{font-size:52px;line-height:1;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.fest-modal h3{font-size:1.9rem;margin:0 24px 10px}
+.fest-modal .fest-line{color:var(--dim);line-height:1.65;margin:0 28px 8px}
+.fest-modal .fest-count{font-weight:700;color:var(--accent);margin:0 28px 20px}
+.fest-modal .auth-submit{width:auto;padding:0 34px}
+.fest-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;font-size:1rem;line-height:1;z-index:2}
+@media (prefers-reduced-motion:reduce){.fest-deco{animation:none}}
+
 
 .auth-area{display:flex;align-items:center;gap:8px}
 .login-btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:0 20px;font-weight:700;font-size:.95rem;min-height:42px}
@@ -307,6 +342,8 @@ footer li a:hover{color:var(--text)}
 </head>
 <body>
 
+<div class="fest-banner" id="festBanner" hidden></div>
+
 <header>
   <div class="wrap header-wrap">
     <div class="header-in">
@@ -341,6 +378,7 @@ footer li a:hover{color:var(--text)}
     <div class="notif-panel" id="notifPanel" hidden></div>
   </div>
 </header>
+<div class="dt-strip" id="dtStrip"><span id="dtDate"></span><span class="dt-dot">•</span><span class="dt-clock" id="dtClock"></span></div>
 
 <main id="homeView">
   <div class="wrap">
@@ -359,6 +397,15 @@ footer li a:hover{color:var(--text)}
         <a class="view-all" href="#latest" id="viewAll"></a>
       </div>
       <div class="chips" id="catChips"></div>
+      <div class="date-filter">
+        <label for="datePick" id="datePickLabel"></label>
+        <input type="date" id="datePick">
+        <div class="chips date-chips" id="dateChips"></div>
+      </div>
+      <div class="date-heading" id="dateHeading" hidden>
+        <span id="dateHeadingText"></span>
+        <button type="button" class="date-clear" id="dateClear"></button>
+      </div>
       <div class="grid" id="articleGrid"></div>
       <div class="load-more-wrap">
         <p class="result-count" id="resultCount" role="status"></p>
@@ -520,6 +567,17 @@ footer li a:hover{color:var(--text)}
   </div>
 </div>
 
+<div class="modal-bg" id="festModal" role="dialog" aria-modal="true" aria-labelledby="festTitle">
+  <div class="modal fest-modal">
+    <button type="button" class="fest-close" id="festClose" aria-label="Close">&#10005;</button>
+    <div class="fest-hero" id="festHero"><span class="fh-icon" id="festIcon" aria-hidden="true"></span></div>
+    <h3 id="festTitle"></h3>
+    <p class="fest-line" id="festLine"></p>
+    <p class="fest-count" id="festCount"></p>
+    <button type="button" class="auth-submit" id="festThanks"></button>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -653,6 +711,10 @@ var STR = {
     all:"सभी",
     minRead:"मिनट में पढ़ें",
     empty:"इस खोज के लिए कोई आर्टिकल नहीं मिला। कुछ और खोजकर देखें।",
+    browseDate:"तारीख चुनकर लेख देखें", today:"आज", yesterday:"कल",
+    thisWeek:"इस हफ़्ते", thisMonth:"इस महीने", showAll:"सभी लेख दिखाओ",
+    dateEmpty:"इस तारीख पर कोई लेख नहीं है। कोई और तारीख चुनकर देखें, या सभी लेख दिखाएँ।",
+    articlesWord:"लेख",
     loadMore:"और आर्टिकल दिखाओ ↓",
     countFmt:"{total} में से {shown} आर्टिकल दिखा रहे हैं",
     photoCredit:"फोटो:",
@@ -665,8 +727,12 @@ var STR = {
     notifMarkAll:"सभी पढ़ा हुआ मानो",
     notifNew:"नया",
     notifEmpty:"अभी कोई article नहीं है।",
-    notifBlocked:"Browser ने notification की permission नहीं दी है। Browser settings से allow करें, तब नए article की notification आएगी। Bell पर badge फिर भी दिखेगा।",
-    notifUnsupported:"इस browser में notification उपलब्ध नहीं है। Bell पर badge और यह list फिर भी काम करेगी।",
+    notifBlocked:"इस browser में notification बंद है / permission नहीं मिली है, इसलिए phone पर pop-up notification नहीं आएगी। फिर भी site के अंदर bell पर नए article का badge और यह list दिखती रहेगी।",
+    notifUnsupported:"इस browser में phone वाली notification उपलब्ध नहीं है (iPhone Safari में ऐसा होता है), इसलिए pop-up नहीं आएगा। फिर भी site के अंदर bell पर नए article का badge और यह list दिखती रहेगी।",
+    notifMarkedAll:"सभी notification पढ़े हुए मान लिए गए ✓",
+    notifNoneNew:"कोई नया notification नहीं है",
+    notifOn:"नए article की notification ON हो गई",
+    notifOff:"नए article की notification OFF हो गई",
     back:"← सभी आर्टिकल",
     like:"पसंद करें", liked:"पसंद किया",
     bookmark:"सेव करें", bookmarked:"सेव किया",
@@ -758,6 +824,10 @@ var STR = {
     all:"All",
     minRead:"min read",
     empty:"No articles found for this search. Try something else.",
+    browseDate:"Browse by date", today:"Today", yesterday:"Yesterday",
+    thisWeek:"This week", thisMonth:"This month", showAll:"Show all articles",
+    dateEmpty:"No articles on this date. Try another date, or show all articles.",
+    articlesWord:"articles",
     loadMore:"Show more articles ↓",
     countFmt:"Showing {shown} of {total} articles",
     photoCredit:"Photo:",
@@ -770,8 +840,12 @@ var STR = {
     notifMarkAll:"Mark all read",
     notifNew:"New",
     notifEmpty:"No articles yet.",
-    notifBlocked:"The browser has not allowed notifications. Allow them in browser settings to get new-article alerts. The bell badge will still work.",
-    notifUnsupported:"Notifications are not available in this browser. The bell badge and this list will still work.",
+    notifBlocked:"Notifications are blocked / not allowed in this browser, so no pop-up will appear on your phone. New articles will still show on the bell badge and in this list inside the site.",
+    notifUnsupported:"Phone notifications are not available in this browser (this happens on iPhone Safari), so no pop-up will appear. New articles will still show on the bell badge and in this list inside the site.",
+    notifMarkedAll:"All notifications marked as read ✓",
+    notifNoneNew:"No new notifications",
+    notifOn:"New article notifications turned ON",
+    notifOff:"New article notifications turned OFF",
     back:"← All Articles",
     like:"Like", liked:"Liked",
     bookmark:"Bookmark", bookmarked:"Saved",
@@ -2209,6 +2283,7 @@ var ARTICLES = [
   if (lang !== "hi" && lang !== "en") lang = "hi";
   var activeCat = "All";
   var query = "";
+  var dateFilter = null; /* {from:"YYYY-MM-DD", to:"YYYY-MM-DD", key:"today|yesterday|week|month|day"} */
   var PAGE_SIZE = 12;
   var visibleCount = PAGE_SIZE;
   var currentId = null;
@@ -2479,10 +2554,103 @@ var ARTICLES = [
       '</div></a>';
   }
 
+
+  /* Live date/time strip + browse articles by date. */
+  var HI_DAYS = ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+  var HI_MONTHS = ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+  var EN_DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var EN_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function isoOf(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function longDateText(d){
+    return lang === "hi"
+      ? HI_DAYS[d.getDay()] + ", " + d.getDate() + " " + HI_MONTHS[d.getMonth()] + " " + d.getFullYear()
+      : EN_DAYS[d.getDay()] + ", " + d.getDate() + " " + EN_MONTHS[d.getMonth()] + " " + d.getFullYear();
+  }
+  var dtLastDay = "";
+  function tickClock(){
+    var now = new Date();
+    $("dtDate").textContent = longDateText(now);
+    var h = now.getHours(), h12 = h % 12 === 0 ? 12 : h % 12;
+    var time = h12 + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds());
+    if (lang === "hi"){
+      var part = h < 4 ? "रात" : h < 12 ? "सुबह" : h < 16 ? "दोपहर" : h < 19 ? "शाम" : "रात";
+      $("dtClock").textContent = part + " " + time;
+    } else {
+      $("dtClock").textContent = time + " " + (h < 12 ? "AM" : "PM");
+    }
+    var todayIso = isoOf(now);
+    if (dtLastDay && dtLastDay !== todayIso){
+      /* Aadhi raat ke baad date, festival aur date-range apne aap badal jayein. */
+      renderFestival();
+      if (dateFilter && dateFilter.key !== "day") setDateRange(dateFilter.key);
+      else { renderDateFilter(); renderGrid(); }
+    }
+    dtLastDay = todayIso;
+  }
+  function dateRangeFor(key){
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    function shift(days){ var d = new Date(today); d.setDate(d.getDate() + days); return isoOf(d); }
+    if (key === "today") return {from: shift(0), to: shift(0), key: key};
+    if (key === "yesterday") return {from: shift(-1), to: shift(-1), key: key};
+    if (key === "week") return {from: shift(-6), to: shift(0), key: key};
+    if (key === "month") return {
+      from: now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-01",
+      to: now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-31", key: key};
+    return null;
+  }
+  function setDateRange(key){
+    dateFilter = dateRangeFor(key);
+    if (dateFilter && dateFilter.key === "today") $("datePick").value = dateFilter.from;
+    else if (dateFilter && dateFilter.key === "yesterday") $("datePick").value = dateFilter.from;
+    else $("datePick").value = "";
+    renderDateFilter(); renderGrid();
+  }
+  function clearDateFilter(){
+    dateFilter = null;
+    $("datePick").value = "";
+    renderDateFilter(); renderGrid();
+  }
+  function renderDateFilter(){
+    var s = STR[lang];
+    $("datePickLabel").textContent = s.browseDate;
+    $("dateClear").textContent = s.showAll;
+    var chips = [["today", s.today], ["yesterday", s.yesterday],
+                 ["week", s.thisWeek], ["month", s.thisMonth], ["all", s.all]];
+    $("dateChips").innerHTML = chips.map(function(c){
+      var on = c[0] === "all" ? !dateFilter
+             : !!dateFilter && dateFilter.key === c[0];
+      return '<button type="button" class="chip' + (on ? " on" : "") +
+        '" data-range="' + c[0] + '">' + esc(c[1]) + "</button>";
+    }).join("");
+    var btns = $("dateChips").querySelectorAll(".chip");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].addEventListener("click", function(){
+        var key = this.getAttribute("data-range");
+        if (key === "all") clearDateFilter(); else setDateRange(key);
+      });
+    }
+  }
+  function updateDateHeading(count){
+    var head = $("dateHeading");
+    if (!dateFilter){ head.hidden = true; return; }
+    var s = STR[lang], label;
+    if (dateFilter.key === "day" || dateFilter.key === "today" || dateFilter.key === "yesterday"){
+      var p = dateFilter.from.split("-");
+      label = longDateText(new Date(+p[0], +p[1] - 1, +p[2]));
+    } else {
+      label = dateFilter.key === "week" ? s.thisWeek : s.thisMonth;
+    }
+    $("dateHeadingText").textContent = label + " · " + count + " " + s.articlesWord;
+    head.hidden = false;
+  }
+
   function renderGrid(){
     var saved = myData().bookmarks;
     var list = ARTICLES.filter(function(a){
       if (isHidden(a.id)) return false;
+      if (dateFilter && (a.date < dateFilter.from || a.date > dateFilter.to)) return false;
       if (activeCat === "__saved"){
         if (saved.indexOf(a.id) === -1) return false;
       } else if (activeCat !== "All" && a.cat !== activeCat) return false;
@@ -2490,10 +2658,11 @@ var ARTICLES = [
       return matchesQuery(a, query.toLowerCase());
     });
     list.sort(function(x, y){ return x.date < y.date ? 1 : (x.date > y.date ? -1 : 0); });
-    var shown = list.slice(0, visibleCount);
+    var shown = dateFilter ? list : list.slice(0, visibleCount);
     $("articleGrid").innerHTML = shown.length
       ? shown.map(cardHTML).join("")
-      : '<div class="empty">' + esc(STR[lang].empty) + '</div>';
+      : '<div class="empty">' + esc(dateFilter ? STR[lang].dateEmpty : STR[lang].empty) + '</div>';
+    updateDateHeading(list.length);
     var rc = $("resultCount"), lm = $("loadMoreBtn");
     if (rc) rc.textContent = list.length
       ? STR[lang].countFmt.replace("{shown}", shown.length).replace("{total}", list.length)
@@ -2552,14 +2721,22 @@ var ARTICLES = [
      taaki purane articles naye bankar na bharein. Uske baad jo article
      aayega, us par badge lagega. Browser notification sirf tab aati hai
      jab toggle on ho, permission mili ho aur site khuli ho / dobara khule. */
+  var notifSeenCache = null, notifEnabledCache = null;
   function notifSeenIds(){
+    if (notifSeenCache) return notifSeenCache;
     var seen = loadJSON("ah-notif-seen", null);
-    if (!seen || !seen.length && !loadJSON("ah-notif-init", false)){
+    if (!seen || (!seen.length && !loadJSON("ah-notif-init", false))){
       seen = ARTICLES.map(function(a){ return a.id; });
       saveJSON("ah-notif-seen", seen);
       saveJSON("ah-notif-init", true);
     }
+    notifSeenCache = seen;
     return seen;
+  }
+  function saveNotifSeen(seen){
+    notifSeenCache = seen;
+    saveJSON("ah-notif-seen", seen);
+    saveJSON("ah-notif-init", true);
   }
   function unseenArticles(){
     var seen = notifSeenIds();
@@ -2568,17 +2745,23 @@ var ARTICLES = [
     }).sort(function(x, y){ return x.date < y.date ? 1 : (x.date > y.date ? -1 : 0); });
   }
   function markNotifSeen(id){
-    var seen = notifSeenIds();
+    var seen = notifSeenIds().slice();
     if (seen.indexOf(id) === -1){
       seen.push(id);
-      saveJSON("ah-notif-seen", seen);
+      saveNotifSeen(seen);
     }
     renderNotif();
   }
   function notifEnabled(){
-    try { return localStorage.getItem("ah-notif-enabled") === "1"; } catch(e){ return false; }
+    if (notifEnabledCache !== null) return notifEnabledCache;
+    try {
+      var stored = localStorage.getItem("ah-notif-enabled");
+      notifEnabledCache = stored === null ? true : stored === "1";
+    } catch(e){ notifEnabledCache = true; }
+    return notifEnabledCache;
   }
   function setNotifEnabled(on){
+    notifEnabledCache = !!on;
     try { localStorage.setItem("ah-notif-enabled", on ? "1" : "0"); } catch(e){}
   }
   function maybeBrowserNotify(){
@@ -2608,10 +2791,10 @@ var ARTICLES = [
   function renderNotif(){
     var unseen = unseenArticles();
     var badge = $("bellBadge");
-    badge.hidden = !unseen.length;
+    badge.hidden = !unseen.length || !notifEnabled();
     badge.textContent = unseen.length > 9 ? "9+" : String(unseen.length);
     $("bellBtn").setAttribute("aria-label",
-      STR[lang].notifTitle + (unseen.length ? " (" + unseen.length + ")" : ""));
+      STR[lang].notifTitle + (unseen.length && notifEnabled() ? " (" + unseen.length + ")" : ""));
     var panel = $("notifPanel");
     if (panel.hidden) return;
     var s = STR[lang];
@@ -2623,14 +2806,14 @@ var ARTICLES = [
     var blocked = supported && Notification.permission === "denied";
     panel.innerHTML =
       '<div class="notif-head"><h3>' + esc(s.notifTitle) + "</h3>" +
-        '<button type="button" class="notif-markall" id="notifMarkAll"' +
-        (unseen.length ? "" : " disabled") + ">" + esc(s.notifMarkAll) + "</button></div>" +
+        '<button type="button" class="notif-markall" id="notifMarkAll">' +
+        esc(s.notifMarkAll) + "</button></div>" +
       '<div class="notif-toggle-row"><span class="nt-label">' + esc(s.notifToggle) + "</span>" +
         '<button type="button" class="notif-switch" id="notifSwitch" role="switch" aria-checked="' +
-        (notifEnabled() && supported && Notification.permission === "granted" ? "true" : "false") +
+        (notifEnabled() ? "true" : "false") +
         '" aria-label="' + esc(s.notifToggle) + '"></button></div>' +
-      (!supported ? '<p class="notif-note">' + esc(s.notifUnsupported) + "</p>"
-        : blocked ? '<p class="notif-note">' + esc(s.notifBlocked) + "</p>" : "") +
+      (notifEnabled() && !supported ? '<p class="notif-note">' + esc(s.notifUnsupported) + "</p>"
+        : notifEnabled() && blocked ? '<p class="notif-note">' + esc(s.notifBlocked) + "</p>" : "") +
       (recent.length ? recent.map(function(a){
           var c = a[lang];
           var isNew = seen.indexOf(a.id) === -1;
@@ -2642,38 +2825,49 @@ var ARTICLES = [
             "</a>";
         }).join("")
         : '<p class="notif-empty">' + esc(s.notifEmpty) + "</p>");
-    $("notifMarkAll").addEventListener("click", function(){
-      saveJSON("ah-notif-seen", ARTICLES.map(function(a){ return a.id; }));
+    if (!panel.dataset.bound){
+      panel.dataset.bound = "1";
+      panel.addEventListener("click", onNotifPanelClick);
+    }
+  }
+  function onNotifPanelClick(ev){
+    /* Panel ke andar ke click bahar wale document handler tak na jayein:
+       renderNotif() DOM badal deta hai, isliye document handler ko target
+       panel ke bahar lagta tha aur panel turant band ho jata tha. */
+    ev.stopPropagation();
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#notifMarkAll")){
+      var hadUnseen = unseenArticles().length > 0;
+      saveNotifSeen(ARTICLES.map(function(a){ return a.id; }));
       renderNotif();
-    });
-    $("notifSwitch").addEventListener("click", function(){
-      if (notifEnabled() && supported && Notification.permission === "granted"){
-        setNotifEnabled(false);
-        renderNotif();
-        return;
+      toast(hadUnseen ? STR[lang].notifMarkedAll : STR[lang].notifNoneNew);
+      return;
+    }
+    if (t.closest("#notifSwitch") || t.closest(".notif-toggle-row")){
+      var turningOn = !notifEnabled();
+      setNotifEnabled(turningOn);
+      renderNotif();
+      toast(turningOn ? STR[lang].notifOn : STR[lang].notifOff);
+      if (turningOn && "Notification" in window){
+        if (Notification.permission === "granted"){
+          maybeBrowserNotify();
+        } else if (Notification.permission === "default"){
+          try {
+            var p = Notification.requestPermission();
+            if (p && p.then) p.then(function(perm){
+              renderNotif();
+              if (perm === "granted") maybeBrowserNotify();
+            }).catch(function(){ renderNotif(); });
+          } catch(e){ renderNotif(); }
+        }
       }
-      if (!supported){ renderNotif(); return; }
-      setNotifEnabled(true);
-      if (Notification.permission === "granted"){
-        renderNotif();
-        maybeBrowserNotify();
-      } else if (Notification.permission === "denied"){
-        setNotifEnabled(false);
-        renderNotif();
-      } else {
-        Notification.requestPermission().then(function(perm){
-          if (perm !== "granted") setNotifEnabled(false);
-          renderNotif();
-          if (perm === "granted") maybeBrowserNotify();
-        }).catch(function(){ setNotifEnabled(false); renderNotif(); });
-      }
-    });
-    var items = panel.querySelectorAll(".notif-item");
-    for (var i = 0; i < items.length; i++){
-      items[i].addEventListener("click", function(){
-        markNotifSeen(this.getAttribute("data-notif-id"));
-        closeNotifPanel();
-      });
+      return;
+    }
+    var item = t.closest(".notif-item");
+    if (item){
+      markNotifSeen(item.getAttribute("data-notif-id"));
+      closeNotifPanel();
     }
   }
   function closeNotifPanel(){
@@ -2999,6 +3193,7 @@ var ARTICLES = [
   function dismissWelcome(){
     try { sessionStorage.setItem("ah-welcome-seen", "1"); } catch(e){}
     $("welcomeModal").classList.remove("open");
+    setTimeout(maybeShowFestival, 400);
   }
   function maybeShowWelcome(){
     var seen = false;
@@ -3006,6 +3201,225 @@ var ARTICLES = [
     if (seen || currentUser() || isGuest() || isOwner()) return;
     renderWelcome();
     $("welcomeModal").classList.add("open");
+  }
+
+
+  /* Festival / event greetings (Google Doodle style): har event se 5 din pehle
+     se event wale din tak upar banner, aur roz ek baar popup.
+     Fixed-date events har saal apne aap; badalne wale tyoharon ki tareekhein
+     neeche list mein hain (2026-2028, New Delhi panchang / India holiday list
+     se verify ki hui; Eid chand dikhne par ek din aage-peeche ho sakti hai).
+     Aage ke saalon ke liye dates array mein nayi tareekh jod dein.
+     Easter/Good Friday Computus formula se har saal nikalta hai. */
+  var FEST_THEMES = {
+    snow:      {bg:"linear-gradient(90deg,#14532d,#166534 45%,#7f1d1d)", icon:"❄︎", anim:"fall"},
+    diya:      {bg:"linear-gradient(90deg,#7c2d12,#b45309 50%,#92400e)", icon:"✦", anim:"twinkle"},
+    colours:   {bg:"linear-gradient(90deg,#be185d,#ea580c 35%,#16a34a 70%,#2563eb)", icon:"●", anim:"twinkle"},
+    tricolour: {bg:"linear-gradient(90deg,#c2410c,#b45309 33%,#166534 66%,#14532d)", icon:"✦", anim:"twinkle"},
+    heart:     {bg:"linear-gradient(90deg,#9f1239,#e11d48 55%,#be185d)", icon:"♥", anim:"twinkle"},
+    moon:      {bg:"linear-gradient(90deg,#134e4a,#0f766e 55%,#115e59)", icon:"☾", anim:"twinkle"},
+    sun:       {bg:"linear-gradient(90deg,#9a3412,#ea580c 55%,#d97706)", icon:"☀︎", anim:"twinkle"},
+    lotus:     {bg:"linear-gradient(90deg,#831843,#be185d 55%,#9d174d)", icon:"❀", anim:"twinkle"},
+    sparkle:   {bg:"linear-gradient(90deg,#312e81,#6d28d9 55%,#b45309)", icon:"✦", anim:"twinkle"},
+    calm:      {bg:"linear-gradient(90deg,#334155,#475569 55%,#64748b)", icon:"✦", anim:"twinkle"},
+    spring:    {bg:"linear-gradient(90deg,#166534,#65a30d 55%,#ca8a04)", icon:"❀", anim:"twinkle"}
+  };
+  var FESTIVALS = [
+    {id:"newyear", theme:"sparkle", fixed:[1,1],
+     hi:{name:"नया साल", greet:"नव वर्ष की शुभकामनाएँ!", line:"नया साल आपके लिए नई उम्मीदें, सेहत और सफलता लेकर आए।"},
+     en:{name:"New Year", greet:"Happy New Year!", line:"May the new year bring you fresh hopes, health and success."}},
+    {id:"sankranti", theme:"sun", fixed:[1,14],
+     hi:{name:"मकर संक्रांति", greet:"मकर संक्रांति की शुभकामनाएँ!", line:"तिल-गुड़ की मिठास और पतंगों की ऊँचाई आपके जीवन में बनी रहे।"},
+     en:{name:"Makar Sankranti", greet:"Happy Makar Sankranti!", line:"May your life stay as sweet as til-gud and soar as high as the kites."}},
+    {id:"republic", theme:"tricolour", fixed:[1,26],
+     hi:{name:"गणतंत्र दिवस", greet:"गणतंत्र दिवस की शुभकामनाएँ!", line:"हमारे संविधान और लोकतंत्र पर गर्व का दिन — जय हिंद!"},
+     en:{name:"Republic Day", greet:"Happy Republic Day!", line:"A day of pride in our Constitution and democracy — Jai Hind!"}},
+    {id:"valentine", theme:"heart", fixed:[2,14],
+     hi:{name:"वैलेंटाइन डे", greet:"हैप्पी वैलेंटाइन डे!", line:"प्यार और अपनापन आपके हर दिन को ख़ास बनाए।"},
+     en:{name:"Valentine's Day", greet:"Happy Valentine's Day!", line:"May love and warmth make every day of yours special."}},
+    {id:"shivaratri", theme:"moon", dates:["2026-02-15","2027-03-06","2028-02-23"],
+     hi:{name:"महाशिवरात्रि", greet:"महाशिवरात्रि की शुभकामनाएँ!", line:"भगवान शिव की कृपा से आपके जीवन में शांति और शक्ति बनी रहे। हर हर महादेव!"},
+     en:{name:"Maha Shivaratri", greet:"Happy Maha Shivaratri!", line:"May Lord Shiva bless you with peace and strength. Har Har Mahadev!"}},
+    {id:"womens", theme:"lotus", fixed:[3,8],
+     hi:{name:"महिला दिवस", greet:"अंतरराष्ट्रीय महिला दिवस की शुभकामनाएँ!", line:"हर महिला की शक्ति, साहस और उपलब्धियों को सलाम।"},
+     en:{name:"Women's Day", greet:"Happy International Women's Day!", line:"Saluting the strength, courage and achievements of every woman."}},
+    {id:"holi", theme:"colours", dates:["2026-03-04","2027-03-23","2028-03-11"],
+     hi:{name:"होली", greet:"होली की शुभकामनाएँ!", line:"रंगों का त्योहार आपके जीवन में खुशियों के सारे रंग भर दे। बुरा न मानो, होली है!"},
+     en:{name:"Holi", greet:"Happy Holi!", line:"May the festival of colours fill your life with every shade of happiness."}},
+    {id:"eidfitr", theme:"moon", dates:["2026-03-21","2027-03-10","2028-02-27"],
+     hi:{name:"ईद-उल-फ़ितर", greet:"ईद मुबारक!", line:"रमज़ान के बाद आई ईद आपके घर में बरकत, शांति और मिठास लाए।"},
+     en:{name:"Eid al-Fitr", greet:"Eid Mubarak!", line:"May Eid after Ramadan bring blessings, peace and sweetness to your home."}},
+    {id:"ramnavami", theme:"sun", dates:["2026-03-26","2027-04-15","2028-04-03"],
+     hi:{name:"राम नवमी", greet:"राम नवमी की शुभकामनाएँ!", line:"प्रभु श्रीराम के आदर्श आपके जीवन को धर्म और मर्यादा से भर दें। जय श्रीराम!"},
+     en:{name:"Ram Navami", greet:"Happy Ram Navami!", line:"May Lord Rama's ideals fill your life with dharma and grace. Jai Shri Ram!"}},
+    {id:"mahavir", theme:"lotus", dates:["2026-03-31","2027-04-19","2028-04-07"],
+     hi:{name:"महावीर जयंती", greet:"महावीर जयंती की शुभकामनाएँ!", line:"भगवान महावीर का अहिंसा और सत्य का संदेश आपके जीवन में उतरे।"},
+     en:{name:"Mahavir Jayanti", greet:"Happy Mahavir Jayanti!", line:"May Lord Mahavir's message of non-violence and truth guide your life."}},
+    {id:"hanuman", theme:"sun", dates:["2026-04-02","2027-04-20","2028-04-09"],
+     hi:{name:"हनुमान जयंती", greet:"हनुमान जयंती की शुभकामनाएँ!", line:"बजरंगबली की कृपा से आपको बल, बुद्धि और निर्भयता मिले। जय बजरंगबली!"},
+     en:{name:"Hanuman Jayanti", greet:"Happy Hanuman Jayanti!", line:"May Bajrangbali bless you with strength, wisdom and fearlessness."}},
+    {id:"goodfriday", theme:"calm", easterOffset:-2,
+     hi:{name:"गुड फ्राइडे", greet:"गुड फ्राइडे", line:"त्याग और प्रेम का यह दिन हमें करुणा और क्षमा की राह दिखाए।"},
+     en:{name:"Good Friday", greet:"Good Friday", line:"May this day of sacrifice and love show us the path of compassion and forgiveness."}},
+    {id:"easter", theme:"spring", easterOffset:0,
+     hi:{name:"ईस्टर", greet:"हैप्पी ईस्टर!", line:"ईस्टर आपके जीवन में नई शुरुआत और उम्मीद की रोशनी लाए।"},
+     en:{name:"Easter", greet:"Happy Easter!", line:"May Easter bring new beginnings and the light of hope into your life."}},
+    {id:"buddha", theme:"lotus", dates:["2026-05-01","2027-05-20","2028-05-08"],
+     hi:{name:"बुद्ध पूर्णिमा", greet:"बुद्ध पूर्णिमा की शुभकामनाएँ!", line:"भगवान बुद्ध की शांति और करुणा आपके मन को प्रकाशित करे।"},
+     en:{name:"Buddha Purnima", greet:"Happy Buddha Purnima!", line:"May Lord Buddha's peace and compassion light up your mind."}},
+    {id:"eidadha", theme:"moon", dates:["2026-05-27","2027-05-17","2028-05-05"],
+     hi:{name:"ईद-उल-अज़हा (बकरीद)", greet:"ईद मुबारक!", line:"क़ुर्बानी और बाँटने की भावना आपके घर में बरकत लाए।"},
+     en:{name:"Eid al-Adha (Bakrid)", greet:"Eid Mubarak!", line:"May the spirit of sacrifice and sharing bring blessings to your home."}},
+    {id:"independence", theme:"tricolour", fixed:[8,15],
+     hi:{name:"स्वतंत्रता दिवस", greet:"स्वतंत्रता दिवस की शुभकामनाएँ!", line:"आज़ादी के वीरों को नमन — हमारा तिरंगा हमेशा ऊँचा लहराए। जय हिंद!"},
+     en:{name:"Independence Day", greet:"Happy Independence Day!", line:"Saluting the heroes of freedom — may our tricolour always fly high. Jai Hind!"}},
+    {id:"rakhi", theme:"heart", dates:["2026-08-28","2027-08-17","2028-08-05"],
+     hi:{name:"रक्षाबंधन", greet:"रक्षाबंधन की शुभकामनाएँ!", line:"भाई-बहन का यह प्यारा बंधन हमेशा अटूट रहे।"},
+     en:{name:"Raksha Bandhan", greet:"Happy Raksha Bandhan!", line:"May the sweet bond between brothers and sisters stay unbreakable forever."}},
+    {id:"janmashtami", theme:"moon", dates:["2026-09-04","2027-08-25","2028-08-13"],
+     hi:{name:"जन्माष्टमी", greet:"जन्माष्टमी की शुभकामनाएँ!", line:"नंद के आनंद भयो, जय कन्हैया लाल की! कृष्ण की कृपा आप पर बनी रहे।"},
+     en:{name:"Janmashtami", greet:"Happy Janmashtami!", line:"May Lord Krishna's blessings and mischief-bright joy stay with you."}},
+    {id:"ganesh", theme:"sun", dates:["2026-09-14","2027-09-04","2028-08-23"],
+     hi:{name:"गणेश चतुर्थी", greet:"गणेश चतुर्थी की शुभकामनाएँ!", line:"विघ्नहर्ता गणपति आपके सारे विघ्न दूर करें। गणपति बप्पा मोरया!"},
+     en:{name:"Ganesh Chaturthi", greet:"Happy Ganesh Chaturthi!", line:"May Ganpati, remover of obstacles, clear every hurdle in your path. Ganpati Bappa Morya!"}},
+    {id:"teachers", theme:"sparkle", fixed:[9,5],
+     hi:{name:"शिक्षक दिवस", greet:"शिक्षक दिवस की शुभकामनाएँ!", line:"हमें गढ़ने वाले हर गुरु को दिल से धन्यवाद।"},
+     en:{name:"Teachers' Day", greet:"Happy Teachers' Day!", line:"Heartfelt thanks to every teacher who shaped who we are."}},
+    {id:"navratri", theme:"diya", dates:["2026-10-11","2027-09-30","2028-09-19"],
+     hi:{name:"नवरात्रि", greet:"शारदीय नवरात्रि की शुभकामनाएँ!", line:"माँ दुर्गा की नौ शक्तियाँ आपके जीवन में सुख और समृद्धि लाएँ। जय माता दी!"},
+     en:{name:"Navratri", greet:"Happy Sharad Navratri!", line:"May Maa Durga's nine forms bring happiness and prosperity to your life. Jai Mata Di!"}},
+    {id:"gandhi", theme:"tricolour", fixed:[10,2],
+     hi:{name:"गांधी जयंती", greet:"गांधी जयंती की शुभकामनाएँ!", line:"बापू के सत्य और अहिंसा के मार्ग पर चलने का संकल्प लें।"},
+     en:{name:"Gandhi Jayanti", greet:"Happy Gandhi Jayanti!", line:"Let us pledge to walk Bapu's path of truth and non-violence."}},
+    {id:"dussehra", theme:"diya", dates:["2026-10-20","2027-10-09","2028-09-27"],
+     hi:{name:"दशहरा", greet:"दशहरा की शुभकामनाएँ!", line:"बुराई पर अच्छाई की जीत का पर्व आपके जीवन में नया उजाला लाए।"},
+     en:{name:"Dussehra", greet:"Happy Dussehra!", line:"May the victory of good over evil bring new light into your life."}},
+    {id:"karva", theme:"heart", dates:["2026-10-29","2027-10-18","2028-10-07"],
+     hi:{name:"करवा चौथ", greet:"करवा चौथ की शुभकामनाएँ!", line:"चाँद की तरह आपका साथ और प्रेम हमेशा चमकता रहे।"},
+     en:{name:"Karva Chauth", greet:"Happy Karva Chauth!", line:"May your togetherness and love shine bright like the moon."}},
+    {id:"diwali", theme:"diya", dates:["2026-11-08","2027-10-29","2028-10-17"],
+     hi:{name:"दीपावली", greet:"दीपावली की शुभकामनाएँ!", line:"दीयों की रोशनी आपके घर में सुख, समृद्धि और खुशियाँ लाए। शुभ दीपावली!"},
+     en:{name:"Diwali", greet:"Happy Diwali!", line:"May the light of diyas bring happiness, prosperity and joy to your home."}},
+    {id:"bhaidooj", theme:"heart", dates:["2026-11-11","2027-10-31","2028-10-19"],
+     hi:{name:"भाई दूज", greet:"भाई दूज की शुभकामनाएँ!", line:"बहन की दुआएँ और भाई का स्नेह हमेशा बना रहे।"},
+     en:{name:"Bhai Dooj", greet:"Happy Bhai Dooj!", line:"May a sister's blessings and a brother's love always endure."}},
+    {id:"childrens", theme:"colours", fixed:[11,14],
+     hi:{name:"बाल दिवस", greet:"बाल दिवस की शुभकामनाएँ!", line:"हर बच्चे की मुस्कान देश का भविष्य है — चाचा नेहरू को नमन।"},
+     en:{name:"Children's Day", greet:"Happy Children's Day!", line:"Every child's smile is the nation's future — remembering Chacha Nehru."}},
+    {id:"gurunanak", theme:"sparkle", dates:["2026-11-24","2027-11-14","2028-11-02"],
+     hi:{name:"गुरु नानक जयंती", greet:"गुरु नानक जयंती की शुभकामनाएँ!", line:"गुरु नानक देव जी का संदेश — किरत करो, नाम जपो, वंड छको — जीवन में उतरे।"},
+     en:{name:"Guru Nanak Jayanti", greet:"Happy Guru Nanak Jayanti!", line:"May Guru Nanak Dev Ji's message — work honestly, remember God, share with others — guide your life."}},
+    {id:"christmas", theme:"snow", fixed:[12,25],
+     hi:{name:"क्रिसमस", greet:"मेरी क्रिसमस!", line:"क्रिसमस की खुशियाँ, शांति और मिठास आपके घर में बनी रहे।"},
+     en:{name:"Christmas", greet:"Merry Christmas!", line:"Wishing you joy, peace and warmth this Christmas."}}
+  ];
+  function easterDate(year){
+    var a = year % 19, b = Math.floor(year / 100), c = year % 100;
+    var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    var g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30;
+    var i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7;
+    var m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var month = Math.floor((h + l - 7 * m + 114) / 31);
+    var day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, month - 1, day);
+  }
+  function festEventDates(ev, year){
+    if (ev.fixed) return [new Date(year, ev.fixed[0] - 1, ev.fixed[1])];
+    if (ev.easterOffset !== undefined){
+      var d = easterDate(year);
+      d.setDate(d.getDate() + ev.easterOffset);
+      return [d];
+    }
+    return (ev.dates || []).map(function(iso){
+      var p = iso.split("-");
+      return new Date(+p[0], +p[1] - 1, +p[2]);
+    });
+  }
+  function currentFestival(){
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var best = null;
+    FESTIVALS.forEach(function(ev){
+      [today.getFullYear() - 1, today.getFullYear(), today.getFullYear() + 1].forEach(function(y){
+        festEventDates(ev, y).forEach(function(d){
+          var diff = Math.round((d - today) / 86400000);
+          if (diff >= 0 && diff <= 5 && (!best || diff < best.diff))
+            best = {ev: ev, diff: diff, date: d};
+        });
+      });
+    });
+    return best;
+  }
+  function festCountText(f){
+    var c = f.ev[lang];
+    if (f.diff === 0) return lang === "hi" ? "आज ही " + c.name + " है!" : "Today is " + c.name + "!";
+    if (f.diff === 1) return lang === "hi" ? "कल " + c.name + " है" : c.name + " is tomorrow";
+    return lang === "hi" ? c.name + " में " + f.diff + " दिन बचे हैं"
+                         : f.diff + " days to " + c.name;
+  }
+  function festDeco(theme, count){
+    var out = "";
+    for (var i = 0; i < count; i++){
+      var left = (i * 97 / count + 2) % 98;
+      var size = 11 + (i % 3) * 5;
+      var delay = (i % 6) * 0.55;
+      out += '<span class="fest-deco" aria-hidden="true" style="left:' + left +
+        '%;font-size:' + size + 'px;animation-delay:' + delay + 's">' + theme.icon + "</span>";
+    }
+    return out;
+  }
+  var festNow = null;
+  function renderFestival(){
+    festNow = currentFestival();
+    var banner = $("festBanner");
+    if (!festNow){ banner.hidden = true; return; }
+    var theme = FEST_THEMES[festNow.ev.theme];
+    var c = festNow.ev[lang];
+    banner.hidden = false;
+    banner.style.background = theme.bg;
+    banner.setAttribute("data-anim", theme.anim);
+    banner.innerHTML = festDeco(theme, 14) +
+      '<span class="fb-greet">' + esc(c.greet) + "</span> " +
+      '<span class="fb-count">· ' + esc(festCountText(festNow)) + "</span>";
+    if ($("festModal").classList.contains("open")) fillFestModal();
+  }
+  function fillFestModal(){
+    if (!festNow) return;
+    var theme = FEST_THEMES[festNow.ev.theme];
+    var c = festNow.ev[lang];
+    $("festHero").style.background = theme.bg;
+    $("festHero").setAttribute("data-anim", theme.anim);
+    $("festIcon").textContent = theme.icon;
+    $("festTitle").textContent = c.greet;
+    $("festLine").textContent = c.line;
+    $("festCount").textContent = festCountText(festNow);
+    $("festThanks").textContent = lang === "hi" ? "धन्यवाद" : "Thank you";
+    $("festClose").setAttribute("aria-label", STR[lang].close);
+  }
+  function festSeenKey(){
+    var n = new Date();
+    var iso = n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate();
+    return festNow ? festNow.ev.id + "|" + iso : "";
+  }
+  var festRetries = 0;
+  function maybeShowFestival(){
+    if (!festNow) return;
+    try { if (localStorage.getItem("ah-fest-seen") === festSeenKey()) return; } catch(e){}
+    if (document.querySelector(".modal-bg.open")){
+      /* Welcome / login popup khula hai — uske band hone ka intezaar karo,
+         dono popup kabhi ek saath nahi dikhne chahiye. */
+      if (festRetries++ < 90) setTimeout(maybeShowFestival, 1000);
+      return;
+    }
+    festRetries = 0;
+    fillFestModal();
+    $("festModal").classList.add("open");
+  }
+  function closeFestival(){
+    try { localStorage.setItem("ah-fest-seen", festSeenKey()); } catch(e){}
+    $("festModal").classList.remove("open");
   }
 
   function refreshAfterAuth(){
@@ -3429,7 +3843,7 @@ var ARTICLES = [
   function setLang(next){
     lang = next;
     try { localStorage.setItem("ah-lang", lang); } catch(e){}
-    renderStatic(); renderChips(); renderGrid(); renderSearchResults(); renderWelcome(); renderNotif();
+    renderStatic(); renderChips(); renderDateFilter(); renderGrid(); renderSearchResults(); renderWelcome(); renderNotif(); renderFestival(); tickClock();
     if (!$("ownerWrap").hidden) renderOwnerPanel();
     if (currentId){
       for (var i = 0; i < ARTICLES.length; i++){
@@ -3563,6 +3977,20 @@ var ARTICLES = [
   $("welcomeModal").addEventListener("click", function(ev){
     if (ev.target === this) dismissWelcome();
   });
+  $("datePick").addEventListener("change", function(){
+    if (this.value){
+      dateFilter = {from: this.value, to: this.value, key: "day"};
+      renderDateFilter(); renderGrid();
+    } else {
+      clearDateFilter();
+    }
+  });
+  $("dateClear").addEventListener("click", clearDateFilter);
+  $("festClose").addEventListener("click", closeFestival);
+  $("festThanks").addEventListener("click", closeFestival);
+  $("festModal").addEventListener("click", function(ev){
+    if (ev.target === this) closeFestival();
+  });
   $("authModal").addEventListener("click", function(ev){
     if (ev.target === this) this.classList.remove("open");
   });
@@ -3604,6 +4032,7 @@ var ARTICLES = [
       $("ownerModal").classList.remove("open");
       hideSearchResults();
       closeNotifPanel();
+      if ($("festModal").classList.contains("open")) closeFestival();
       dismissWelcome();
     }
   });
@@ -3625,7 +4054,14 @@ var ARTICLES = [
   renderStatic(); renderChips(); renderGrid(); route();
   renderNotif();
   setTimeout(function(){ positionNavInk(false); }, 400);
+  renderFestival();
+  renderDateFilter();
+  tickClock();
+  setInterval(tickClock, 1000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) tickClock(); });
+  window.addEventListener("focus", tickClock);
   maybeShowWelcome();
+  maybeShowFestival();
   maybeBrowserNotify();
 })();
 </script>
