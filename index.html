@@ -431,6 +431,58 @@ footer li a:hover{color:var(--text)}
 .meaning-box p{margin:0;line-height:1.7}
 .article-source{font-size:.95rem;margin:0 0 22px}
 .article-source a{color:inherit;font-weight:650}
+
+/* ArticleHub Assistant: site ke articles se jawab dene wala chat.
+   Neeche-left gol button (right me "A" text-size button hai, takraav nahi).
+   Rang sirf theme variables se — dark/light dono me saaf padhe. */
+.asst-btn{position:fixed;left:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:65;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:0 18px;min-height:48px;font-weight:700;font-size:.98rem;box-shadow:0 8px 22px rgba(40,30,12,.28);touch-action:manipulation}
+.asst-btn svg{width:20px;height:20px;flex:none}
+.asst-panel{position:fixed;left:16px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:66;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100dvh - 108px));display:flex;flex-direction:column;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;box-shadow:0 24px 56px rgba(40,30,12,.32);overflow:hidden}
+.asst-panel[hidden]{display:none}
+.asst-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 12px;border-bottom:1px solid var(--border);background:var(--surface)}
+.asst-head h2{font-family:var(--serif);font-size:1.18rem;font-weight:700;line-height:1.25}
+.asst-head p{color:var(--dim);font-size:.84rem;line-height:1.45;margin-top:2px}
+.asst-close{flex:none;width:38px;height:38px;min-height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.05rem;line-height:1;display:grid;place-items:center;padding:0;touch-action:manipulation}
+.asst-close:hover{background:var(--surface-alt)}
+.asst-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg);overscroll-behavior:contain}
+.asst-msg{max-width:92%;padding:11px 14px;border-radius:16px;line-height:1.6;font-size:.97rem;overflow-wrap:anywhere}
+.asst-msg.bot{align-self:flex-start;background:var(--surface);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:6px}
+.asst-msg.user{align-self:flex-end;background:var(--ink-btn);color:var(--on-ink-btn);border-bottom-right-radius:6px}
+.asst-msg .asst-intro{margin:0}
+.asst-card{display:flex;gap:11px;background:var(--bg);border:1px solid var(--border);border-radius:13px;padding:10px;margin-top:10px;text-align:left}
+.asst-card img{width:66px;height:50px;object-fit:cover;border-radius:9px;flex:none;background:var(--surface-alt)}
+.asst-card .ac-body{min-width:0}
+.asst-card .ac-title{font-family:var(--serif);font-weight:700;font-size:.98rem;line-height:1.32}
+.asst-card .ac-meta{color:var(--dim);font-size:.79rem;margin-top:3px}
+.asst-card .ac-sum{color:var(--dim);font-size:.87rem;line-height:1.5;margin-top:5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.asst-read{display:inline-block;margin-top:7px;color:var(--accent);font-weight:700;text-decoration:none;padding:4px 0}
+.asst-action{display:inline-block;margin-top:10px;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:0 20px;font-weight:700;font-size:.94rem;min-height:42px;touch-action:manipulation}
+.asst-typing{display:inline-flex;gap:5px;align-items:center;padding:4px 2px}
+.asst-typing span{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:asstBlink 1s infinite}
+.asst-typing span:nth-child(2){animation-delay:.18s}
+.asst-typing span:nth-child(3){animation-delay:.36s}
+@keyframes asstBlink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.asst-chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;border-top:1px solid var(--border);background:var(--surface)}
+.asst-chip{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:0 14px;font-weight:600;font-size:.88rem;min-height:37px;touch-action:manipulation}
+.asst-chip:hover,.asst-chip:focus-visible{background:var(--surface-alt)}
+.asst-form{display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--border);background:var(--surface)}
+.asst-form input{flex:1;min-width:0;padding:0 16px;min-height:46px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;font-family:inherit;outline:none}
+.asst-form input:focus{border-color:var(--accent)}
+.asst-send{flex:none;width:46px;height:46px;min-height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;padding:0;touch-action:manipulation}
+.asst-send svg{width:19px;height:19px}
+.asst-send[disabled]{opacity:.45;cursor:default}
+.asst-mic{flex:none;width:46px;height:46px;min-height:46px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--text);display:grid;place-items:center;padding:0;touch-action:manipulation}
+.asst-mic svg{width:19px;height:19px}
+.asst-mic[hidden]{display:none}
+.asst-mic.listening{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (max-width:680px){
+  .asst-btn{left:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:46px;padding:0 15px;font-size:.94rem}
+  .asst-panel{left:12px;right:12px;width:auto;bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:min(74dvh,calc(100dvh - 92px));border-radius:18px}
+  .asst-msg{max-width:94%}
+}
+@media (prefers-reduced-motion:reduce){
+  .asst-typing span{animation:none;opacity:.6}
+}
 </style>
 </head>
 <body>
@@ -718,6 +770,31 @@ footer li a:hover{color:var(--text)}
     <p class="fest-credit" id="festCredit" hidden></p>
   </div>
 </div>
+
+<button type="button" class="asst-btn" id="asstBtn" aria-expanded="false" aria-controls="asstPanel" aria-label="ArticleHub Assistant — Ask">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span>Ask · पूछें</span>
+</button>
+<section class="asst-panel" id="asstPanel" hidden aria-label="ArticleHub Assistant">
+  <div class="asst-head">
+    <div>
+      <h2>ArticleHub Assistant</h2>
+      <p id="asstSub">Answers from ArticleHub articles</p>
+    </div>
+    <button type="button" class="asst-close" id="asstClose" aria-label="Close assistant">&#10005;</button>
+  </div>
+  <div class="asst-msgs" id="asstMsgs" aria-live="polite"></div>
+  <div class="asst-chips" id="asstChips"></div>
+  <form class="asst-form" id="asstForm">
+    <button type="button" class="asst-mic" id="asstMic" hidden aria-label="Speak your question">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
+    <input type="text" id="asstInput" autocomplete="off" enterkeyhint="send" aria-label="Ask ArticleHub Assistant">
+    <button type="submit" class="asst-send" id="asstSend" disabled aria-label="Send">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </form>
+</section>
 
 <div class="tsize-wrap" id="tsizeWrap">
   <div class="tsize-panel" id="tsizePanel" hidden>
@@ -4865,7 +4942,7 @@ var ARTICLES = [
 
   function setLang(next){
     lang = next; /* not saved: next fresh visit starts in English again */
-    renderStatic(); renderChips(); renderDateFilter(); renderGrid(); renderSearchResults(); renderWelcome(); renderNotif(); renderFestival(); tickClock();
+    renderStatic(); renderChips(); renderDateFilter(); renderGrid(); renderSearchResults(); renderWelcome(); renderNotif(); renderFestival(); tickClock(); renderAssistantLabels();
     if (!$("ownerWrap").hidden) renderOwnerPanel();
     if (currentId){
       for (var i = 0; i < ARTICLES.length; i++){
@@ -5132,6 +5209,7 @@ var ARTICLES = [
       closeNotifPanel();
       closeDatePop();
       closeTextSize();
+      closeAssistant();
       if ($("festModal").classList.contains("open")) closeFestival();
       dismissWelcome();
     }
@@ -5148,6 +5226,496 @@ var ARTICLES = [
       navScrollSpy();
     });
   }, {passive: true});
+
+  /* ============================================================
+     ARTICLEHUB ASSISTANT — site ke apne articles se jawab.
+     Koi bahari AI / API key nahi: jawab sirf ARTICLES data se,
+     kuch invent nahi hota. Index pehli baar khulne par banta hai
+     (lazy), taaki page load slow na ho. Chat history sirf is
+     session ke liye memory me rehti hai, kahin save nahi hoti.
+     ============================================================ */
+  var asstInited = false, asstIndex = null, asstGreeted = false, asstBusy = false;
+  var ASST_STR = {
+    en: {
+      sub: "Answers from ArticleHub articles",
+      placeholder: "Ask… e.g. gold price, Delhi news",
+      greet: "Namaste! I am the ArticleHub Assistant. I answer only from ArticleHub's {n} articles — ask me about today's news, gold price, cricket, jobs or form dates.",
+      intro: "Here is what ArticleHub has on this (latest: {date}):",
+      top5Intro: "Today's Top 5 on ArticleHub:",
+      top5OldIntro: "The latest Top 5 on ArticleHub ({date}):",
+      catIntro: "Latest in {cat} on ArticleHub:",
+      noMatch: "Sorry, I could not find any article on this topic on ArticleHub yet, so I will not guess an answer. Try one of these:",
+      read: "Read →",
+      explainChip: "Explain this article simply",
+      explainIntro: "In simple words:",
+      meaningLabel: "What it means for you:",
+      subscribeAns: "Subscribing is completely free. Fill your name and email in the free Subscribe section below and the day's new articles will reach your inbox every morning.",
+      subscribeBtn: "Go to free Subscribe ↓",
+      loginAns: "Reading is always free, no account needed. Tap the Login button at the top to log in or make a free account — then you can like, bookmark and comment.",
+      loginBtn: "Open Login",
+      chips: [
+        {label: "Today's Top 5", q: "Today's Top 5"},
+        {label: "Delhi News", q: "Delhi News"},
+        {label: "Gold price", q: "gold price"},
+        {label: "Cricket", q: "cricket"},
+        {label: "Jobs / form last date", q: "job form last date"},
+        {label: "Share Market", q: "share market"}
+      ]
+    },
+    hi: {
+      sub: "Site की खबरों से जवाब देता है",
+      placeholder: "पूछें… जैसे: सोने का भाव, दिल्ली न्यूज़",
+      greet: "नमस्ते! मैं ArticleHub Assistant हूँ। मैं सिर्फ़ ArticleHub के {n} articles से जवाब देता हूँ — आज की खबर, सोने का भाव, क्रिकेट, नौकरी या फॉर्म की तारीख़ पूछिए।",
+      intro: "ArticleHub पर इस बारे में यह खबर है ({date} की):",
+      top5Intro: "ArticleHub पर आज की 5 बड़ी खबरें:",
+      top5OldIntro: "ArticleHub की ताज़ा 5 बड़ी खबरें ({date}):",
+      catIntro: "ArticleHub पर {cat} की ताज़ा खबरें:",
+      noMatch: "माफ़ कीजिए, इस विषय पर ArticleHub पर अभी कोई article नहीं मिला, इसलिए मैं अंदाज़ा नहीं लगाऊँगा। इनमें से कुछ पूछकर देखें:",
+      read: "पढ़ें →",
+      explainChip: "इस article को आसान भाषा में समझाओ",
+      explainIntro: "आसान भाषा में:",
+      meaningLabel: "आपके लिए मतलब:",
+      subscribeAns: "Subscribe बिल्कुल मुफ़्त है। नीचे वाले मुफ़्त Subscribe section में नाम और email भर दीजिए, रोज़ सुबह दिन के नए article आपके inbox में पहुँचेंगे।",
+      subscribeBtn: "मुफ़्त Subscribe पर जाएँ ↓",
+      loginAns: "पढ़ना हमेशा मुफ़्त है, account ज़रूरी नहीं। Like, bookmark और comment के लिए ऊपर Login बटन दबाकर लॉगिन करें या मुफ़्त account बनाएँ।",
+      loginBtn: "Login खोलें",
+      chips: [
+        {label: "आज की 5 बड़ी खबरें", q: "आज की 5 बड़ी खबरें"},
+        {label: "दिल्ली न्यूज़", q: "दिल्ली न्यूज़"},
+        {label: "सोने का भाव", q: "सोने का भाव"},
+        {label: "क्रिकेट", q: "क्रिकेट"},
+        {label: "नौकरी / फॉर्म अंतिम तिथि", q: "नौकरी फॉर्म अंतिम तिथि"},
+        {label: "शेयर बाज़ार", q: "शेयर बाज़ार"}
+      ]
+    },
+    hinglish: {
+      sub: "Site ki khabron se jawab deta hai",
+      placeholder: "Poochho… jaise: sona ka rate, Delhi news",
+      greet: "Namaste! Main ArticleHub Assistant hoon. Main sirf ArticleHub ke {n} articles se jawab deta hoon — aaj ki khabar, sona ka rate, cricket, naukri ya form ki date poochho.",
+      intro: "ArticleHub par is par ye khabar hai ({date} ki):",
+      top5Intro: "ArticleHub par aaj ki Top 5 khabrein:",
+      top5OldIntro: "ArticleHub ki latest Top 5 khabrein ({date}):",
+      catIntro: "ArticleHub par {cat} ki latest khabrein:",
+      noMatch: "Sorry, is topic par ArticleHub par abhi koi article nahi mila, isliye main andaza nahi lagaunga. Inme se kuch poochh kar dekho:",
+      read: "Padho →",
+      explainChip: "Is article ko simple mein samjhao",
+      explainIntro: "Simple shabdon mein:",
+      meaningLabel: "Tumhare liye matlab:",
+      subscribeAns: "Subscribe bilkul free hai. Neeche wale free Subscribe section mein naam aur email bhar do, roz subah din ke naye articles tumhare inbox mein pahunchenge.",
+      subscribeBtn: "Free Subscribe par jao ↓",
+      loginAns: "Padhna hamesha free hai, account zaroori nahi. Like, bookmark aur comment ke liye upar Login button dabakar login karo ya free account banao.",
+      loginBtn: "Login kholo",
+      chips: [
+        {label: "Aaj ki Top 5", q: "aaj ki top 5 khabrein"},
+        {label: "Delhi News", q: "Delhi news"},
+        {label: "Sona ka rate", q: "sona ka rate kya hai"},
+        {label: "Cricket match", q: "cricket match"},
+        {label: "Naukri / form last date", q: "naukri form last date"},
+        {label: "Share bazaar", q: "share bazaar"}
+      ]
+    }
+  };
+  /* Ek hi baat ke alag-alag naam: English / Hindi / Hinglish. */
+  var ASST_SYN = [
+    ["gold","sona","सोना","सोने","स्वर्ण"],
+    ["silver","chandi","चांदी","चाँदी"],
+    ["price","rate","daam","bhav","भाव","दाम","कीमत","रेट"],
+    ["fog","kohra","कोहरा","धुंध","dhundh"],
+    ["weather","mausam","मौसम"],
+    ["rain","barish","बारिश","वर्षा"],
+    ["job","jobs","naukri","vacancy","bharti","नौकरी","भर्ती","रोजगार","रिक्ति"],
+    ["form","फॉर्म","आवेदन"],
+    ["admit","प्रवेश"],
+    ["result","परिणाम","नतीजा"],
+    ["deadline","अंतिम","आखिरी","last"],
+    ["market","bazaar","बाज़ार","बाजार","sensex","nifty","share","शेयर","ipo"],
+    ["cricket","क्रिकेट","ipl","match","मैच"],
+    ["delhi","दिल्ली","metro","मेट्रो","traffic","ट्रैफिक","aqi","hawa","हवा","प्रदूषण","pollution"],
+    ["government","sarkar","सरकार","yojana","योजना","scheme","niyam","नियम","rule","rules"],
+    ["petrol","diesel","lpg","पेट्रोल","डीज़ल","डीजल"],
+    ["train","railway","रेलवे","ट्रेन","ticket","टिकट"],
+    ["mobile","recharge","whatsapp","phone","फोन","मोबाइल","रिचार्ज"],
+    ["bollywood","film","movie","ott","फिल्म","मूवी","बॉलीवुड","सिनेमा"],
+    ["health","sehat","स्वास्थ्य","सेहत"],
+    ["exam","padhai","upsc","ssc","परीक्षा","पढ़ाई","nda","cds"],
+    ["travel","yatra","यात्रा","trip","ghumna","घूमना"],
+    ["fitness","exercise","फिटनेस","व्यायाम","कसरत"],
+    ["motivation","प्रेरणा","hosla","हौसला"]
+  ];
+  var ASST_CAT_SYN = {
+    "Delhi News": ["delhi","दिल्ली"],
+    "India News": ["india","भारत","देश"],
+    "Government & Rules": ["government","sarkar","सरकार","yojana","योजना","niyam","नियम"],
+    "Share Market": ["share","market","bazaar","बाज़ार","बाजार","sensex","nifty","ipo","शेयर"],
+    "Cricket": ["cricket","क्रिकेट","ipl"],
+    "Technology": ["technology","tech","टेक्नोलॉजी"],
+    "Travel": ["travel","yatra","यात्रा"],
+    "Bollywood": ["bollywood","film","movie","फिल्म","बॉलीवुड"],
+    "Fitness": ["fitness","फिटनेस"],
+    "Lifestyle": ["lifestyle","लाइफस्टाइल"],
+    "Motivation": ["motivation","प्रेरणा"]
+  };
+  var ASST_STOP = {};
+  ("the a an is are what when where who how tell me about please show give news latest today " +
+   "kya hai hain ka ki ke mein me mujhe batao bataiye aaj taza khabar khabrein " +
+   "क्या है हैं का की के में मुझे बताओ बताइए आज ताज़ा खबर खबरें न्यूज़ समाचार बड़ी बड़ी").split(" ")
+    .forEach(function(w){ ASST_STOP[w] = 1; });
+  var ASST_HINGLISH = {};
+  ("kya hai hain batao bataiye mujhe aaj khabar khabrein sona chandi kohra mausam barish naukri bharti " +
+   "bazaar sarkar yojana niyam padhai yatra sehat hawa daam kaise chahiye karun karo wala wali nahi bhi " +
+   "aur mera meri kab kahan kaun kitna samjhao").split(" ")
+    .forEach(function(w){ ASST_HINGLISH[w] = 1; });
+
+  function asstSiteLang(){ return lang === "hi" ? "hi" : "en"; }
+  function asstDetectLang(q){
+    if (/[\u0900-\u097F]/.test(q)) return "hi";
+    var toks = asstTokens(q);
+    for (var i = 0; i < toks.length; i++) if (ASST_HINGLISH[toks[i]]) return "hinglish";
+    return "en";
+  }
+  function asstTokens(q){
+    return String(q).toLowerCase()
+      .replace(/[?.,!;:"'()\[\]{}|\\\/_+=<>@#$%^&*~`-]+/g, " ")
+      .split(/\s+/)
+      .filter(function(t){ return t.length > 0; });
+  }
+  function asstSynVariants(token){
+    for (var i = 0; i < ASST_SYN.length; i++)
+      if (ASST_SYN[i].indexOf(token) !== -1) return ASST_SYN[i];
+    return [token];
+  }
+  function asstTodayIso(){
+    var n = new Date();
+    return n.getFullYear() + "-" + pad2(n.getMonth() + 1) + "-" + pad2(n.getDate());
+  }
+  function asstAgeDays(iso){
+    var d = new Date(iso + "T00:00:00"), t = new Date(asstTodayIso() + "T00:00:00");
+    return Math.round((t - d) / 86400000);
+  }
+  function asstDateText(iso, rl){
+    var p = iso.split("-"), d = parseInt(p[2], 10), m = parseInt(p[1], 10) - 1;
+    return rl === "hi"
+      ? d + " " + HI_MONTHS_S[m] + " " + p[0]
+      : d + " " + EN_MONTHS_S[m] + " " + p[0];
+  }
+  function asstContains(hay, v){
+    if (/^[a-z0-9]+$/.test(v)){
+      var re = new RegExp("(^|[^a-z0-9])" + v + "(s|es)?([^a-z0-9]|$)");
+      return re.test(hay);
+    }
+    /* Hindi shabd: "भाव" ko "भावनाएं" me match na karo — shabd ki seema dekho,
+       sirf aam pratyay (ों, यों, ें) chalega. */
+    var reHi = new RegExp("(^|[^\u0900-\u097F])" + v + "(यों|ों|ें|ं)?([^\u0900-\u097F]|$)");
+    return reHi.test(hay);
+  }
+  function asstFreshCmp(x, y){
+    if (x.date !== y.date) return x.date < y.date ? 1 : -1;
+    if (!!x.top !== !!y.top) return x.top ? -1 : 1;
+    return ARTICLES.indexOf(x) - ARTICLES.indexOf(y);
+  }
+  function asstBuildIndex(){
+    if (asstIndex) return;
+    asstIndex = ARTICLES.map(function(a){
+      var meaning = a.meaning || {};
+      return {
+        a: a,
+        title: (a.en.title + " " + a.hi.title).toLowerCase(),
+        cat: (a.cat + " " + (CAT_HI[a.cat] || "")).toLowerCase(),
+        summ: (a.en.excerpt + " " + a.hi.excerpt + " " +
+               (meaning.en || "") + " " + (meaning.hi || "")).toLowerCase(),
+        body: (a.en.body.join(" ") + " " + a.hi.body.join(" ")).toLowerCase()
+      };
+    });
+  }
+  function asstVisible(a){ return !isHidden(a.id) || isOwner(); }
+  function asstTop5(){
+    var today = asstTodayIso();
+    var tops = ARTICLES.filter(function(a){ return a.top && a.date === today && asstVisible(a); });
+    if (tops.length) return {list: tops.slice(0, 5), date: today, isToday: true};
+    var flagged = ARTICLES.filter(function(a){ return a.top && asstVisible(a); })
+      .sort(asstFreshCmp);
+    if (flagged.length){
+      var d0 = flagged[0].date;
+      return {list: flagged.filter(function(a){ return a.date === d0; }).slice(0, 5),
+              date: d0, isToday: false};
+    }
+    var latest = ARTICLES.filter(asstVisible).sort(asstFreshCmp).slice(0, 5);
+    return {list: latest, date: latest.length ? latest[0].date : today, isToday: false};
+  }
+  function asstSearch(q){
+    asstBuildIndex();
+    var raw = asstTokens(q);
+    var freshIntent = raw.some(function(t){
+      return ["aaj","today","latest","taza","abhi","आज","ताज़ा","अभी"].indexOf(t) !== -1;
+    });
+    var toks = raw.filter(function(t){ return !ASST_STOP[t] && t.length >= 2; });
+    var seen = {}, uniq = [];
+    toks.forEach(function(t){ if (!seen[t]){ seen[t] = 1; uniq.push(t); } });
+    var phrase = uniq.join(" ");
+    var scored = [];
+    asstIndex.forEach(function(ix){
+      var a = ix.a;
+      if (!asstVisible(a)) return;
+      var score = 0, strongScore = 0, strongTokens = 0;
+      uniq.forEach(function(t){
+        var variants = asstSynVariants(t), best = 0;
+        variants.forEach(function(v){
+          if (asstContains(ix.title, v)) best = Math.max(best, 6);
+          else if (asstContains(ix.cat, v)) best = Math.max(best, 4);
+          else if (asstContains(ix.summ, v)) best = Math.max(best, 3);
+          else if (asstContains(ix.body, v)) best = Math.max(best, 1);
+        });
+        if (best >= 3){ strongScore += best; strongTokens++; }
+        score += best;
+      });
+      if (phrase.length > 3 && ix.title.indexOf(phrase) !== -1) score += 8;
+      var age = asstAgeDays(a.date);
+      if (age === 0) score += 3; else if (age === 1) score += 2; else if (age <= 3) score += 1;
+      if (a.top) score += 2;
+      if (freshIntent){
+        if (age === 0) score += 5;
+        else if (age > 7) score -= 5;
+      }
+      if ((strongScore >= 6 && strongTokens * 2 > uniq.length) ||
+          (strongScore >= 3 && uniq.length === 1))
+        scored.push({a: a, score: score});
+    });
+    scored.sort(function(x, y){
+      if (y.score !== x.score) return y.score - x.score;
+      return asstFreshCmp(x.a, y.a);
+    });
+    return scored.slice(0, 3).map(function(s){ return s.a; });
+  }
+  function asstCategoryOf(q){
+    var toks = asstTokens(q).filter(function(t){ return !ASST_STOP[t]; });
+    var found = null;
+    CATEGORIES.forEach(function(cat){
+      var syns = ASST_CAT_SYN[cat] || [];
+      if (toks.some(function(t){ return syns.indexOf(t) !== -1; })) found = cat;
+    });
+    if (!found) return null;
+    var rest = toks.filter(function(t){
+      return (ASST_CAT_SYN[found] || []).indexOf(t) === -1 &&
+             ["news","match","मैच","न्यूज़"].indexOf(t) === -1;
+    });
+    return rest.length <= 1 ? found : null;
+  }
+  function asstCardHTML(a, rl){
+    var lf = rl === "hi" ? "hi" : "en";
+    var c = a[lf];
+    var sum = (a.meaning && a.meaning[lf]) || c.excerpt || "";
+    if (sum.length > 190) sum = sum.slice(0, 190).replace(/\s+\S*$/, "") + "…";
+    var cat = rl === "hi" ? (CAT_HI[a.cat] || a.cat) : a.cat;
+    return '<div class="asst-card">' +
+      '<img src="' + articleImg(a) + '" alt="" loading="lazy" decoding="async"' + imgFallback(a) + '>' +
+      '<div class="ac-body">' +
+        '<div class="ac-title">' + esc(c.title) + '</div>' +
+        '<div class="ac-meta">' + esc(cat) + ' · ' + esc(asstDateText(a.date, rl)) + '</div>' +
+        '<p class="ac-sum">' + esc(sum) + '</p>' +
+        '<a class="asst-read" href="#a/' + esc(a.id) + '">' + esc(ASST_STR[rl].read) + '</a>' +
+      '</div></div>';
+  }
+  function asstCardsHTML(list, rl){
+    return list.map(function(a){ return asstCardHTML(a, rl); }).join("");
+  }
+  function asstScrollDown(){
+    var m = $("asstMsgs");
+    m.scrollTop = m.scrollHeight;
+  }
+  function asstAddMsg(cls, html){
+    var d = document.createElement("div");
+    d.className = "asst-msg " + cls;
+    d.innerHTML = html;
+    $("asstMsgs").appendChild(d);
+    asstScrollDown();
+    return d;
+  }
+  function asstRenderChips(rl){
+    var s = ASST_STR[rl];
+    var html = "";
+    if (currentId)
+      html += '<button type="button" class="asst-chip" data-q="__explain__">' +
+              esc(s.explainChip) + '</button>';
+    html += s.chips.map(function(c){
+      return '<button type="button" class="asst-chip" data-q="' + esc(c.q) + '">' +
+             esc(c.label) + '</button>';
+    }).join("");
+    $("asstChips").innerHTML = html;
+  }
+  function asstAnswer(q, rl){
+    var s = ASST_STR[rl];
+    var low = " " + String(q).toLowerCase() + " ";
+    /* Greeting */
+    if (/^\s*(hi|hello|hey|namaste|namaskar|नमस्ते|नमस्कार|हैलो|हेलो)[\s!.]*$/i.test(q)){
+      return {html: '<p class="asst-intro">' +
+        esc(s.greet.replace("{n}", ARTICLES.length)) + '</p>'};
+    }
+    /* Is article ko simple mein samjhao */
+    if (q === "__explain__" || (currentId &&
+        /(samjhao|explain|समझाओ|आसान)/.test(low) &&
+        /(article|is|this|yeh|ye|इस|यह)/.test(low))){
+      var cur = null;
+      ARTICLES.forEach(function(a){ if (a.id === currentId) cur = a; });
+      if (cur){
+        var lf = rl === "hi" ? "hi" : "en";
+        var html = '<p class="asst-intro"><strong>' + esc(s.explainIntro) + '</strong> ' +
+          esc(cur[lf].excerpt) + '</p>';
+        if (cur.meaning && cur.meaning[lf])
+          html += '<p class="asst-intro" style="margin-top:8px"><strong>' +
+            esc(s.meaningLabel) + '</strong> ' + esc(cur.meaning[lf]) + '</p>';
+        return {html: html};
+      }
+    }
+    /* Subscribe / Login */
+    if (/(subscribe|subscription|सब्सक्राइब)/.test(low)){
+      return {html: '<p class="asst-intro">' + esc(s.subscribeAns) + '</p>' +
+        '<button type="button" class="asst-action" data-act="subscribe">' +
+        esc(s.subscribeBtn) + '</button>'};
+    }
+    if (/(login|log in|sign ?up|account|लॉगिन|अकाउंट)/.test(low)){
+      return {html: '<p class="asst-intro">' + esc(s.loginAns) + '</p>' +
+        '<button type="button" class="asst-action" data-act="login">' +
+        esc(s.loginBtn) + '</button>'};
+    }
+    /* Top 5 */
+    if (/(top\s*5|top five|badi khabar|बड़ी खबर|बड़ी खबर|मुख्य खबर)/.test(low)){
+      var t5 = asstTop5();
+      var intro5 = t5.isToday ? s.top5Intro
+        : s.top5OldIntro.replace("{date}", asstDateText(t5.date, rl));
+      return {html: '<p class="asst-intro">' + esc(intro5) + '</p>' +
+        asstCardsHTML(t5.list, rl)};
+    }
+    /* Category ki latest khabrein */
+    var cat = asstCategoryOf(q);
+    if (cat){
+      var inCat = ARTICLES.filter(function(a){ return a.cat === cat && asstVisible(a); })
+        .sort(asstFreshCmp).slice(0, 3);
+      if (inCat.length){
+        var catNameRl = rl === "hi" ? (CAT_HI[cat] || cat) : cat;
+        return {html: '<p class="asst-intro">' +
+          esc(s.catIntro.replace("{cat}", catNameRl)) + '</p>' +
+          asstCardsHTML(inCat, rl)};
+      }
+    }
+    /* Articles me khojo */
+    var hits = asstSearch(q);
+    if (hits.length){
+      return {html: '<p class="asst-intro">' +
+        esc(s.intro.replace("{date}", asstDateText(hits[0].date, rl))) + '</p>' +
+        asstCardsHTML(hits, rl)};
+    }
+    return {html: '<p class="asst-intro">' + esc(s.noMatch) + '</p>'};
+  }
+  function asstAsk(q, displayText){
+    if (asstBusy) return;
+    var rl = q === "__explain__" ? asstSiteLang() : asstDetectLang(q);
+    asstAddMsg("user", esc(displayText || q));
+    asstBusy = true;
+    var typing = asstAddMsg("bot",
+      '<span class="asst-typing" aria-label="…"><span></span><span></span><span></span></span>');
+    setTimeout(function(){
+      var ans = asstAnswer(q, rl);
+      typing.innerHTML = ans.html;
+      asstBusy = false;
+      asstRenderChips(rl);
+      asstScrollDown();
+    }, 450);
+  }
+  function renderAssistantLabels(){
+    if (!asstInited) return;
+    var s = ASST_STR[asstSiteLang()];
+    $("asstSub").textContent = s.sub;
+    $("asstInput").placeholder = s.placeholder;
+    if (!$("asstPanel").hidden) asstRenderChips(asstSiteLang());
+  }
+  function openAssistant(){
+    asstBuildIndex();
+    var panel = $("asstPanel");
+    panel.hidden = false;
+    $("asstBtn").setAttribute("aria-expanded", "true");
+    renderAssistantLabels();
+    if (!asstGreeted){
+      asstGreeted = true;
+      var s = ASST_STR[asstSiteLang()];
+      asstAddMsg("bot", '<p class="asst-intro">' +
+        esc(s.greet.replace("{n}", ARTICLES.length)) + '</p>');
+    }
+    asstRenderChips(asstSiteLang());
+    asstScrollDown();
+    if (window.matchMedia && window.matchMedia("(min-width: 681px)").matches)
+      $("asstInput").focus();
+  }
+  function closeAssistant(){
+    var panel = $("asstPanel");
+    if (!panel || panel.hidden) return;
+    panel.hidden = true;
+    $("asstBtn").setAttribute("aria-expanded", "false");
+  }
+  function initAssistant(){
+    if (asstInited) return;
+    asstInited = true;
+    var panel = $("asstPanel"), input = $("asstInput"), send = $("asstSend");
+    $("asstBtn").addEventListener("click", function(){
+      if (panel.hidden) openAssistant(); else closeAssistant();
+    });
+    $("asstClose").addEventListener("click", closeAssistant);
+    input.addEventListener("input", function(){
+      send.disabled = !input.value.trim();
+    });
+    $("asstForm").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      send.disabled = true;
+      asstAsk(q);
+    });
+    $("asstChips").addEventListener("click", function(ev){
+      var btn = ev.target.closest ? ev.target.closest(".asst-chip") : null;
+      if (!btn) return;
+      asstAsk(btn.getAttribute("data-q"), btn.textContent.trim());
+    });
+    $("asstMsgs").addEventListener("click", function(ev){
+      var read = ev.target.closest ? ev.target.closest(".asst-read") : null;
+      if (read){ closeAssistant(); return; }
+      var act = ev.target.closest ? ev.target.closest(".asst-action") : null;
+      if (!act) return;
+      if (act.getAttribute("data-act") === "subscribe"){
+        closeAssistant();
+        goHome();
+        setTimeout(function(){
+          $("subscribeSection").scrollIntoView({behavior: "smooth", block: "start"});
+        }, 60);
+      } else if (act.getAttribute("data-act") === "login"){
+        closeAssistant();
+        openAuth("login");
+      }
+    });
+    /* Mic: sirf tab, jab browser support kare; permission sirf tap par. */
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR){
+      var mic = $("asstMic");
+      mic.hidden = false;
+      mic.addEventListener("click", function(){
+        try {
+          var rec = new SR();
+          rec.lang = lang === "hi" ? "hi-IN" : "en-IN";
+          rec.interimResults = false;
+          mic.classList.add("listening");
+          rec.onresult = function(ev){
+            var text = ev.results[0][0].transcript;
+            mic.classList.remove("listening");
+            if (text && text.trim()) asstAsk(text.trim());
+          };
+          rec.onerror = function(){ mic.classList.remove("listening"); };
+          rec.onend = function(){ mic.classList.remove("listening"); };
+          rec.start();
+        } catch(e){ mic.classList.remove("listening"); }
+      });
+    }
+    renderAssistantLabels();
+  }
+  initAssistant();
 
   initGA();
   countSiteVisit();
