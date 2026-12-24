@@ -253,6 +253,27 @@ footer li a{display:inline-block;padding:6px 0;color:var(--dim);text-decoration:
 footer li a:hover{color:var(--text)}
 .footer-bottom{border-top:1px solid var(--border);margin-top:34px;padding-top:20px;color:var(--dim);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
 
+.view-count{display:inline-flex;align-items:center;gap:6px}
+.view-count svg{width:17px;height:17px;flex:none}
+.view-count[hidden]{display:none}
+.consent-note{text-align:center;color:var(--dim);font-size:.86rem;margin-top:14px;line-height:1.55}
+.owner-note{color:var(--dim);font-size:.92rem;line-height:1.6;margin:10px 0 4px}
+.owner-note strong{color:var(--text)}
+.stat-grid.all-stats{grid-template-columns:repeat(2,1fr);max-width:560px}
+.stat-grid.local-stats{grid-template-columns:repeat(3,1fr)}
+.top-rank{font-family:var(--serif);font-weight:700;font-size:1.15rem;min-width:2rem;text-align:center}
+.top-views{font-weight:700;white-space:nowrap}
+.contact-form{flex:1 1 340px;max-width:440px;width:100%}
+.contact-form .field{margin-bottom:12px}
+.contact-form textarea{min-height:96px;resize:vertical}
+.contact-form .consent-note{text-align:left;margin-top:10px}
+.contact-left{flex:1 1 280px}
+.contact-left .contact-mail{margin-top:18px}
+@media (max-width:680px){
+  .stat-grid.local-stats{grid-template-columns:repeat(2,1fr)}
+  .contact-form{max-width:none}
+}
+
 @media (max-width:980px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .related .grid{grid-template-columns:repeat(2,1fr)}
@@ -361,14 +382,31 @@ footer li a:hover{color:var(--text)}
 
 <section class="wrap" id="contact" aria-labelledby="contactTitle">
   <div class="contact-section">
-    <div>
+    <div class="contact-left">
       <h2 id="contactTitle"></h2>
       <p id="contactText"></p>
+      <a class="contact-mail" href="mailto:ac4955917@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        ac4955917@gmail.com
+      </a>
     </div>
-    <a class="contact-mail" href="mailto:ac4955917@gmail.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-      ac4955917@gmail.com
-    </a>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="auth-error" id="contactError" role="alert"></div>
+      <div class="field">
+        <label for="contactName" id="contactNameLabel"></label>
+        <input type="text" id="contactName" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="contactEmail" id="contactEmailLabel"></label>
+        <input type="email" id="contactEmail" autocomplete="email" inputmode="email">
+      </div>
+      <div class="field">
+        <label for="contactMessage" id="contactMessageLabel"></label>
+        <textarea id="contactMessage" maxlength="2000"></textarea>
+      </div>
+      <button type="submit" class="auth-submit" id="contactSend"></button>
+      <p class="consent-note" id="contactConsent"></p>
+    </form>
   </div>
 </section>
 
@@ -428,8 +466,31 @@ footer li a:hover{color:var(--text)}
       <button type="submit" class="auth-submit" id="authSubmit"></button>
     </form>
     <button type="button" class="guest-btn" id="guestBtn"></button>
+    <p class="consent-note" id="signupConsent"></p>
     <p class="device-note" id="deviceNote"></p>
     <button class="close" id="authClose" type="button"></button>
+  </div>
+</div>
+
+<div class="modal-bg" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="subscribeTitle">
+  <div class="modal">
+    <h3 id="subscribeTitle"></h3>
+    <p class="sub" id="subscribeSub"></p>
+    <div class="auth-error" id="subscribeError" role="alert"></div>
+    <form id="subscribeForm" novalidate>
+      <div class="field">
+        <label for="subscribeName" id="subscribeNameLabel"></label>
+        <input type="text" id="subscribeName" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="subscribeEmail" id="subscribeEmailLabel"></label>
+        <input type="email" id="subscribeEmail" autocomplete="email" inputmode="email">
+      </div>
+      <button type="submit" class="auth-submit" id="subscribeSubmit"></button>
+    </form>
+    <p class="consent-note" id="subscribeConsent"></p>
+    <button type="button" class="guest-btn" id="subscribeSignupBtn"></button>
+    <button class="close" id="subscribeClose" type="button"></button>
   </div>
 </div>
 
@@ -653,7 +714,34 @@ var STR = {
     joined:"जुड़े", onArticle:"पर",
     hide:"Hide करें", unhide:"Unhide करें", hiddenTag:"Hidden", visibleTag:"Visible",
     ownerLogout:"Owner Logout", backHome:"← Website पर वापस",
-    articleHidden:"Article hide हो गया।", articleShown:"Article फिर दिखने लगा।"
+    articleHidden:"Article hide हो गया।", articleShown:"Article फिर दिखने लगा।",
+    signupConsent:"Signup karne par aapka naam aur email website ke owner ko bheja jayega.",
+    subscribeConsent:"Subscribe karne par aapka naam aur email website ke owner ko bheja jayega.",
+    contactConsent:"Message bhejne par aapka naam, email aur message website ke owner ko bheja jayega.",
+    subscribeTitle:"Subscribe करें",
+    subscribeSub:"Naye article ki khabar ke liye apna naam aur email dein.",
+    subscribeSignup:"Account banana hai? Signup karein",
+    subscribed:"Subscribe ho gaya! Dhanyavaad, ",
+    alreadySubscribed:"Ye email pehle se subscribed hai.",
+    contactName:"Naam", contactMessage:"Message",
+    contactMessagePh:"Apna message likhein…",
+    contactSend:"Message bhejein",
+    messageSent:"Message bhej diya gaya. Dhanyavaad!",
+    allVisitorsTitle:"Sab visitors (sab phone se)",
+    allVisitorsNote:"Ye counts sab visitors ke hain, chahe kisi bhi phone se aaye hon.",
+    statVisitors:"Total visitors", statArticleViews:"Total article views",
+    topArticles:"Sabse zyada padhe gaye article (Top 5)",
+    countsLoading:"Counts load ho rahe hain…",
+    countsFailed:"Counts load nahi hue. Internet check karke Owner Panel dobara kholo.",
+    viewsLabel:"views",
+    ownerNotifyNote:"Naya signup, subscribe ya message hone par owner ke email ac4955917@gmail.com par notification aayega. Pehli baar FormSubmit ek activation email bhejega — use ek baar confirm karna zaroori hai, tabhi notifications aana shuru honge.",
+    ownerGaNote:"Google Analytics abhi band hai. Measurement ID (G-…) milne par code mein GA_MEASUREMENT_ID mein daalna hoga, tabhi Analytics reports aayengi.",
+    localTitle:"Is phone par",
+    localNote:"Ye numbers sirf is phone/browser ke hain — dusre visitors ke nahi. Dusre visitors ki jaankari upar wale counts aur email notifications se milegi.",
+    statSubscribers:"Subscribers", statMessages:"Messages",
+    ownerSubscribers:"Is phone par subscribers", ownerMessages:"Is phone par messages",
+    noSubscribers:"Abhi is phone par koi subscriber nahi hai.",
+    noMessages:"Abhi is phone par koi message nahi hai."
   },
   en:{
     nav:["Home","Articles","Categories","About","Contact"],
@@ -731,7 +819,34 @@ var STR = {
     joined:"Joined", onArticle:"on",
     hide:"Hide", unhide:"Unhide", hiddenTag:"Hidden", visibleTag:"Visible",
     ownerLogout:"Owner Logout", backHome:"← Back to website",
-    articleHidden:"Article hidden.", articleShown:"Article is visible again."
+    articleHidden:"Article hidden.", articleShown:"Article is visible again.",
+    signupConsent:"By signing up, your name and email will be sent to the website owner.",
+    subscribeConsent:"By subscribing, your name and email will be sent to the website owner.",
+    contactConsent:"By sending a message, your name, email and message will be sent to the website owner.",
+    subscribeTitle:"Subscribe",
+    subscribeSub:"Leave your name and email to hear about new articles.",
+    subscribeSignup:"Want an account? Sign up",
+    subscribed:"Subscribed! Thank you, ",
+    alreadySubscribed:"This email is already subscribed.",
+    contactName:"Name", contactMessage:"Message",
+    contactMessagePh:"Write your message…",
+    contactSend:"Send message",
+    messageSent:"Message sent. Thank you!",
+    allVisitorsTitle:"All visitors (from all phones)",
+    allVisitorsNote:"These counts include every visitor, whichever phone they came from.",
+    statVisitors:"Total visitors", statArticleViews:"Total article views",
+    topArticles:"Most-read articles (Top 5)",
+    countsLoading:"Loading counts…",
+    countsFailed:"Counts could not load. Check the internet and reopen the Owner Panel.",
+    viewsLabel:"views",
+    ownerNotifyNote:"When someone signs up, subscribes or sends a message, a notification arrives on the owner email ac4955917@gmail.com. The first time, FormSubmit sends an activation email that must be confirmed once before notifications start arriving.",
+    ownerGaNote:"Google Analytics is off for now. When a Measurement ID (G-…) is available, it goes into GA_MEASUREMENT_ID in the code; Analytics reports will start after that.",
+    localTitle:"On this device",
+    localNote:"These numbers are only from this phone/browser, not other visitors. Other visitors show up in the counts above and in email notifications.",
+    statSubscribers:"Subscribers", statMessages:"Messages",
+    ownerSubscribers:"Subscribers on this device", ownerMessages:"Messages on this device",
+    noSubscribers:"No subscribers on this device yet.",
+    noMessages:"No messages on this device yet."
   }
 };
 </script>
@@ -2100,6 +2215,138 @@ var ARTICLES = [
   var activeNav = 0;
   var navLockUntil = 0;
 
+  /* ============================================================
+     GOOGLE ANALYTICS (GA4) — owner yahan apni Measurement ID daalein.
+     ID khaali hai to kuch load nahi hota, site bilkul pehle jaisi chalti hai.
+     ID milne par yahan "G-XXXXXXXXXX" likh dein, bas.
+     ============================================================ */
+  const GA_MEASUREMENT_ID = ""; // owner will provide G-XXXXXXXXXX
+  var gaReady = false;
+  var lastGaPath = "";
+  function initGA(){
+    if (!GA_MEASUREMENT_ID || gaReady) return;
+    gaReady = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
+    document.head.appendChild(script);
+    window.gtag("js", new Date());
+    window.gtag("config", GA_MEASUREMENT_ID, {send_page_view: false});
+  }
+  function gaPageView(title, path){
+    if (!GA_MEASUREMENT_ID || !window.gtag) return;
+    if (path === lastGaPath) return;
+    lastGaPath = path;
+    window.gtag("event", "page_view", {page_title: title, page_path: path});
+  }
+
+  /* ============================================================
+     VISITOR COUNTER (Abacus) — sab visitors ki ginti, sab phone se.
+     Namespace "ankit-articlehub": "visits" = kul visitors,
+     "view-<article-id>" = har article kitni baar khula.
+     Count na mile to kuch nahi dikhaya jata — nakli number kabhi nahi.
+     ============================================================ */
+  var COUNTER_BASE = "https://abacus.jasoncameron.dev";
+  var COUNTER_NS = "ankit-articlehub";
+  function counterFetch(kind, key){
+    var url = COUNTER_BASE + "/" + kind + "/" + COUNTER_NS + "/" + encodeURIComponent(key);
+    var opts = {};
+    var timer = null;
+    if (window.AbortController){
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function(){ ctrl.abort(); }, 8000);
+    }
+    return fetch(url, opts).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (res.status === 404) return 0; /* key abhi bani hi nahi = 0 baar */
+      if (!res.ok) throw new Error("counter " + res.status);
+      return res.json();
+    }).then(function(data){
+      if (typeof data === "number") return data;
+      if (data && typeof data.value === "number") return data.value;
+      throw new Error("counter bad response");
+    }).catch(function(err){
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+  function sessionFlag(key){
+    try { return sessionStorage.getItem(key) === "1"; } catch(e){ return false; }
+  }
+  function setSessionFlag(key){
+    try { sessionStorage.setItem(key, "1"); } catch(e){}
+  }
+  /* Site khulne par ek session mein sirf ek baar visitor gina jata hai. */
+  function countSiteVisit(){
+    if (sessionFlag("ah-visit-counted")) return;
+    counterFetch("hit", "visits").then(function(){
+      setSessionFlag("ah-visit-counted");
+    }).catch(function(){});
+  }
+  var articleViewCache = {};
+  function fmtCount(n){
+    if (n == null || typeof n !== "number" || isNaN(n)) return "…";
+    try { return n.toLocaleString("en-IN"); } catch(e){ return String(n); }
+  }
+  function showArticleViewCount(id){
+    var el = document.getElementById("articleViewCount");
+    if (!el || currentId !== id) return;
+    if (typeof articleViewCache[id] === "number"){
+      el.querySelector(".vc-num").textContent = fmtCount(articleViewCache[id]);
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  }
+  /* Article khulne par ek session mein ek article sirf ek baar gina jata hai;
+     dobara khulne par sirf count padha jata hai. */
+  function countArticleView(a){
+    var flag = "ah-view-counted-" + a.id;
+    var kind = sessionFlag(flag) ? "get" : "hit";
+    counterFetch(kind, "view-" + a.id).then(function(value){
+      if (kind === "hit") setSessionFlag(flag);
+      articleViewCache[a.id] = value;
+      showArticleViewCount(a.id);
+    }).catch(function(){
+      showArticleViewCount(a.id);
+    });
+  }
+
+  /* ============================================================
+     OWNER EMAIL NOTIFICATION (FormSubmit) — naya signup / subscribe /
+     message hone par owner ke email par khabar jaati hai.
+     Password kabhi nahi bheja jata; sirf naam, email, type aur message.
+     Ye fire-and-forget hai: email fail ho jaye tab bhi signup/subscribe/
+     message local roop se safal rehta hai.
+     ============================================================ */
+  var OWNER_EMAIL = "ac4955917@gmail.com";
+  function notifyOwner(type, name, email, message){
+    var subjects = {
+      signup: "ArticleHub: Naya signup",
+      subscriber: "ArticleHub: Naya subscriber",
+      message: "ArticleHub: Naya message"
+    };
+    var payload = {
+      _subject: subjects[type] || "ArticleHub: Nayi khabar",
+      subject: subjects[type] || "ArticleHub: Nayi khabar",
+      name: name || "",
+      email: email || "",
+      type: type
+    };
+    if (message) payload.message = message;
+    try {
+      fetch("https://formsubmit.co/ajax/" + OWNER_EMAIL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(function(){});
+    } catch(e){}
+  }
+
   function $(id){ return document.getElementById(id); }
   function store(key){
     try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch(e){ return []; }
@@ -2512,6 +2759,18 @@ var ARTICLES = [
     $("relatedTitle").textContent = s.related;
     $("contactTitle").textContent = s.contactTitle;
     $("contactText").textContent = s.contactText;
+    $("contactNameLabel").textContent = s.contactName;
+    $("contactName").placeholder = s.namePh;
+    $("contactName").setAttribute("aria-label", s.contactName);
+    $("contactEmailLabel").textContent = s.emailLabel;
+    $("contactEmail").placeholder = s.emailPh;
+    $("contactEmail").setAttribute("aria-label", s.emailLabel);
+    $("contactMessageLabel").textContent = s.contactMessage;
+    $("contactMessage").placeholder = s.contactMessagePh;
+    $("contactMessage").setAttribute("aria-label", s.contactMessage);
+    $("contactSend").textContent = s.contactSend;
+    $("contactConsent").textContent = s.contactConsent;
+    renderSubscribeModal();
     renderTheme();
     $("footerTagline").textContent = s.footerTagline;
     $("footerCatTitle").textContent = s.footerCats;
@@ -2582,6 +2841,7 @@ var ARTICLES = [
     $("articleWrap").hidden = true;
     $("ownerWrap").hidden = true;
     document.title = "ArticleHub — Discover Ideas, Explore Knowledge";
+    gaPageView(document.title, "/articlehub/");
   }
 
   function renderArticle(a){
@@ -2613,7 +2873,10 @@ var ARTICLES = [
       '<button type="button" class="back-btn" id="backBtn">' + esc(s.back) + '</button>' +
       '<div><span class="cat-tag cat-' + a.cat + '">' + esc(catName(a.cat)) + '</span></div>' +
       '<h1>' + esc(c.title) + '</h1>' +
-      '<div class="article-meta"><span>' + fmtDate(a.date) + '</span><span>' + a.mins + ' ' + esc(s.minRead) + '</span><span>ArticleHub</span></div>' +
+      '<div class="article-meta"><span>' + fmtDate(a.date) + '</span><span>' + a.mins + ' ' + esc(s.minRead) + '</span><span>ArticleHub</span>' +
+        '<span class="view-count" id="articleViewCount" hidden aria-label="' + esc(s.viewsLabel) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>' +
+          '<span class="vc-num">…</span></span></div>' +
       '<figure class="article-hero"><div class="hero-frame"><img src="' + articleImg(a) + '" alt="' + esc(articleAlt(a, c.title)) + '" loading="lazy" decoding="async"' + imgStyle(a) + imgFallback(a) + '></div>' +
       creditHTML(a, "photo-credit", true) + '</figure>' +
       '<div class="article-body">' + c.body.map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("") + '</div>' +
@@ -2693,6 +2956,7 @@ var ARTICLES = [
       .concat(ARTICLES.filter(function(x){ return x.id !== a.id && x.cat !== a.cat && !isHidden(x.id); }))
       .slice(0, 3);
     $("relatedGrid").innerHTML = related.map(cardHTML).join("");
+    showArticleViewCount(a.id);
   }
 
   function deleteComment(id){
@@ -2795,6 +3059,8 @@ var ARTICLES = [
     $("authPass").setAttribute("autocomplete", authMode === "signup" ? "new-password" : "current-password");
     $("authSubmit").textContent = authMode === "signup" ? s.signupBtn : s.loginBtn;
     $("guestBtn").textContent = s.guestBtn;
+    $("signupConsent").textContent = s.signupConsent;
+    $("signupConsent").style.display = authMode === "signup" ? "" : "none";
     $("deviceNote").textContent = s.deviceNote;
     $("authClose").textContent = s.close;
   }
@@ -2828,6 +3094,7 @@ var ARTICLES = [
         users.push({name:name, email:email, passHash:hash,
           created:new Date().toISOString().slice(0,10)});
         saveJSON("ah-users", users);
+        notifyOwner("signup", name, email);
         migrateLegacy(email);
         saveJSON("ah-session", {email:email});
         $("authModal").classList.remove("open");
@@ -2844,6 +3111,78 @@ var ARTICLES = [
         refreshAfterAuth();
       }
     }).catch(function(){ authError(s.errHash); });
+  }
+
+  function getSubscribers(){ return loadJSON("ah-subscribers", []); }
+  function getMessages(){ return loadJSON("ah-messages", []); }
+  function formError(id, msg){
+    var el = $(id);
+    el.textContent = msg || "";
+    el.classList.toggle("show", !!msg);
+  }
+  function renderSubscribeModal(){
+    var s = STR[lang];
+    $("subscribeTitle").textContent = s.subscribeTitle;
+    $("subscribeSub").textContent = s.subscribeSub;
+    $("subscribeNameLabel").textContent = s.nameLabel;
+    $("subscribeName").placeholder = s.namePh;
+    $("subscribeName").setAttribute("aria-label", s.nameLabel);
+    $("subscribeEmailLabel").textContent = s.emailLabel;
+    $("subscribeEmail").placeholder = s.emailPh;
+    $("subscribeEmail").setAttribute("aria-label", s.emailLabel);
+    $("subscribeSubmit").textContent = s.subscribe;
+    $("subscribeConsent").textContent = s.subscribeConsent;
+    $("subscribeSignupBtn").textContent = s.subscribeSignup;
+    $("subscribeClose").textContent = s.close;
+  }
+  function openSubscribe(){
+    formError("subscribeError", "");
+    renderSubscribeModal();
+    $("subscribeModal").classList.add("open");
+    setTimeout(function(){ $("subscribeName").focus(); }, 60);
+  }
+  function submitSubscribe(ev){
+    ev.preventDefault();
+    var s = STR[lang];
+    var name = $("subscribeName").value.trim();
+    var email = $("subscribeEmail").value.trim().toLowerCase();
+    if (!name || !email) return formError("subscribeError", s.errFill);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return formError("subscribeError", s.errEmail);
+    var subs = getSubscribers();
+    for (var i = 0; i < subs.length; i++){
+      if (subs[i].email === email){
+        $("subscribeModal").classList.remove("open");
+        toast(s.alreadySubscribed);
+        return;
+      }
+    }
+    subs.push({name:name, email:email, created:new Date().toISOString().slice(0,10)});
+    saveJSON("ah-subscribers", subs);
+    notifyOwner("subscriber", name, email);
+    $("subscribeModal").classList.remove("open");
+    $("subscribeName").value = "";
+    $("subscribeEmail").value = "";
+    toast(s.subscribed + name + "!");
+  }
+  function submitContact(ev){
+    ev.preventDefault();
+    var s = STR[lang];
+    var name = $("contactName").value.trim();
+    var email = $("contactEmail").value.trim().toLowerCase();
+    var message = $("contactMessage").value.trim();
+    if (!name || !email || !message) return formError("contactError", s.errFill);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return formError("contactError", s.errEmail);
+    formError("contactError", "");
+    var msgs = getMessages();
+    msgs.unshift({
+      id: "m" + Date.now() + Math.floor(Math.random() * 100000),
+      name: name, email: email, message: message,
+      date: new Date().toISOString().slice(0, 10)
+    });
+    saveJSON("ah-messages", msgs);
+    notifyOwner("message", name, email, message);
+    $("contactForm").reset();
+    toast(s.messageSent);
   }
 
   function renderOwnerModal(){
@@ -2868,10 +3207,83 @@ var ARTICLES = [
     return id;
   }
 
+  /* Sab visitors ke counts Owner Panel khulne par Abacus se aate hain:
+     kul visitors + har article ke views (Top 5 aur kul views ke liye).
+     Koi count na mile to "…" dikhta hai, nakli number nahi. */
+  var visitorStats = null;
+  var visitorStatsLoading = false;
+  function loadVisitorStats(){
+    if (visitorStatsLoading) return;
+    visitorStatsLoading = true;
+    var jobs = [{key: "visits", article: null}];
+    ARTICLES.forEach(function(a){ jobs.push({key: "view-" + a.id, article: a}); });
+    var results = {};
+    var failed = false;
+    var idx = 0;
+    function worker(){
+      if (idx >= jobs.length) return Promise.resolve();
+      var job = jobs[idx++];
+      return counterFetch("get", job.key).then(function(value){
+        results[job.key] = value;
+      }).catch(function(){
+        failed = true;
+        results[job.key] = null;
+      }).then(worker);
+    }
+    var workers = [];
+    for (var i = 0; i < 6; i++) workers.push(worker());
+    Promise.all(workers).then(function(){
+      visitorStatsLoading = false;
+      var perArticle = ARTICLES.map(function(a){
+        return {article: a, views: results["view-" + a.id]};
+      });
+      var articleFailed = perArticle.some(function(x){ return x.views == null; });
+      var totalViews = articleFailed ? null : perArticle.reduce(function(sum, x){ return sum + x.views; }, 0);
+      var top = articleFailed ? null : perArticle.slice().sort(function(x, y){
+        return y.views - x.views;
+      }).slice(0, 5);
+      visitorStats = {
+        visitors: results.visits,
+        totalViews: totalViews,
+        top: top,
+        failed: failed
+      };
+      if (!$("ownerWrap").hidden) renderOwnerPanel();
+    });
+  }
+  function allVisitorsHTML(s){
+    var visitors = visitorStats ? fmtCount(visitorStats.visitors) : "…";
+    var totalViews = visitorStats ? fmtCount(visitorStats.totalViews) : "…";
+    var topHTML;
+    if (!visitorStats){
+      topHTML = '<p class="owner-empty">' + esc(s.countsLoading) + '</p>';
+    } else if (!visitorStats.top){
+      topHTML = '<p class="owner-empty">' + esc(s.countsFailed) + '</p>';
+    } else {
+      topHTML = visitorStats.top.map(function(x, i){
+        return '<div class="owner-row"><span class="top-rank">' + (i + 1) + '</span>' +
+          '<div class="grow"><strong>' + esc(x.article[lang].title) + '</strong>' +
+          '<div class="dim">' + esc(catName(x.article.cat)) + '</div></div>' +
+          '<span class="top-views">' + fmtCount(x.views) + ' ' + esc(s.viewsLabel) + '</span></div>';
+      }).join("");
+    }
+    return '<h2>' + esc(s.allVisitorsTitle) + '</h2>' +
+      '<p class="owner-note">' + esc(s.allVisitorsNote) + '</p>' +
+      '<div class="stat-grid all-stats">' +
+        '<div class="stat-card"><div class="num" id="ownerTotalVisitors">' + visitors + '</div><div class="lbl">' + esc(s.statVisitors) + '</div></div>' +
+        '<div class="stat-card"><div class="num" id="ownerTotalViews">' + totalViews + '</div><div class="lbl">' + esc(s.statArticleViews) + '</div></div>' +
+      '</div>' +
+      '<h2>' + esc(s.topArticles) + '</h2>' + topHTML +
+      '<p class="owner-note">' + esc(s.ownerNotifyNote) + '</p>' +
+      '<p class="owner-note">' + esc(s.ownerGaNote) + '</p>';
+  }
+
   function renderOwnerPanel(){
     var s = STR[lang];
     var users = getUsers();
     var comments = getComments();
+    var subscribers = getSubscribers();
+    var messages = getMessages();
     var allData = loadJSON("ah-user-data", {});
     var totalLikes = 0, totalMarks = 0;
     for (var email in allData){
@@ -2890,6 +3302,17 @@ var ARTICLES = [
         '<div>' + esc(cm.text) + '</div></div>' +
         '<button type="button" class="owner-btn danger" data-odel="' + esc(cm.id) + '">' + esc(s.delete) + '</button></div>';
     }).join("") : '<p class="owner-empty">' + esc(s.noComments) + '</p>';
+    var subscribersHTML = subscribers.length ? subscribers.map(function(sub){
+      return '<div class="owner-row"><div class="grow"><strong>' + esc(sub.name) + '</strong>' +
+        '<div class="dim">' + esc(sub.email) + ' · ' + esc(fmtDate(sub.created)) + '</div></div>' +
+        '<button type="button" class="owner-btn danger" data-sdel="' + esc(sub.email) + '">' + esc(s.delete) + '</button></div>';
+    }).join("") : '<p class="owner-empty">' + esc(s.noSubscribers) + '</p>';
+    var messagesHTML = messages.length ? messages.map(function(m){
+      return '<div class="owner-row"><div class="grow"><strong>' + esc(m.name) + '</strong> ' +
+        '<span class="dim">' + esc(m.email) + ' · ' + esc(fmtDate(m.date)) + '</span>' +
+        '<div>' + esc(m.message) + '</div></div>' +
+        '<button type="button" class="owner-btn danger" data-mdel="' + esc(m.id) + '">' + esc(s.delete) + '</button></div>';
+    }).join("") : '<p class="owner-empty">' + esc(s.noMessages) + '</p>';
     var hidden = hiddenIds();
     var articlesHTML = ARTICLES.map(function(a){
       var hid = hidden.indexOf(a.id) !== -1;
@@ -2902,13 +3325,20 @@ var ARTICLES = [
       '<button type="button" class="back-btn" id="ownerBack">' + esc(s.backHome) + '</button>' +
       '<h1>' + esc(s.ownerPanel) + '</h1>' +
       '<p class="owner-sub">' + esc(s.ownerSub) + '</p>' +
-      '<div class="stat-grid">' +
+      allVisitorsHTML(s) +
+      '<h2>' + esc(s.localTitle) + '</h2>' +
+      '<p class="owner-note">' + esc(s.localNote) + '</p>' +
+      '<div class="stat-grid local-stats">' +
         '<div class="stat-card"><div class="num">' + users.length + '</div><div class="lbl">' + esc(s.statUsers) + '</div></div>' +
+        '<div class="stat-card"><div class="num">' + subscribers.length + '</div><div class="lbl">' + esc(s.statSubscribers) + '</div></div>' +
+        '<div class="stat-card"><div class="num">' + messages.length + '</div><div class="lbl">' + esc(s.statMessages) + '</div></div>' +
         '<div class="stat-card"><div class="num">' + comments.length + '</div><div class="lbl">' + esc(s.statComments) + '</div></div>' +
         '<div class="stat-card"><div class="num">' + totalLikes + '</div><div class="lbl">' + esc(s.statLikes) + '</div></div>' +
         '<div class="stat-card"><div class="num">' + totalMarks + '</div><div class="lbl">' + esc(s.statBookmarks) + '</div></div>' +
       '</div>' +
       '<h2>' + esc(s.ownerUsers) + '</h2>' + usersHTML +
+      '<h2>' + esc(s.ownerSubscribers) + '</h2>' + subscribersHTML +
+      '<h2>' + esc(s.ownerMessages) + '</h2>' + messagesHTML +
       '<h2>' + esc(s.ownerComments) + '</h2>' + commentsHTML +
       '<h2>' + esc(s.ownerArticles) + '</h2>' + articlesHTML +
       '<div class="owner-actions"><button type="button" class="owner-btn danger" id="ownerLogoutBtn">' + esc(s.ownerLogout) + '</button></div>';
@@ -2926,6 +3356,20 @@ var ARTICLES = [
     for (var i = 0; i < dels.length; i++)
       dels[i].addEventListener("click", function(){
         deleteComment(this.getAttribute("data-odel"));
+        renderOwnerPanel();
+      });
+    var sdels = $("ownerView").querySelectorAll("[data-sdel]");
+    for (var a2 = 0; a2 < sdels.length; a2++)
+      sdels[a2].addEventListener("click", function(){
+        var em = this.getAttribute("data-sdel");
+        saveJSON("ah-subscribers", getSubscribers().filter(function(x){ return x.email !== em; }));
+        renderOwnerPanel();
+      });
+    var mdels = $("ownerView").querySelectorAll("[data-mdel]");
+    for (var b2 = 0; b2 < mdels.length; b2++)
+      mdels[b2].addEventListener("click", function(){
+        var mid = this.getAttribute("data-mdel");
+        saveJSON("ah-messages", getMessages().filter(function(x){ return x.id !== mid; }));
         renderOwnerPanel();
       });
     var toggles = $("ownerView").querySelectorAll("[data-toggle-hide]");
@@ -2948,6 +3392,7 @@ var ARTICLES = [
     $("ownerWrap").hidden = false;
     document.title = STR[lang].ownerPanel + " — ArticleHub";
     renderOwnerPanel();
+    loadVisitorStats();
     window.scrollTo({top:0});
   }
 
@@ -2964,6 +3409,8 @@ var ARTICLES = [
     $("articleWrap").hidden = false;
     $("ownerWrap").hidden = true;
     renderArticle(a);
+    countArticleView(a);
+    gaPageView(a[lang].title, "/articlehub/#" + a.id);
     window.scrollTo({top: 0});
   }
 
@@ -2983,6 +3430,7 @@ var ARTICLES = [
     lang = next;
     try { localStorage.setItem("ah-lang", lang); } catch(e){}
     renderStatic(); renderChips(); renderGrid(); renderSearchResults(); renderWelcome(); renderNotif();
+    if (!$("ownerWrap").hidden) renderOwnerPanel();
     if (currentId){
       for (var i = 0; i < ARTICLES.length; i++){
         if (ARTICLES[i].id === currentId){ renderArticle(ARTICLES[i]); break; }
@@ -3078,8 +3526,20 @@ var ARTICLES = [
   });
   $("subscribeBtn").addEventListener("click", function(){
     if (currentUser()){ scrollToLatest(); goHome(); }
-    else openAuth("signup");
+    else openSubscribe();
   });
+  $("subscribeForm").addEventListener("submit", submitSubscribe);
+  $("subscribeClose").addEventListener("click", function(){
+    $("subscribeModal").classList.remove("open");
+  });
+  $("subscribeSignupBtn").addEventListener("click", function(){
+    $("subscribeModal").classList.remove("open");
+    openAuth("signup");
+  });
+  $("subscribeModal").addEventListener("click", function(ev){
+    if (ev.target === this) this.classList.remove("open");
+  });
+  $("contactForm").addEventListener("submit", submitContact);
   $("tabLogin").addEventListener("click", function(){
     authMode = "login"; authError(""); renderAuthModal();
   });
@@ -3140,6 +3600,7 @@ var ARTICLES = [
   document.addEventListener("keydown", function(ev){
     if (ev.key === "Escape"){
       $("authModal").classList.remove("open");
+      $("subscribeModal").classList.remove("open");
       $("ownerModal").classList.remove("open");
       hideSearchResults();
       closeNotifPanel();
@@ -3159,6 +3620,8 @@ var ARTICLES = [
     });
   }, {passive: true});
 
+  initGA();
+  countSiteVisit();
   renderStatic(); renderChips(); renderGrid(); route();
   renderNotif();
   setTimeout(function(){ positionNavInk(false); }, 400);
