@@ -301,7 +301,7 @@ nav.main a.active{font-weight:600}
 .owner-view h2{font-family:var(--serif);font-size:1.45rem;margin:34px 0 14px}
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center}
-.stat-card .num{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1.1}
+.stat-card .num{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1.1;color:var(--text)}
 .stat-card .lbl{color:var(--dim);font-size:.9rem;margin-top:4px}
 .owner-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:10px}
 .owner-row .grow{flex:1;min-width:180px}
@@ -370,6 +370,11 @@ footer li a:hover{color:var(--text)}
 .stat-grid.local-stats{grid-template-columns:repeat(3,1fr)}
 .top-rank{font-family:var(--serif);font-weight:700;font-size:1.15rem;min-width:2rem;text-align:center}
 .top-views{font-weight:700;white-space:nowrap}
+.counts-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:34px}
+.counts-head h2{margin:0}
+.counts-refresh{flex:none}
+.counts-refresh[disabled]{opacity:.55;cursor:default}
+.counts-status{min-height:1.4em}
 .contact-form{flex:1 1 340px;max-width:440px;width:100%}
 .contact-form .field{margin-bottom:12px}
 .contact-form textarea{min-height:96px;resize:vertical}
@@ -1201,7 +1206,10 @@ var STR = {
     statVisitors:"Total visitors", statArticleViews:"Total article views",
     topArticles:"Sabse zyada padhe gaye article (Top 5)",
     countsLoading:"Counts load ho rahe hain…",
-    countsFailed:"Counts load nahi hue. Internet check karke Owner Panel dobara kholo.",
+    countsFailed:"Counts load nahi hue. Internet check karke Refresh dabayein.",
+    countsRefresh:"Counts refresh karein",
+    countsPartial:"Kuch counts load nahi hue, isliye ye number abhi pura nahi ho sakta. Refresh dabakar dobara try karein.",
+    countsNoViews:"Abhi kisi article par views nahi aaye hain.",
     viewsLabel:"views",
     ownerNotifyNote:"Naya signup, subscribe ya message hone par owner ke email ac4955917@gmail.com par notification aayega. Pehli baar FormSubmit ek activation email bhejega — use ek baar confirm karna zaroori hai, tabhi notifications aana shuru honge.",
     ownerGaNote:"Google Analytics abhi band hai. Measurement ID (G-…) milne par code mein GA_MEASUREMENT_ID mein daalna hoga, tabhi Analytics reports aayengi.",
@@ -1335,7 +1343,10 @@ var STR = {
     statVisitors:"Total visitors", statArticleViews:"Total article views",
     topArticles:"Most-read articles (Top 5)",
     countsLoading:"Loading counts…",
-    countsFailed:"Counts could not load. Check the internet and reopen the Owner Panel.",
+    countsFailed:"Counts could not load. Check the internet and tap Refresh.",
+    countsRefresh:"Refresh counts",
+    countsPartial:"Some counts could not load, so this number may be incomplete. Tap Refresh to try again.",
+    countsNoViews:"No article views yet.",
     viewsLabel:"views",
     ownerNotifyNote:"When someone signs up, subscribes or sends a message, a notification arrives on the owner email ac4955917@gmail.com. The first time, FormSubmit sends an activation email that must be confirmed once before notifications start arriving.",
     ownerGaNote:"Google Analytics is off for now. When a Measurement ID (G-…) is available, it goes into GA_MEASUREMENT_ID in the code; Analytics reports will start after that.",
@@ -2830,14 +2841,14 @@ var ARTICLES = [
      ============================================================ */
   var COUNTER_BASE = "https://abacus.jasoncameron.dev";
   var COUNTER_NS = "ankit-articlehub";
-  function counterFetch(kind, key){
+  function counterFetch(kind, key, timeoutMs){
     var url = COUNTER_BASE + "/" + kind + "/" + COUNTER_NS + "/" + encodeURIComponent(key);
     var opts = {};
     var timer = null;
     if (window.AbortController){
       var ctrl = new AbortController();
       opts.signal = ctrl.signal;
-      timer = setTimeout(function(){ ctrl.abort(); }, 8000);
+      timer = setTimeout(function(){ ctrl.abort(); }, timeoutMs || 8000);
     }
     return fetch(url, opts).then(function(res){
       if (timer) clearTimeout(timer);
@@ -4561,72 +4572,148 @@ var ARTICLES = [
      Koi count na mile to "…" dikhta hai, nakli number nahi. */
   var visitorStats = null;
   var visitorStatsLoading = false;
+  function bindCountsRefresh(){
+    var btn = document.getElementById("countsRefreshBtn");
+    if (btn) btn.addEventListener("click", function(){ loadVisitorStats(); });
+  }
+  /* Sirf "Sab visitors" wala hissa dobara banta hai — pura panel nahi,
+     isliye counts aate-aate page jump nahi karta. */
+  function refreshAllVisitorsSection(){
+    var el = document.getElementById("allVisitorsSection");
+    if (!el || $("ownerWrap").hidden) return;
+    el.innerHTML = allVisitorsInnerHTML(STR[lang]);
+    bindCountsRefresh();
+  }
   function loadVisitorStats(){
     if (visitorStatsLoading) return;
     visitorStatsLoading = true;
-    var jobs = [{key: "visits", article: null}];
-    ARTICLES.forEach(function(a){ jobs.push({key: "view-" + a.id, article: a}); });
+    var stats = {
+      visitors: null, visitorsFailed: false,
+      totalViews: null, top: null,
+      loading: true, partial: false, failedCount: 0,
+      loadedCount: 0, totalCount: ARTICLES.length
+    };
+    visitorStats = stats;
+    refreshAllVisitorsSection();
+    /* Total visitors sabse pehle, alag se: ek hi request hai, isliye
+       article views ki lambi list ka intezaar kiye bina number dikh jata hai. */
+    counterFetch("get", "visits", 6000).then(function(value){
+      stats.visitors = value;
+    }).catch(function(){
+      stats.visitorsFailed = true;
+    }).then(function(){
+      if (visitorStats === stats) refreshAllVisitorsSection();
+    });
+    /* Har article ke views: jo article kabhi khula hi nahi, uski key
+       Abacus par bani hi nahi hoti aur 404 aata hai — counterFetch use
+       0 views maanta hai, failure nahi. Sirf network/5xx error par
+       woh article "failed" gina jata hai aur ek baar dobara try hota hai. */
     var results = {};
-    var failed = false;
-    var idx = 0;
-    function worker(){
-      if (idx >= jobs.length) return Promise.resolve();
-      var job = jobs[idx++];
-      return counterFetch("get", job.key).then(function(value){
-        results[job.key] = value;
-      }).catch(function(){
-        failed = true;
-        results[job.key] = null;
-      }).then(worker);
+    var runningTotal = 0;
+    var attempted = 0;
+    var sinceRefresh = 0;
+    function noteProgress(){
+      stats.loadedCount = attempted;
+      stats.totalViews = runningTotal;
+      stats.top = ARTICLES.filter(function(a){
+        return typeof results[a.id] === "number" && results[a.id] > 0;
+      }).map(function(a){
+        return {article: a, views: results[a.id]};
+      }).sort(function(x, y){ return y.views - x.views; }).slice(0, 5);
+      sinceRefresh++;
+      if (sinceRefresh >= 15){
+        sinceRefresh = 0;
+        if (visitorStats === stats) refreshAllVisitorsSection();
+      }
     }
-    var workers = [];
-    for (var i = 0; i < 6; i++) workers.push(worker());
-    Promise.all(workers).then(function(){
+    function fetchViews(list, concurrency){
+      var idx = 0;
+      var failed = [];
+      function worker(){
+        if (idx >= list.length) return Promise.resolve();
+        var a = list[idx++];
+        return counterFetch("get", "view-" + a.id, 6000).then(function(value){
+          results[a.id] = value;
+          runningTotal += value;
+        }).catch(function(){
+          failed.push(a);
+        }).then(function(){
+          attempted++;
+          noteProgress();
+          return worker();
+        });
+      }
+      var workers = [];
+      for (var i = 0; i < Math.min(concurrency, list.length); i++) workers.push(worker());
+      return Promise.all(workers).then(function(){ return failed; });
+    }
+    fetchViews(ARTICLES, 12).then(function(failed){
+      if (!failed.length) return failed;
+      /* Rate-limit/network par ek chhota ruk kar dobara try. */
+      attempted -= failed.length;
+      return new Promise(function(resolve){ setTimeout(resolve, 700); })
+        .then(function(){ return fetchViews(failed, 4); });
+    }).then(function(stillFailed){
       visitorStatsLoading = false;
-      var perArticle = ARTICLES.map(function(a){
-        return {article: a, views: results["view-" + a.id]};
-      });
-      var articleFailed = perArticle.some(function(x){ return x.views == null; });
-      var totalViews = articleFailed ? null : perArticle.reduce(function(sum, x){ return sum + x.views; }, 0);
-      var top = articleFailed ? null : perArticle.slice().sort(function(x, y){
-        return y.views - x.views;
-      }).slice(0, 5);
-      visitorStats = {
-        visitors: results.visits,
-        totalViews: totalViews,
-        top: top,
-        failed: failed
-      };
-      if (!$("ownerWrap").hidden) renderOwnerPanel();
+      stats.loading = false;
+      stats.failedCount = stillFailed.length;
+      stats.partial = stillFailed.length > 0;
+      stats.loadedCount = stats.totalCount;
+      if (Object.keys(results).length === 0){
+        /* Ek bhi article count nahi aaya: 0 ka nakli total nahi dikhayenge. */
+        stats.totalViews = null;
+        stats.top = null;
+      } else {
+        stats.totalViews = runningTotal;
+        noteProgress();
+      }
+      if (visitorStats === stats) refreshAllVisitorsSection();
     });
   }
-  function allVisitorsHTML(s){
-    var visitors = visitorStats ? fmtCount(visitorStats.visitors) : "…";
-    var totalViews = visitorStats ? fmtCount(visitorStats.totalViews) : "…";
+  function allVisitorsInnerHTML(s){
+    var stats = visitorStats;
+    var visitors = stats && typeof stats.visitors === "number" ? fmtCount(stats.visitors)
+      : (stats && stats.visitorsFailed ? "\u2014" : "\u2026");
+    var totalViews = stats && typeof stats.totalViews === "number" ? fmtCount(stats.totalViews)
+      : (stats && !stats.loading ? "\u2014" : "\u2026");
+    var statusHTML = "";
+    if (!stats || stats.loading){
+      statusHTML = '<p class="owner-note counts-status" id="countsStatus">' + esc(s.countsLoading) +
+        (stats ? " (" + stats.loadedCount + "/" + stats.totalCount + ")" : "") + '</p>';
+    } else if (stats.partial || stats.visitorsFailed){
+      statusHTML = '<p class="owner-note counts-status" id="countsStatus">' +
+        esc(stats.top ? s.countsPartial : s.countsFailed) + '</p>';
+    }
     var topHTML;
-    if (!visitorStats){
+    if (!stats || (stats.loading && !(stats.top && stats.top.length))){
       topHTML = '<p class="owner-empty">' + esc(s.countsLoading) + '</p>';
-    } else if (!visitorStats.top){
+    } else if (!stats.top){
       topHTML = '<p class="owner-empty">' + esc(s.countsFailed) + '</p>';
+    } else if (!stats.top.length){
+      topHTML = '<p class="owner-empty">' + esc(s.countsNoViews) + '</p>';
     } else {
-      topHTML = visitorStats.top.map(function(x, i){
+      topHTML = stats.top.map(function(x, i){
         return '<div class="owner-row"><span class="top-rank">' + (i + 1) + '</span>' +
           '<div class="grow"><strong>' + esc(x.article[lang].title) + '</strong>' +
           '<div class="dim">' + esc(catName(x.article.cat)) + '</div></div>' +
           '<span class="top-views">' + fmtCount(x.views) + ' ' + esc(s.viewsLabel) + '</span></div>';
       }).join("");
     }
-    return '<h2>' + esc(s.allVisitorsTitle) + '</h2>' +
+    return '<div class="counts-head"><h2>' + esc(s.allVisitorsTitle) + '</h2>' +
+      '<button type="button" class="owner-btn counts-refresh" id="countsRefreshBtn"' +
+        ((!stats || stats.loading) ? ' disabled' : '') + '>' + esc(s.countsRefresh) + '</button></div>' +
       '<p class="owner-note">' + esc(s.allVisitorsNote) + '</p>' +
       '<div class="stat-grid all-stats">' +
         '<div class="stat-card"><div class="num" id="ownerTotalVisitors">' + visitors + '</div><div class="lbl">' + esc(s.statVisitors) + '</div></div>' +
         '<div class="stat-card"><div class="num" id="ownerTotalViews">' + totalViews + '</div><div class="lbl">' + esc(s.statArticleViews) + '</div></div>' +
-      '</div>' +
+      '</div>' + statusHTML +
       '<h2>' + esc(s.topArticles) + '</h2>' + topHTML +
       '<p class="owner-note">' + esc(s.ownerNotifyNote) + '</p>' +
       '<p class="owner-note">' + esc(s.ownerGaNote) + '</p>';
   }
-
+  function allVisitorsHTML(s){
+    return '<div id="allVisitorsSection">' + allVisitorsInnerHTML(s) + '</div>';
+  }
   function renderOwnerPanel(){
     var s = STR[lang];
     var users = getUsers();
@@ -4691,6 +4778,7 @@ var ARTICLES = [
       '<h2>' + esc(s.ownerComments) + '</h2>' + commentsHTML +
       '<h2>' + esc(s.ownerArticles) + '</h2>' + articlesHTML +
       '<div class="owner-actions"><button type="button" class="owner-btn danger" id="ownerLogoutBtn">' + esc(s.ownerLogout) + '</button></div>';
+    bindCountsRefresh();
     $("ownerBack").addEventListener("click", function(){
       if (window.history && history.pushState) history.pushState(null, "", "#");
       currentId = null; showHome(); window.scrollTo({top:0});
