@@ -82,7 +82,7 @@ nav.main a.active{font-weight:600}
 .lang-switch{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface)}
 .lang-switch button{border:0;background:transparent;color:var(--dim);font-weight:600;font-size:.9rem;padding:0 14px;min-height:40px}
 .lang-switch button.on{background:var(--ink-btn);color:var(--on-ink-btn)}
-.subscribe-btn{background:var(--ink-btn);color:var(--on-ink-btn);border:0;border-radius:999px;padding:0 22px;font-weight:600;font-size:.95rem;min-height:42px}
+.subscribe-btn{background:var(--ink-btn);color:var(--on-ink-btn);border:0;border-radius:999px;padding:0 22px;font-weight:600;font-size:.95rem;min-height:42px;white-space:nowrap;flex:none}
 .search-bar{display:none;padding:0 0 14px;position:relative}
 .search-bar.open{display:block}
 .search-bar input{width:100%;padding:13px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1rem;font-family:inherit;outline:none}
@@ -255,8 +255,8 @@ nav.main a.active{font-weight:600}
 }
 
 
-.auth-area{display:flex;align-items:center;gap:8px}
-.login-btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:0 20px;font-weight:700;font-size:.95rem;min-height:42px}
+.auth-area{display:flex;align-items:center;gap:8px;flex:none}
+.login-btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:0 18px;font-weight:700;font-size:.95rem;min-height:42px;white-space:nowrap;flex:none;touch-action:manipulation}
 .user-chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:0 14px;min-height:42px;font-weight:700;max-width:170px}
 .user-chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .user-chip .avatar{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:.85rem;flex:none}
@@ -264,15 +264,14 @@ nav.main a.active{font-weight:600}
 .modal{text-align:left;max-height:92vh;overflow:auto}
 .modal h3{text-align:center}
 .modal .sub{text-align:center;color:var(--dim);margin-bottom:18px}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-alt);border:1px solid var(--border);border-radius:999px;padding:4px;margin-bottom:20px}
-.auth-tabs button{border:0;background:transparent;color:var(--dim);font-weight:700;border-radius:999px;min-height:42px;font-size:.98rem}
-.auth-tabs button.on{background:var(--ink-btn);color:var(--on-ink-btn)}
+.auth-switch{display:block;margin:14px auto 2px;background:none;border:0;color:var(--accent);font-weight:700;font-size:.98rem;padding:10px 14px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
 .field input,.field textarea{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;font-family:inherit;outline:none}
 .field input:focus,.field textarea:focus{border-color:var(--accent)}
 .auth-submit{width:100%;background:var(--ink-btn);color:var(--on-ink-btn);border:0;border-radius:999px;font-weight:700;font-size:1rem;min-height:50px;margin-top:4px}
-.guest-btn{width:100%;background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;font-weight:700;font-size:1rem;min-height:50px;margin-top:10px}
+.secondary-btn{width:100%;background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;font-weight:700;font-size:1rem;min-height:50px;margin-top:10px}
+.secondary-btn:hover,.secondary-btn:focus-visible{background:var(--surface-alt)}
 .device-note{text-align:center;color:var(--dim);font-size:.86rem;margin-top:16px;line-height:1.5}
 .auth-error{display:none;background:#fbe9e7;color:#8c2b1d;border-radius:12px;padding:11px 14px;font-size:.92rem;font-weight:600;margin-bottom:14px}
 .auth-error.show{display:block}
@@ -391,8 +390,8 @@ footer li a:hover{color:var(--text)}
   .header-in{flex-wrap:wrap}
   .header-actions{flex-wrap:wrap;justify-content:flex-end}
   .subscribe-btn{padding:0 14px;font-size:.88rem}
-  .login-btn{padding:0 15px}
-  .user-chip{max-width:118px;padding:0 10px}
+  .login-btn{padding:0 14px;font-size:.88rem;min-height:40px}
+  .user-chip{max-width:min(190px,52vw);padding:0 12px}
   .logout-btn{padding:0 10px}
   .stat-grid{grid-template-columns:repeat(2,1fr)}
   .logo{font-size:1.22rem}
@@ -596,10 +595,6 @@ footer li a:hover{color:var(--text)}
   <div class="modal">
     <h3 id="authTitle"></h3>
     <p class="sub" id="authSub"></p>
-    <div class="auth-tabs" role="group">
-      <button type="button" id="tabLogin"></button>
-      <button type="button" id="tabSignup"></button>
-    </div>
     <div class="auth-error" id="authError" role="alert"></div>
     <form id="authForm" novalidate>
       <div class="field" id="nameField">
@@ -616,7 +611,8 @@ footer li a:hover{color:var(--text)}
       </div>
       <button type="submit" class="auth-submit" id="authSubmit"></button>
     </form>
-    <button type="button" class="guest-btn" id="guestBtn"></button>
+    <button type="button" class="auth-switch" id="authSwitch"></button>
+    <button type="button" class="secondary-btn" id="continueReadingBtn"></button>
     <p class="consent-note" id="signupConsent"></p>
     <p class="device-note" id="deviceNote"></p>
     <button class="close" id="authClose" type="button"></button>
@@ -647,7 +643,7 @@ footer li a:hover{color:var(--text)}
       <button type="submit" class="auth-submit" id="subscribeSubmit"></button>
     </form>
     <p class="consent-note" id="subscribeConsent"></p>
-    <button type="button" class="guest-btn" id="subscribeSignupBtn"></button>
+    <button type="button" class="secondary-btn" id="subscribeSignupBtn"></button>
     <button class="close" id="subscribeClose" type="button"></button>
   </div>
 </div>
@@ -674,7 +670,7 @@ footer li a:hover{color:var(--text)}
     <h3 id="welcomeTitle"></h3>
     <p class="welcome-sub" id="welcomeSub"></p>
     <button type="button" class="auth-submit" id="welcomeLogin"></button>
-    <button type="button" class="guest-btn" id="welcomeGuest"></button>
+    <button type="button" class="secondary-btn" id="welcomeContinue"></button>
   </div>
 </div>
 
@@ -849,8 +845,8 @@ var STR = {
     photoCredit:"फोटो:",
     searchFound:"{n} आर्टिकल मिले",
     welcomeTitle:"स्वागत है",
-    welcomeSub:"ArticleHub में आपका स्वागत है। Login करके articles को like, bookmark और comment करें, या Guest के रूप में पढ़ें।",
-    welcomeGuest:"Guest के रूप में आगे बढ़ें",
+    welcomeSub:"बिना account के आराम से पढ़ें। Like, bookmark और comment के लिए login करें।",
+    welcomeContinue:"पढ़ना जारी रखें",
     notifTitle:"Notifications",
     notifToggle:"नए article की notification",
     notifMarkAll:"सभी पढ़ा हुआ मानो",
@@ -879,30 +875,34 @@ var STR = {
     footerSite:"ArticleHub",
     footerCopy:"© 2026 ArticleHub",
     footerMade:"Ankit द्वारा बनाया गया",
-    login:"Login", signup:"Signup", logout:"Logout", guest:"Guest",
-    authTitle:"ArticleHub में आपका स्वागत है",
-    authSub:"Login करके articles को like, bookmark और comment करें।",
+    login:"लॉगिन", signup:"Signup", logout:"Logout",
+    authTitle:"फिर से स्वागत है",
+    authTitleSignup:"मुफ़्त account बनाएँ",
+    authSub:"Like, bookmark और comment के लिए लॉगिन करें। बिना account के पढ़ना हमेशा मुफ़्त है।",
+    authSubSignup:"Like, bookmark और comment के लिए मुफ़्त account बनाएँ।",
+    authSwitchSignup:"नए हैं? मुफ़्त account बनाएँ",
+    authSwitchLogin:"पहले से account है? लॉगिन करें",
     nameLabel:"नाम", namePh:"आपका नाम",
     emailLabel:"Email", emailPh:"you@example.com",
     passLabel:"Password", passPh:"कम से कम 6 अक्षर",
-    loginBtn:"Login करें", signupBtn:"Account बनाएँ",
-    guestBtn:"Guest के रूप में पढ़ें",
+    loginBtn:"लॉगिन करें", signupBtn:"मुफ़्त account बनाएँ",
+    continueReading:"पढ़ना जारी रखें",
     deviceNote:"ये account सिर्फ़ इस device पर save होता है। दूसरे phone पर यही account नहीं चलेगा।",
     close:"बंद करें",
     welcome:"स्वागत है, ", loggedOut:"Logout हो गया।",
-    guestMode:"Guest mode — बिना account के पढ़ें।",
+    continueToast:"बिना लॉगिन के पढ़ना जारी रखें।",
     accountCreated:"Account बन गया! स्वागत है, ",
-    loginFirst:"इसके लिए पहले login करें।",
+    loginFirst:"इसके लिए पहले लॉगिन करें।",
     errFill:"सभी जानकारी भरें।",
     errEmail:"सही email डालें।",
     errPass:"Password कम से कम 6 अक्षर का हो।",
-    errExists:"इस email से account पहले से है। Login करें।",
+    errExists:"इस email से account पहले से है। लॉगिन करें।",
     errWrong:"Email या password गलत है।",
     errHash:"इस browser में सुरक्षित login उपलब्ध नहीं है।",
     myBookmarks:"मेरे सेव किए",
     comments:"Comments", commentPh:"अपनी राय लिखें…",
     postComment:"Comment करें", noComments:"अभी कोई comment नहीं है। पहला comment आप करें!",
-    commentLogin:"Comment करने के लिए login करें।",
+    commentLogin:"Comment करने के लिए लॉगिन करें।",
     delete:"Delete", commentDeleted:"Comment delete हो गया।",
     ownerLogin:"Owner Login", ownerPanel:"Owner Panel",
     ownerModalSub:"Website का control सिर्फ़ owner के पास है।",
@@ -975,8 +975,8 @@ var STR = {
     photoCredit:"Photo:",
     searchFound:"{n} articles found",
     welcomeTitle:"Welcome",
-    welcomeSub:"Welcome to ArticleHub. Login to like, bookmark and comment on articles, or continue as a guest.",
-    welcomeGuest:"Continue as Guest",
+    welcomeSub:"Read freely without an account. Log in to like, bookmark and comment.",
+    welcomeContinue:"Continue Reading",
     notifTitle:"Notifications",
     notifToggle:"New article notifications",
     notifMarkAll:"Mark all read",
@@ -1005,18 +1005,22 @@ var STR = {
     footerSite:"ArticleHub",
     footerCopy:"© 2026 ArticleHub",
     footerMade:"Made by Ankit",
-    login:"Login", signup:"Signup", logout:"Logout", guest:"Guest",
-    authTitle:"Welcome to ArticleHub",
-    authSub:"Login to like, bookmark and comment on articles.",
+    login:"Login", signup:"Signup", logout:"Logout",
+    authTitle:"Welcome back",
+    authTitleSignup:"Create a free account",
+    authSub:"Log in to like, bookmark and comment. Reading is always free without an account.",
+    authSubSignup:"Create a free account to like, bookmark and comment.",
+    authSwitchSignup:"New here? Create a free account",
+    authSwitchLogin:"Already have an account? Login",
     nameLabel:"Name", namePh:"Your name",
     emailLabel:"Email", emailPh:"you@example.com",
     passLabel:"Password", passPh:"At least 6 characters",
-    loginBtn:"Login", signupBtn:"Create account",
-    guestBtn:"Read as Guest",
+    loginBtn:"Login", signupBtn:"Create free account",
+    continueReading:"Continue Reading",
     deviceNote:"This account is saved only on this device. It will not work on another phone.",
     close:"Close",
     welcome:"Welcome, ", loggedOut:"Logged out.",
-    guestMode:"Guest mode — read without an account.",
+    continueToast:"Reading is open — no login needed.",
     accountCreated:"Account created! Welcome, ",
     loginFirst:"Please login first.",
     errFill:"Please fill in everything.",
@@ -2652,7 +2656,17 @@ var ARTICLES = [
       if (users[i].email === sess.email) return users[i];
     return null;
   }
-  function isGuest(){ var sess = getSession(); return !!(sess && sess.guest); }
+  /* Purani stored "guest" session ko chup-chaap "reading" choice me badal do:
+     header me koi dead Guest label nahi dikhega, sirf kaam karta Login button.
+     Reading bina login ke hamesha khuli hai. */
+  function hasContinuedReading(){
+    var sess = getSession();
+    if (sess && sess.guest && !sess.email){
+      saveJSON("ah-session", {reading:true});
+      return true;
+    }
+    return !!(sess && sess.reading);
+  }
   function isOwner(){
     try { return sessionStorage.getItem("ah-owner") === "1"; } catch(e){ return false; }
   }
@@ -3369,8 +3383,7 @@ var ARTICLES = [
           '<textarea id="commentText" maxlength="600" placeholder="' + esc(s.commentPh) + '" aria-label="' + esc(s.comments) + '"></textarea>' +
           '<button type="submit">' + esc(s.postComment) + '</button></form>'
       : '<div class="login-prompt"><span>' + esc(s.commentLogin) + '</span>' +
-          '<button type="button" id="commentLoginBtn">' + esc(s.login) + '</button>' +
-          '<button type="button" id="commentGuestBtn">' + esc(s.guestBtn) + '</button></div>';
+          '<button type="button" id="commentLoginBtn">' + esc(s.login) + '</button></div>';
     $("articleView").innerHTML =
       '<button type="button" class="back-btn" id="backBtn">' + esc(s.back) + '</button>' +
       '<div><span class="cat-tag cat-' + a.cat + '">' + esc(catName(a.cat)) + '</span></div>' +
@@ -3451,8 +3464,6 @@ var ARTICLES = [
     });
     var clBtn = $("commentLoginBtn");
     if (clBtn) clBtn.addEventListener("click", function(){ openAuth("login"); });
-    var cgBtn = $("commentGuestBtn");
-    if (cgBtn) cgBtn.addEventListener("click", function(){ enterGuest(); renderArticle(a); });
 
     var related = ARTICLES.filter(function(x){ return x.id !== a.id && x.cat === a.cat && !isHidden(x.id); })
       .concat(ARTICLES.filter(function(x){ return x.id !== a.id && x.cat !== a.cat && !isHidden(x.id); }))
@@ -3473,29 +3484,27 @@ var ARTICLES = [
     var area = $("authArea");
     if (u){
       area.innerHTML =
-        '<span class="user-chip"><span class="avatar">' + esc(u.name.charAt(0).toUpperCase()) + '</span>' +
+        '<span class="user-chip" title="' + esc(u.name) + '"><span class="avatar">' + esc(u.name.charAt(0).toUpperCase()) + '</span>' +
         '<span class="nm">' + esc(u.name) + '</span></span>' +
         '<button type="button" class="logout-btn" id="logoutBtn">' + esc(s.logout) + '</button>';
       $("logoutBtn").addEventListener("click", logout);
-    } else if (isGuest()){
-      area.innerHTML =
-        '<span class="user-chip"><span class="nm">' + esc(s.guest) + '</span></span>' +
-        '<button type="button" class="login-btn" id="headerLogin">' + esc(s.login) + '</button>';
-      $("headerLogin").addEventListener("click", function(){ openAuth("login"); });
     } else {
+      /* Login nahi hai to header me sirf asli, tappable Login button —
+         koi Guest chip/label nahi, chahe purani guest session stored ho. */
+      hasContinuedReading();
       area.innerHTML = '<button type="button" class="login-btn" id="headerLogin">' + esc(s.login) + '</button>';
       $("headerLogin").addEventListener("click", function(){ openAuth("login"); });
     }
   }
 
   /* Welcome popup: site khulte hi, sirf un visitors ko jo logged in nahi hain.
-     Login / Guest / cross chunne ke baad is session mein dobara nahi dikhta. */
+     Login / Continue Reading / cross chunne ke baad is session mein dobara nahi dikhta. */
   function renderWelcome(){
     var s = STR[lang];
     $("welcomeTitle").textContent = s.welcomeTitle;
     $("welcomeSub").textContent = s.welcomeSub;
     $("welcomeLogin").textContent = s.login;
-    $("welcomeGuest").textContent = s.welcomeGuest;
+    $("welcomeContinue").textContent = s.welcomeContinue;
     $("welcomeClose").setAttribute("aria-label", s.close);
   }
   function dismissWelcome(){
@@ -3506,7 +3515,7 @@ var ARTICLES = [
   function maybeShowWelcome(){
     var seen = false;
     try { seen = sessionStorage.getItem("ah-welcome-seen") === "1"; } catch(e){}
-    if (seen || currentUser() || isGuest() || isOwner()) return;
+    if (seen || currentUser() || hasContinuedReading() || isOwner()) return;
     renderWelcome();
     $("welcomeModal").classList.add("open");
   }
@@ -3966,10 +3975,10 @@ var ARTICLES = [
     refreshAfterAuth();
   }
 
-  function enterGuest(){
-    saveJSON("ah-session", {guest:true});
+  function continueReading(){
+    if (!currentUser()) saveJSON("ah-session", {reading:true});
     $("authModal").classList.remove("open");
-    toast(STR[lang].guestMode);
+    toast(STR[lang].continueToast);
     refreshAfterAuth();
   }
 
@@ -3981,12 +3990,9 @@ var ARTICLES = [
 
   function renderAuthModal(){
     var s = STR[lang];
-    $("authTitle").textContent = s.authTitle;
-    $("authSub").textContent = s.authSub;
-    $("tabLogin").textContent = s.login;
-    $("tabSignup").textContent = s.signup;
-    $("tabLogin").classList.toggle("on", authMode === "login");
-    $("tabSignup").classList.toggle("on", authMode === "signup");
+    $("authTitle").textContent = authMode === "signup" ? s.authTitleSignup : s.authTitle;
+    $("authSub").textContent = authMode === "signup" ? s.authSubSignup : s.authSub;
+    $("authSwitch").textContent = authMode === "signup" ? s.authSwitchLogin : s.authSwitchSignup;
     $("nameField").style.display = authMode === "signup" ? "" : "none";
     $("nameLabel").textContent = s.nameLabel;
     $("authName").placeholder = s.namePh;
@@ -3999,7 +4005,7 @@ var ARTICLES = [
     $("authPass").placeholder = s.passPh;
     $("authPass").setAttribute("autocomplete", authMode === "signup" ? "new-password" : "current-password");
     $("authSubmit").textContent = authMode === "signup" ? s.signupBtn : s.loginBtn;
-    $("guestBtn").textContent = s.guestBtn;
+    $("continueReadingBtn").textContent = s.continueReading;
     $("signupConsent").textContent = s.signupConsent;
     $("signupConsent").style.display = authMode === "signup" ? "" : "none";
     $("deviceNote").textContent = s.deviceNote;
@@ -4535,21 +4541,22 @@ var ARTICLES = [
     if (ev.target === this) this.classList.remove("open");
   });
   $("contactForm").addEventListener("submit", submitContact);
-  $("tabLogin").addEventListener("click", function(){
-    authMode = "login"; authError(""); renderAuthModal();
-  });
-  $("tabSignup").addEventListener("click", function(){
-    authMode = "signup"; authError(""); renderAuthModal();
+  $("authSwitch").addEventListener("click", function(){
+    authMode = authMode === "signup" ? "login" : "signup";
+    authError(""); renderAuthModal();
+    setTimeout(function(){
+      (authMode === "signup" ? $("authName") : $("authEmail")).focus();
+    }, 60);
   });
   $("authForm").addEventListener("submit", submitAuth);
-  $("guestBtn").addEventListener("click", enterGuest);
+  $("continueReadingBtn").addEventListener("click", continueReading);
   $("authClose").addEventListener("click", function(){
     $("authModal").classList.remove("open");
   });
   $("welcomeClose").addEventListener("click", dismissWelcome);
-  $("welcomeGuest").addEventListener("click", function(){
+  $("welcomeContinue").addEventListener("click", function(){
     dismissWelcome();
-    enterGuest();
+    continueReading();
   });
   $("welcomeLogin").addEventListener("click", function(){
     dismissWelcome();
