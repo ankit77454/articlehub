@@ -312,6 +312,31 @@ nav.main a.active{font-weight:600}
 .footer-owner{background:none;border:0;color:var(--dim);font-weight:600;padding:6px 0;font-size:1rem;text-align:left}
 .footer-owner:hover{color:var(--text)}
 
+/* Free subscribe block: classic premium deep-pine panel, antique-gold
+   accents (festival card jaisa), koi flashing badge nahi. */
+.sub-block{margin-top:64px;background:#173f31;color:#f7efdc;border:1px solid #c9a45c;border-radius:18px;padding:38px 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:26px 44px;align-items:center}
+.sub-eyebrow{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.sub-block .sub-eyebrow{color:#c9a45c}
+.free-pill{border:1px solid #c9a45c;color:#c9a45c;border-radius:999px;padding:2px 10px;font-size:.7rem;letter-spacing:.12em;line-height:1.5}
+.modal .free-pill{border-color:var(--accent);color:var(--accent)}
+.modal-eyebrow{justify-content:center}
+.sub-block h2{font-family:var(--serif);font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:700;line-height:1.15;margin-bottom:12px}
+.sub-block .sub-text{color:#e8dcc0;font-size:1.05rem;line-height:1.65;max-width:30rem}
+.sub-block .sub-small{color:#cbbd97;font-size:.88rem;margin-top:12px;text-align:center}
+.sub-benefits{list-style:none;margin-top:18px;display:grid;gap:9px}
+.sub-benefits li{display:flex;gap:10px;align-items:flex-start;line-height:1.5;font-size:.98rem}
+.sub-benefits .tick{flex:none;color:#c9a45c;font-weight:700}
+.modal .sub-benefits{margin:0 0 16px;text-align:left;color:var(--dim);gap:7px}
+.modal .sub-benefits li{font-size:.95rem}
+.modal .sub-benefits .tick{color:var(--accent)}
+.sub-form .field label{color:#f7efdc}
+.sub-form .field input{background:#fffdf8;border-color:#c9a45c;color:#1c1917}
+.sub-submit{width:100%;background:#f7efdc;color:#173f31;border:0;border-radius:999px;font-weight:700;font-size:1.02rem;min-height:52px;margin-top:4px}
+.sub-submit:hover{background:#efe2c4}
+.sub-submit[disabled],.auth-submit[disabled]{opacity:.65;cursor:default}
+@media (max-width:680px){
+  .sub-block{grid-template-columns:1fr;padding:28px 22px;gap:20px}
+}
 .contact-section{margin-top:64px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:30px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px}
 .contact-section h2{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin-bottom:6px}
 .contact-section p{color:var(--dim);max-width:30rem}
@@ -476,6 +501,35 @@ footer li a:hover{color:var(--text)}
   <section class="owner-view" id="ownerView"></section>
 </main>
 
+<section class="wrap" id="subscribeSection" aria-labelledby="subBlockTitle">
+  <div class="sub-block">
+    <div class="sub-copy">
+      <p class="sub-eyebrow"><span id="subEyebrow"></span></p>
+      <h2 id="subBlockTitle"></h2>
+      <p class="sub-text" id="subBlockSub"></p>
+      <ul class="sub-benefits" id="subBenefits"></ul>
+    </div>
+    <form class="sub-form" id="subBlockForm" method="POST" action="https://formsubmit.co/ac4955917@gmail.com" novalidate>
+      <input type="hidden" name="type" value="subscribe">
+      <input type="hidden" name="_subject" value="New ArticleHub subscriber (free)">
+      <input type="hidden" name="_autoresponse" value="Welcome to ArticleHub! You are subscribed for free. Every morning, the day's new articles will reach your inbox. Read now: https://ankit77454.github.io/articlehub/ — Team ArticleHub">
+      <input type="hidden" name="_next" value="https://ankit77454.github.io/articlehub/?subscribed=1">
+      <input type="hidden" name="_template" value="table">
+      <div class="auth-error" id="subBlockError" role="alert"></div>
+      <div class="field">
+        <label for="subBlockName" id="subBlockNameLabel"></label>
+        <input type="text" id="subBlockName" name="name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="subBlockEmail" id="subBlockEmailLabel"></label>
+        <input type="email" id="subBlockEmail" name="email" autocomplete="email" inputmode="email">
+      </div>
+      <button type="submit" class="sub-submit" id="subBlockSubmit"></button>
+      <p class="sub-small" id="subBlockSmall"></p>
+    </form>
+  </div>
+</section>
+
 <section class="wrap" id="contact" aria-labelledby="contactTitle">
   <div class="contact-section">
     <div class="contact-left">
@@ -570,17 +624,24 @@ footer li a:hover{color:var(--text)}
 
 <div class="modal-bg" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="subscribeTitle">
   <div class="modal">
+    <p class="sub-eyebrow modal-eyebrow"><span id="subscribeEyebrow"></span></p>
     <h3 id="subscribeTitle"></h3>
     <p class="sub" id="subscribeSub"></p>
+    <ul class="sub-benefits" id="subscribeBenefits"></ul>
     <div class="auth-error" id="subscribeError" role="alert"></div>
-    <form id="subscribeForm" novalidate>
+    <form id="subscribeForm" method="POST" action="https://formsubmit.co/ac4955917@gmail.com" novalidate>
+      <input type="hidden" name="type" value="subscribe">
+      <input type="hidden" name="_subject" value="New ArticleHub subscriber (free)">
+      <input type="hidden" name="_autoresponse" value="Welcome to ArticleHub! You are subscribed for free. Every morning, the day's new articles will reach your inbox. Read now: https://ankit77454.github.io/articlehub/ — Team ArticleHub">
+      <input type="hidden" name="_next" value="https://ankit77454.github.io/articlehub/?subscribed=1">
+      <input type="hidden" name="_template" value="table">
       <div class="field">
         <label for="subscribeName" id="subscribeNameLabel"></label>
-        <input type="text" id="subscribeName" autocomplete="name">
+        <input type="text" id="subscribeName" name="name" autocomplete="name">
       </div>
       <div class="field">
         <label for="subscribeEmail" id="subscribeEmailLabel"></label>
-        <input type="email" id="subscribeEmail" autocomplete="email" inputmode="email">
+        <input type="email" id="subscribeEmail" name="email" autocomplete="email" inputmode="email">
       </div>
       <button type="submit" class="auth-submit" id="subscribeSubmit"></button>
     </form>
@@ -856,12 +917,17 @@ var STR = {
     ownerLogout:"Owner Logout", backHome:"← Website पर वापस",
     articleHidden:"Article hide हो गया।", articleShown:"Article फिर दिखने लगा।",
     signupConsent:"Signup karne par aapka naam aur email website ke owner ko bheja jayega.",
-    subscribeConsent:"Subscribe karne par aapka naam aur email website ke owner ko bheja jayega.",
+    subscribeConsent:"आपका email किसी के साथ साझा नहीं किया जाता।",
+    subBenefits:["रोज़ सुबह नए articles सीधे आपके email पर","Cricket, travel, tech और बहुत कुछ — Hindi और English दोनों में","100% मुफ़्त। Spam नहीं, कभी भी बंद करें"],
+    subEyebrow:"मुफ़्त सदस्यता", freePill:"मुफ़्त",
+    tryFreeBtn:"मुफ़्त में शुरू करें",
+    subscribeSending:"भेजा जा रहा है…",
+    subscribeFail:"कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
     contactConsent:"Message bhejne par aapka naam, email aur message website ke owner ko bheja jayega.",
-    subscribeTitle:"Subscribe करें",
-    subscribeSub:"Naye article ki khabar ke liye apna naam aur email dein.",
+    subscribeTitle:"अभी Subscribe करें, मुफ़्त में आज़माएं",
+    subscribeSub:"रोज़ सुबह दिन के नए articles आपके email पर पाएं। कोई payment नहीं, card नहीं — कभी भी बंद करें।",
     subscribeSignup:"Account banana hai? Signup karein",
-    subscribed:"Subscribe ho gaya! Dhanyavaad, ",
+    subscribed:"स्वागत है! कृपया अपने inbox में welcome email देखें।",
     alreadySubscribed:"Ye email pehle se subscribed hai.",
     contactName:"Naam", contactMessage:"Message",
     contactMessagePh:"Apna message likhein…",
@@ -977,12 +1043,17 @@ var STR = {
     ownerLogout:"Owner Logout", backHome:"← Back to website",
     articleHidden:"Article hidden.", articleShown:"Article is visible again.",
     signupConsent:"By signing up, your name and email will be sent to the website owner.",
-    subscribeConsent:"By subscribing, your name and email will be sent to the website owner.",
+    subscribeConsent:"We never share your email.",
+    subBenefits:["New articles by email, every morning","Cricket, travel, tech & more — in Hindi and English","100% free. No spam, unsubscribe anytime"],
+    subEyebrow:"FREE SUBSCRIPTION", freePill:"FREE",
+    tryFreeBtn:"Try It Free",
+    subscribeSending:"Sending…",
+    subscribeFail:"Something went wrong. Please try again.",
     contactConsent:"By sending a message, your name, email and message will be sent to the website owner.",
-    subscribeTitle:"Subscribe",
-    subscribeSub:"Leave your name and email to hear about new articles.",
+    subscribeTitle:"Subscribe Now, Try It Free",
+    subscribeSub:"Get the day's new articles in your inbox every morning. No payment, no card — unsubscribe anytime.",
     subscribeSignup:"Want an account? Sign up",
-    subscribed:"Subscribed! Thank you, ",
+    subscribed:"Welcome aboard! Please check your inbox for a welcome email.",
     alreadySubscribed:"This email is already subscribed.",
     contactName:"Name", contactMessage:"Message",
     contactMessagePh:"Write your message…",
@@ -2481,11 +2552,14 @@ var ARTICLES = [
   }
 
   /* ============================================================
-     OWNER EMAIL NOTIFICATION (FormSubmit) — naya signup / subscribe /
-     message hone par owner ke email par khabar jaati hai.
+     OWNER EMAIL NOTIFICATION (FormSubmit) — naya signup / message hone
+     par owner ke email par khabar jaati hai (AJAX, fire-and-forget).
      Password kabhi nahi bheja jata; sirf naam, email, type aur message.
-     Ye fire-and-forget hai: email fail ho jaye tab bhi signup/subscribe/
-     message local roop se safal rehta hai.
+     Subscribe isse alag hai: FormSubmit ka _autoresponse (subscriber ko
+     welcome email) AJAX par kaam nahi karta (unki documentation kehti
+     hai), isliye subscribe form classic POST hai — wahi ek submission
+     owner ko khabar bhejta hai aur subscriber ko welcome email, phir
+     _next se site par wapas (?subscribed=1) aata hai.
      ============================================================ */
   var OWNER_EMAIL = "ac4955917@gmail.com";
   function notifyOwner(type, name, email, message){
@@ -2551,12 +2625,12 @@ var ARTICLES = [
     } catch(e){ return iso; }
   }
   var toastTimer = null;
-  function toast(msg){
+  function toast(msg, ms){
     var t = $("toast");
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, ms || 2400);
   }
 
   var OWNER_HASH = "9ea24bdfc792ef252ff484f2b24691161f2e9bab99c4342bd7be366418332c44";
@@ -2687,6 +2761,7 @@ var ARTICLES = [
     dtLastDay = todayIso;
   }
   function clearDateFilter(){
+    if (typeof dateApplyTimer !== "undefined") clearTimeout(dateApplyTimer);
     dateFilter = null;
     $("datePick").value = "";
     renderDateFilter(); renderGrid();
@@ -3196,6 +3271,7 @@ var ARTICLES = [
     $("contactSend").textContent = s.contactSend;
     $("contactConsent").textContent = s.contactConsent;
     renderSubscribeModal();
+    renderSubscribeBlock();
     renderTheme();
     renderTextSizeLabels();
     $("footerTagline").textContent = s.footerTagline;
@@ -3985,20 +4061,42 @@ var ARTICLES = [
     el.textContent = msg || "";
     el.classList.toggle("show", !!msg);
   }
+  var subscribeSending = false;
   function renderSubscribeModal(){
     var s = STR[lang];
+    $("subscribeEyebrow").textContent = s.subEyebrow;
     $("subscribeTitle").textContent = s.subscribeTitle;
     $("subscribeSub").textContent = s.subscribeSub;
+    $("subscribeBenefits").innerHTML = s.subBenefits.map(function(b){
+      return '<li><span class="tick" aria-hidden="true">✓</span><span>' + esc(b) + "</span></li>";
+    }).join("");
     $("subscribeNameLabel").textContent = s.nameLabel;
     $("subscribeName").placeholder = s.namePh;
     $("subscribeName").setAttribute("aria-label", s.nameLabel);
     $("subscribeEmailLabel").textContent = s.emailLabel;
     $("subscribeEmail").placeholder = s.emailPh;
     $("subscribeEmail").setAttribute("aria-label", s.emailLabel);
-    $("subscribeSubmit").textContent = s.subscribe;
+    if (!subscribeSending) $("subscribeSubmit").textContent = s.tryFreeBtn;
     $("subscribeConsent").textContent = s.subscribeConsent;
     $("subscribeSignupBtn").textContent = s.subscribeSignup;
     $("subscribeClose").textContent = s.close;
+  }
+  function renderSubscribeBlock(){
+    var s = STR[lang];
+    $("subEyebrow").textContent = s.subEyebrow;
+    $("subBlockTitle").textContent = s.subscribeTitle;
+    $("subBlockSub").textContent = s.subscribeSub;
+    $("subBenefits").innerHTML = s.subBenefits.map(function(b){
+      return '<li><span class="tick" aria-hidden="true">✓</span><span>' + esc(b) + "</span></li>";
+    }).join("");
+    $("subBlockSmall").textContent = s.subscribeConsent;
+    $("subBlockNameLabel").textContent = s.nameLabel;
+    $("subBlockName").placeholder = s.namePh;
+    $("subBlockName").setAttribute("aria-label", s.nameLabel);
+    $("subBlockEmailLabel").textContent = s.emailLabel;
+    $("subBlockEmail").placeholder = s.emailPh;
+    $("subBlockEmail").setAttribute("aria-label", s.emailLabel);
+    if (!subscribeSending) $("subBlockSubmit").textContent = s.tryFreeBtn;
   }
   function openSubscribe(){
     formError("subscribeError", "");
@@ -4006,28 +4104,46 @@ var ARTICLES = [
     $("subscribeModal").classList.add("open");
     setTimeout(function(){ $("subscribeName").focus(); }, 60);
   }
-  function submitSubscribe(ev){
-    ev.preventDefault();
+  /* Subscribe: classic form POST (FormSubmit) — owner ko khabar aur
+     subscriber ko _autoresponse welcome email ek hi submission se.
+     Yahan sirf validation, double-submit rok aur local list hai;
+     form ka default submit chalne diya jata hai, aur FormSubmit
+     _next se ?subscribed=1 par wapas bhejta hai jahan toast dikhta hai.
+     Dobara subscribe karne par roka nahi jata, taaki pehli koshish
+     adhoori reh gayi ho to phir se try ho sake. */
+  function submitSubscribe(ev, ids){
     var s = STR[lang];
-    var name = $("subscribeName").value.trim();
-    var email = $("subscribeEmail").value.trim().toLowerCase();
-    if (!name || !email) return formError("subscribeError", s.errFill);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return formError("subscribeError", s.errEmail);
-    var subs = getSubscribers();
-    for (var i = 0; i < subs.length; i++){
-      if (subs[i].email === email){
-        $("subscribeModal").classList.remove("open");
-        toast(s.alreadySubscribed);
-        return;
-      }
+    if (subscribeSending){ ev.preventDefault(); return; }
+    var name = $(ids.name).value.trim();
+    var email = $(ids.email).value.trim().toLowerCase();
+    if (!name || !email){ ev.preventDefault(); return formError(ids.error, s.errFill); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      ev.preventDefault(); return formError(ids.error, s.errEmail);
     }
-    subs.push({name:name, email:email, created:new Date().toISOString().slice(0,10)});
-    saveJSON("ah-subscribers", subs);
-    notifyOwner("subscriber", name, email);
-    $("subscribeModal").classList.remove("open");
-    $("subscribeName").value = "";
-    $("subscribeEmail").value = "";
-    toast(s.subscribed + name + "!");
+    formError(ids.error, "");
+    $(ids.name).value = name;
+    $(ids.email).value = email;
+    subscribeSending = true;
+    ["subscribeSubmit", "subBlockSubmit"].forEach(function(id){
+      var b = $(id);
+      b.disabled = true;
+      b.textContent = s.subscribeSending;
+    });
+    var subs = getSubscribers();
+    var known = false;
+    for (var i = 0; i < subs.length; i++) if (subs[i].email === email) known = true;
+    if (!known){
+      subs.push({name:name, email:email, created:new Date().toISOString().slice(0,10)});
+      saveJSON("ah-subscribers", subs);
+    }
+  }
+  function resetSubscribeSending(){
+    subscribeSending = false;
+    ["subscribeSubmit", "subBlockSubmit"].forEach(function(id){
+      $(id).disabled = false;
+    });
+    renderSubscribeModal();
+    renderSubscribeBlock();
   }
   function submitContact(ev){
     ev.preventDefault();
@@ -4398,7 +4514,16 @@ var ARTICLES = [
     if (currentUser()){ scrollToLatest(); goHome(); }
     else openSubscribe();
   });
-  $("subscribeForm").addEventListener("submit", submitSubscribe);
+  $("subscribeForm").addEventListener("submit", function(ev){
+    submitSubscribe(ev, {name:"subscribeName", email:"subscribeEmail", error:"subscribeError"});
+  });
+  $("subBlockForm").addEventListener("submit", function(ev){
+    submitSubscribe(ev, {name:"subBlockName", email:"subBlockEmail", error:"subBlockError"});
+  });
+  /* FormSubmit se back aane par button phir chalu ho jaye. */
+  window.addEventListener("pageshow", function(){
+    if (subscribeSending) resetSubscribeSending();
+  });
   $("subscribeClose").addEventListener("click", function(){
     $("subscribeModal").classList.remove("open");
   });
@@ -4440,15 +4565,49 @@ var ARTICLES = [
   $("datePop").addEventListener("click", function(ev){
     ev.stopPropagation();
   });
-  $("datePick").addEventListener("change", function(){
-    if (this.value){
-      dateFilter = {from: this.value, to: this.value, key: "day"};
-      renderDateFilter(); renderGrid();
-      closeDatePop();
-      goHome(); scrollToLatest();
-    } else {
-      clearDateFilter();
+  /* Date typing: desktop par digit-by-digit type karte waqt browser har
+     segment par change bhejta hai (din "2" = 2 Dec, saal aadha = 1902),
+     isliye typing ke dauraan filter turant nahi lagta — typing rukne
+     (1.8s), Enter ya blur par hi complete, sahi saal wali date lagti hai.
+     Calendar se pick karne par koi digit typing nahi hoti, isliye wahan
+     filter turant lagta hai (mobile par bhi). */
+  var dateTyping = false, dateApplyTimer = null;
+  function plausibleDate(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+    if (!m) return false;
+    var y = +m[1];
+    return y >= 2000 && y <= new Date().getFullYear() + 1;
+  }
+  function applyDatePick(){
+    clearTimeout(dateApplyTimer);
+    dateTyping = false;
+    var v = $("datePick").value;
+    if (!v){ clearDateFilter(); return; }
+    if (!plausibleDate(v)) return;
+    dateFilter = {from: v, to: v, key: "day"};
+    renderDateFilter(); renderGrid();
+    closeDatePop();
+    goHome(); scrollToLatest();
+  }
+  function scheduleDateApply(){
+    clearTimeout(dateApplyTimer);
+    dateApplyTimer = setTimeout(applyDatePick, 1800);
+  }
+  $("datePick").addEventListener("keydown", function(ev){
+    if (/^[0-9]$/.test(ev.key) || ev.key === "Backspace" || ev.key === "Delete"){
+      dateTyping = true;
+      scheduleDateApply();
+    } else if (ev.key === "Enter"){
+      ev.preventDefault();
+      applyDatePick();
     }
+  });
+  $("datePick").addEventListener("change", function(){
+    if (dateTyping){ scheduleDateApply(); return; }
+    applyDatePick();
+  });
+  $("datePick").addEventListener("blur", function(){
+    if (dateTyping) applyDatePick();
   });
   $("dateClear").addEventListener("click", clearDateFilter);
   $("tsizeBtn").addEventListener("click", function(ev){
@@ -4538,6 +4697,13 @@ var ARTICLES = [
   countSiteVisit();
   initTextSize();
   renderStatic(); renderChips(); renderGrid(); route();
+  try {
+    if (new URLSearchParams(window.location.search).get("subscribed") === "1"){
+      toast(STR[lang].subscribed, 5000);
+      if (window.history && history.replaceState)
+        history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }
+  } catch(e){}
   renderNotif();
   setTimeout(function(){ positionNavInk(false); }, 400);
   renderFestival();
