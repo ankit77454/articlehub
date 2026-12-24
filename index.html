@@ -353,6 +353,8 @@ footer h4{font-family:var(--serif);font-size:1.08rem;margin-bottom:12px}
 footer ul{list-style:none}
 footer li a{display:inline-block;padding:6px 0;color:var(--dim);text-decoration:none}
 footer li a:hover{color:var(--text)}
+.footer-site-link{line-height:1.45}
+.footer-site-url{display:block;font-size:.88rem;overflow-wrap:anywhere}
 .footer-bottom{border-top:1px solid var(--border);margin-top:34px;padding-top:20px;color:var(--dim);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
 
 .view-count{display:inline-flex;align-items:center;gap:6px}
@@ -578,8 +580,7 @@ footer li a:hover{color:var(--text)}
       <div>
         <h4 id="footerLinksTitle"></h4>
         <ul>
-          <li><a href="https://muse.ai/s/articlehub-x0xm6y5ucvxt1xf/d9fKKWk-2RpGw3GvI9qXCP9S4pVndw8Q2UpimpkR75A" target="_blank" rel="noopener" id="footerRealLink"></a></li>
-          <li><a href="https://ankit77454.github.io" target="_blank" rel="noopener">Ankit Travel Diaries</a></li>
+          <li><a class="footer-site-link" href="https://ankit77454.github.io/articlehub/"><span id="footerSiteName">ArticleHub</span><span class="footer-site-url">ankit77454.github.io/articlehub</span></a></li>
           <li><button type="button" class="footer-owner" id="ownerLoginBtn"></button></li>
         </ul>
       </div>
@@ -708,7 +709,6 @@ footer li a:hover{color:var(--text)}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-var REAL_LINK = "https://muse.ai/s/articlehub-x0xm6y5ucvxt1xf/d9fKKWk-2RpGw3GvI9qXCP9S4pVndw8Q2UpimpkR75A";
 var SITE_LINK = "https://ankit77454.github.io/articlehub/";
 
 var CATEGORIES = ["Technology","Travel","Fitness","Lifestyle","Cricket","Bollywood","Motivation"];
@@ -876,7 +876,7 @@ var STR = {
     related:"और पढ़ें",
     footerTagline:"जिज्ञासु मन के लिए — क्रिकेट, यात्रा, टेक्नोलॉजी और ज़िंदगी पर हिंदी और English में आर्टिकल।",
     footerCats:"श्रेणियाँ", footerLinks:"लिंक",
-    footerReal:"असली ArticleHub (रोज़ नए आर्टिकल)",
+    footerSite:"ArticleHub",
     footerCopy:"© 2026 ArticleHub",
     footerMade:"Ankit द्वारा बनाया गया",
     login:"Login", signup:"Signup", logout:"Logout", guest:"Guest",
@@ -1002,7 +1002,7 @@ var STR = {
     related:"Keep Reading",
     footerTagline:"For curious minds — articles on cricket, travel, technology and life, in Hindi and English.",
     footerCats:"Categories", footerLinks:"Links",
-    footerReal:"Real ArticleHub (daily articles)",
+    footerSite:"ArticleHub",
     footerCopy:"© 2026 ArticleHub",
     footerMade:"Made by Ankit",
     login:"Login", signup:"Signup", logout:"Logout", guest:"Guest",
@@ -3277,7 +3277,7 @@ var ARTICLES = [
     $("footerTagline").textContent = s.footerTagline;
     $("footerCatTitle").textContent = s.footerCats;
     $("footerLinksTitle").textContent = s.footerLinks;
-    $("footerRealLink").textContent = s.footerReal;
+    $("footerSiteName").textContent = s.footerSite;
     $("footerCopy").textContent = s.footerCopy;
     $("footerMade").textContent = s.footerMade;
     $("ownerLoginBtn").textContent = isOwner() ? s.ownerPanel : s.ownerLogin;
