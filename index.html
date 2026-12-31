@@ -474,6 +474,42 @@ footer li a:hover{color:var(--text)}
   html{scroll-behavior:auto}
   .card,.toast,body,.nav-ink{transition:none}
 }
+/* News by Place / Jagah ki Khabar */
+.place-sec{margin:6px 0 4px;scroll-margin-top:96px}
+.place-panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px 28px 22px}
+.place-panel h2{font-family:var(--serif);font-size:calc(clamp(1.5rem,3vw,2rem)*var(--tscale));font-weight:700;line-height:1.2}
+.place-sub{color:var(--dim);margin:8px 0 18px;font-size:calc(1rem*var(--tscale));max-width:42rem}
+.place-form{display:flex;gap:10px;flex-wrap:wrap}
+.place-form input{flex:1 1 220px;min-width:0;padding:13px 18px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;font-family:inherit;outline:none}
+.place-form input:focus{border-color:var(--accent)}
+.place-btn{background:var(--ink-btn);color:var(--on-ink-btn);border:0;border-radius:999px;padding:0 26px;font-weight:700;font-size:1rem;min-height:50px;flex:none}
+.place-quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.place-quick-label{color:var(--dim);font-size:.9rem;font-weight:600}
+.place-quick .chip{min-height:36px;padding:0 15px;font-size:.88rem}
+.place-results{margin-top:24px;border-top:1px solid var(--border);padding-top:20px}
+.place-res-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.place-res-head h3{font-family:var(--serif);font-size:calc(1.45rem*var(--tscale));font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.place-clear{background:none;border:1px solid var(--border);color:var(--dim);border-radius:999px;padding:0 16px;min-height:38px;font-weight:600;font-size:.88rem;flex:none}
+.place-clear:hover{color:var(--text)}
+.place-block{margin-top:22px}
+.place-block>h4{font-size:calc(1.05rem*var(--tscale));font-weight:800;letter-spacing:.01em;margin-bottom:4px}
+.place-note{color:var(--dim);font-size:.9rem;margin-bottom:14px}
+.place-msg{color:var(--dim);padding:14px 0 6px;font-size:calc(1rem*var(--tscale))}
+.place-retry{background:var(--ink-btn);color:var(--on-ink-btn);border:0;border-radius:999px;padding:0 22px;font-weight:700;min-height:44px;margin-top:10px}
+.ext-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ext-item{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:13px 16px;text-decoration:none;color:var(--text)}
+.ext-item:hover{border-color:var(--accent)}
+.ext-thumb{width:84px;height:58px;object-fit:cover;border-radius:9px;flex:none;background:var(--surface-alt)}
+.ext-body{min-width:0}
+.ext-title{font-family:var(--serif);font-weight:700;font-size:calc(1.06rem*var(--tscale));line-height:1.35;overflow-wrap:anywhere}
+.ext-meta{display:block;color:var(--dim);font-size:.85rem;font-weight:600;margin-top:4px}
+.place-results .grid{padding-bottom:0}
+@media (max-width:680px){
+  .place-sec{scroll-margin-top:168px}
+  .place-panel{padding:20px 18px 18px}
+  .place-btn{padding:0 20px}
+  .ext-thumb{width:68px;height:50px}
+}
 .top5-list{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px}
 .top5-list li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
 .top5-num{font-weight:800;font-size:1.25rem;line-height:1.2;min-width:1.4em;text-align:center;color:var(--accent)}
@@ -671,6 +707,23 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
         }catch(e){}
       })();
       </script>
+    </section>
+
+    <section id="placeNews" class="place-sec" aria-labelledby="placeTitle">
+      <div class="place-panel">
+        <h2 id="placeTitle"></h2>
+        <p class="place-sub" id="placeSub"></p>
+        <form class="place-form" id="placeForm">
+          <input id="placeInput" type="text" list="placeList" autocomplete="off" enterkeyhint="search">
+          <datalist id="placeList"></datalist>
+          <button class="place-btn" id="placeBtn" type="submit"></button>
+        </form>
+        <div class="place-quick">
+          <span class="place-quick-label" id="placeQuickLabel"></span>
+          <span id="placeQuick" style="display:contents"></span>
+        </div>
+        <div class="place-results" id="placeResults" hidden></div>
+      </div>
     </section>
 
     <section id="top5" hidden aria-label="Today's Top 5">
@@ -1697,6 +1750,22 @@ var STR = {
     explore:"आर्टिकल देखें →",
     latest:"ताज़ा आर्टिकल",
     top5:"आज की 5 बड़ी खबरें",
+    placeTitle:"जगह की खबर",
+    placeSub:"कोई भी देश, राज्य या ज़िला लिखें और वहाँ की ताज़ा खबरें यहीं देखें — दिन भर अपडेट होती रहती हैं।",
+    placePh:"जैसे: सीकर, राजस्थान, दिल्ली, भारत…",
+    placeBtn:"खबर देखें",
+    placeQuick:"लोकप्रिय:",
+    placeClear:"जगह हटाएँ",
+    placeResultsTitle:"{place} — ताज़ा खबरें",
+    placeHeadlines:"दूसरे news sources की ताज़ा headlines",
+    placeHeadlinesNote:"पूरी खबर पढ़ने के लिए headline पर tap करें — खबर उसी publisher की website पर खुलेगी।",
+    placeOnHub:"ArticleHub पर",
+    placeLoading:"{place} की ताज़ा headlines ला रहे हैं…",
+    placeNoneWeb:"{place} के लिए अभी ताज़ा headlines नहीं मिलीं। राज्य या देश का नाम लिखकर देखें, या थोड़ी देर बाद फिर देखें।",
+    placeFailWeb:"अभी headlines load नहीं हो पाईं (network या source की limit)। {place} के ArticleHub articles नीचे हैं — या फिर से कोशिश करें।",
+    placeRetry:"फिर से कोशिश करें",
+    placeNoneHub:"ArticleHub के किसी article में अभी {place} का ज़िक्र नहीं है। रोज़ सुबह नए articles आते हैं।",
+    placeMoreFrom:"{place} से और खबरें",
     meaning:"आपके लिए मतलब",
     sourceLabel:"स्रोत",
     viewAll:"सभी आर्टिकल देखें →",
@@ -1834,6 +1903,22 @@ var STR = {
     explore:"Explore Articles →",
     latest:"Latest Articles",
     top5:"Today's Top 5",
+    placeTitle:"News by Place",
+    placeSub:"Type any country, state or district and see its latest news here — updated through the day.",
+    placePh:"e.g. Sikar, Rajasthan, Delhi, India…",
+    placeBtn:"Show news",
+    placeQuick:"Popular:",
+    placeClear:"Clear place",
+    placeResultsTitle:"{place} — latest news",
+    placeHeadlines:"Latest headlines from other news sources",
+    placeHeadlinesNote:"Tap a headline to read the full story on that publisher's website.",
+    placeOnHub:"On ArticleHub",
+    placeLoading:"Bringing the latest headlines for {place}…",
+    placeNoneWeb:"No fresh headlines found for {place} right now. Try the state or country name, or check again in a little while.",
+    placeFailWeb:"Headlines could not be loaded right now (network or source limit). ArticleHub articles for {place} are below — or tap Retry.",
+    placeRetry:"Retry",
+    placeNoneHub:"No ArticleHub article mentions {place} yet. Fresh articles arrive every morning.",
+    placeMoreFrom:"More from {place}",
     meaning:"What it means for you",
     sourceLabel:"Source",
     viewAll:"View All Articles →",
@@ -3546,6 +3631,548 @@ var ARTICLES = [
     }).join("");
   }
 
+  /* ============================================================
+     NEWS BY PLACE / JAGAH KI KHABAR (owner, 2026-12-31)
+     Visitor koi bhi country, state ya district likhe (English ya
+     Hindi) aur us jagah ki taaza khabar yahin dekhe:
+       1) Bahar ke news sources ki latest headlines — live browser
+          se fetch hoti hain (Google News RSS via rss2json, fail ho
+          to GDELT), saaf label ke saath; headline par tap karne se
+          asli publisher ki site khulti hai. ArticleHub inhe apna
+          article nahi batata, body copy nahi hoti.
+       2) ArticleHub ke apne articles jisme us jagah ka zikr hai.
+     Chuni hui jagah isi device par yaad rehti hai (ah-place) taaki
+     agli baar usi ki khabar pehle dikhe; Clear se bhool jati hai.
+     ?place=<name> link share ho sakta hai. Daily article sync me
+     ye block mat hatana.
+     ============================================================ */
+  /* [English naam, Hindi naam, parent jagah (district ke liye state), extra aliases] */
+  var PLACES = [
+    ["India","भारत",null,["Bharat","Hindustan","हिंदुस्तान"]],
+    ["United States","अमेरिका",null,["USA","US","America","United States of America"]],
+    ["United Kingdom","ब्रिटेन",null,["UK","Britain","England","इंग्लैंड"]],
+    ["Pakistan","पाकिस्तान"],["Bangladesh","बांग्लादेश"],["Nepal","नेपाल"],
+    ["Sri Lanka","श्रीलंका"],["China","चीन"],["Russia","रूस"],["Japan","जापान"],
+    ["Australia","ऑस्ट्रेलिया"],["Canada","कनाडा"],
+    ["UAE","संयुक्त अरब अमीरात",null,["Emirates","United Arab Emirates"]],
+    ["Dubai","दुबई","UAE"],["Germany","जर्मनी"],["France","फ्रांस"],["Italy","इटली"],
+    ["Spain","स्पेन"],["Brazil","ब्राज़ील"],["South Africa","दक्षिण अफ्रीका"],
+    ["Saudi Arabia","सऊदी अरब"],["Qatar","क़तर"],["Kuwait","कुवैत"],
+    ["Singapore","सिंगापुर"],["Malaysia","मलेशिया"],["Thailand","थाईलैंड"],
+    ["Indonesia","इंडोनेशिया"],["South Korea","दक्षिण कोरिया"],["Israel","इज़राइल"],
+    ["Iran","ईरान"],["Iraq","इराक"],["Afghanistan","अफ़ग़ानिस्तान"],
+    ["Myanmar","म्यांमार"],["Bhutan","भूटान"],["Maldives","मालदीव"],
+    ["New Zealand","न्यूज़ीलैंड"],
+    ["Andhra Pradesh","आंध्र प्रदेश"],["Arunachal Pradesh","अरुणाचल प्रदेश"],
+    ["Assam","असम"],["Bihar","बिहार"],["Chhattisgarh","छत्तीसगढ़"],["Goa","गोवा"],
+    ["Gujarat","गुजरात"],["Haryana","हरियाणा"],["Himachal Pradesh","हिमाचल प्रदेश"],
+    ["Jharkhand","झारखंड"],["Karnataka","कर्नाटक"],["Kerala","केरल"],
+    ["Madhya Pradesh","मध्य प्रदेश",null,["MP"]],["Maharashtra","महाराष्ट्र"],
+    ["Manipur","मणिपुर"],["Meghalaya","मेघालय"],["Mizoram","मिज़ोरम"],
+    ["Nagaland","नागालैंड"],["Odisha","ओडिशा",null,["Orissa"]],["Punjab","पंजाब"],
+    ["Rajasthan","राजस्थान"],["Sikkim","सिक्किम"],["Tamil Nadu","तमिलनाडु"],
+    ["Telangana","तेलंगाना"],["Tripura","त्रिपुरा"],
+    ["Uttar Pradesh","उत्तर प्रदेश",null,["UP"]],["Uttarakhand","उत्तराखंड"],
+    ["West Bengal","पश्चिम बंगाल"],["Delhi","दिल्ली"],
+    ["Jammu and Kashmir","जम्मू-कश्मीर",null,["Kashmir","कश्मीर","J&K"]],
+    ["Ladakh","लद्दाख"],["Puducherry","पुडुचेरी",null,["Pondicherry"]],
+    ["Chandigarh","चंडीगढ़"],["Andaman and Nicobar","अंडमान-निकोबार"],
+    ["Sikar","सीकर","Rajasthan"],["Jaipur","जयपुर","Rajasthan"],
+    ["Jodhpur","जोधपुर","Rajasthan"],["Udaipur","उदयपुर","Rajasthan"],
+    ["Kota","कोटा","Rajasthan"],["Bikaner","बीकानेर","Rajasthan"],
+    ["Ajmer","अजमेर","Rajasthan"],["Alwar","अलवर","Rajasthan"],
+    ["Bharatpur","भरतपुर","Rajasthan"],["Jhunjhunu","झुंझुनू","Rajasthan"],
+    ["Nagaur","नागौर","Rajasthan"],["Pali","पाली","Rajasthan"],
+    ["Bhilwara","भीलवाड़ा","Rajasthan"],["Hanumangarh","हनुमानगढ़","Rajasthan"],
+    ["Sri Ganganagar","श्री गंगानगर","Rajasthan",["Ganganagar","गंगानगर"]],
+    ["Churu","चूरू","Rajasthan"],["Tonk","टोंक","Rajasthan"],["Dausa","दौसा","Rajasthan"],
+    ["Karauli","करौली","Rajasthan"],["Sawai Madhopur","सवाई माधोपुर","Rajasthan"],
+    ["Barmer","बाड़मेर","Rajasthan"],["Jaisalmer","जैसलमेर","Rajasthan"],
+    ["Dungarpur","डूंगरपुर","Rajasthan"],["Banswara","बांसवाड़ा","Rajasthan"],
+    ["Rajsamand","राजसमंद","Rajasthan"],["Chittorgarh","चित्तौड़गढ़","Rajasthan"],
+    ["Bundi","बूंदी","Rajasthan"],["Jhalawar","झालावाड़","Rajasthan"],
+    ["Baran","बारां","Rajasthan"],["Jalore","जालोर","Rajasthan"],
+    ["Sirohi","सिरोही","Rajasthan"],["Dholpur","धौलपुर","Rajasthan"],
+    ["New Delhi","नई दिल्ली","Delhi"],
+    ["Mumbai","मुंबई","Maharashtra"],["Pune","पुणे","Maharashtra"],
+    ["Nagpur","नागपुर","Maharashtra"],["Nashik","नाशिक","Maharashtra"],
+    ["Thane","ठाणे","Maharashtra"],
+    ["Kolkata","कोलकाता","West Bengal"],["Siliguri","सिलीगुड़ी","West Bengal"],
+    ["Chennai","चेन्नई","Tamil Nadu"],["Coimbatore","कोयंबटूर","Tamil Nadu"],
+    ["Madurai","मदुरै","Tamil Nadu"],
+    ["Bengaluru","बेंगलुरु","Karnataka",["Bangalore"]],
+    ["Mysuru","मैसूरु","Karnataka",["Mysore"]],
+    ["Hyderabad","हैदराबाद","Telangana"],["Warangal","वारंगल","Telangana"],
+    ["Ahmedabad","अहमदाबाद","Gujarat"],["Surat","सूरत","Gujarat"],
+    ["Vadodara","वडोदरा","Gujarat",["Baroda"]],["Rajkot","राजकोट","Gujarat"],
+    ["Lucknow","लखनऊ","Uttar Pradesh"],["Kanpur","कानपुर","Uttar Pradesh"],
+    ["Agra","आगरा","Uttar Pradesh"],
+    ["Varanasi","वाराणसी","Uttar Pradesh",["Banaras","बनारस"]],
+    ["Prayagraj","प्रयागराज","Uttar Pradesh",["Allahabad","इलाहाबाद"]],
+    ["Meerut","मेरठ","Uttar Pradesh"],["Ghaziabad","गाज़ियाबाद","Uttar Pradesh"],
+    ["Noida","नोएडा","Uttar Pradesh"],["Mathura","मथुरा","Uttar Pradesh"],
+    ["Vrindavan","वृंदावन","Uttar Pradesh"],["Gorakhpur","गोरखपुर","Uttar Pradesh"],
+    ["Bareilly","बरेली","Uttar Pradesh"],["Aligarh","अलीगढ़","Uttar Pradesh"],
+    ["Ayodhya","अयोध्या","Uttar Pradesh"],
+    ["Patna","पटना","Bihar"],["Gaya","गया","Bihar"],["Muzaffarpur","मुज़फ़्फ़रपुर","Bihar"],
+    ["Bhopal","भोपाल","Madhya Pradesh"],["Indore","इंदौर","Madhya Pradesh"],
+    ["Jabalpur","जबलपुर","Madhya Pradesh"],["Gwalior","ग्वालियर","Madhya Pradesh"],
+    ["Raipur","रायपुर","Chhattisgarh"],
+    ["Ranchi","रांची","Jharkhand"],["Dhanbad","धनबाद","Jharkhand"],
+    ["Jamshedpur","जमशेदपुर","Jharkhand"],
+    ["Bhubaneswar","भुवनेश्वर","Odisha"],["Cuttack","कटक","Odisha"],
+    ["Guwahati","गुवाहाटी","Assam"],
+    ["Kochi","कोच्चि","Kerala"],
+    ["Thiruvananthapuram","तिरुवनंतपुरम","Kerala",["Trivandrum"]],
+    ["Kozhikode","कोझिकोड","Kerala"],
+    ["Ludhiana","लुधियाना","Punjab"],["Amritsar","अमृतसर","Punjab"],
+    ["Jalandhar","जालंधर","Punjab"],["Patiala","पटियाला","Punjab"],
+    ["Gurugram","गुरुग्राम","Haryana",["Gurgaon","गुड़गांव"]],
+    ["Faridabad","फरीदाबाद","Haryana"],["Karnal","करनाल","Haryana"],
+    ["Panipat","पानीपत","Haryana"],["Ambala","अंबाला","Haryana"],
+    ["Hisar","हिसार","Haryana"],["Rohtak","रोहतक","Haryana"],
+    ["Dehradun","देहरादून","Uttarakhand"],["Haridwar","हरिद्वार","Uttarakhand"],
+    ["Rishikesh","ऋषिकेश","Uttarakhand"],["Nainital","नैनीताल","Uttarakhand"],
+    ["Shimla","शिमला","Himachal Pradesh"],["Manali","मनाली","Himachal Pradesh"],
+    ["Dharamshala","धर्मशाला","Himachal Pradesh"],
+    ["Srinagar","श्रीनगर","Jammu and Kashmir"],["Jammu","जम्मू","Jammu and Kashmir"],
+    ["Gulmarg","गुलमर्ग","Jammu and Kashmir"],["Sonamarg","सोनमर्ग","Jammu and Kashmir"],
+    ["Leh","लेह","Ladakh"],["Panaji","पणजी","Goa"],
+    ["Visakhapatnam","विशाखापत्तनम","Andhra Pradesh",["Vizag"]],
+    ["Vijayawada","विजयवाड़ा","Andhra Pradesh"],["Tirupati","तिरुपति","Andhra Pradesh"],
+    ["Guntur","गुंटूर","Andhra Pradesh"]
+  ];
+  var PLACE_QUICK = ["Delhi","Rajasthan","Sikar","Jaipur","India","Mumbai","Uttar Pradesh","United States"];
+  var placeByKey = {};
+  PLACES.forEach(function(p){
+    var entry = {en:p[0], hi:p[1] || p[0], parent:p[2] || null, aliases:p[3] || []};
+    [entry.en, entry.hi].concat(entry.aliases).forEach(function(name){
+      placeByKey[String(name).toLowerCase()] = entry;
+    });
+  });
+  var currentPlace = null;   /* {en,hi,parent,aliases,raw} jo abhi khula hai */
+  var placeState = null;     /* {status, items, parentItems, parentEntry} render ke liye */
+  var placeReqSeq = 0;
+  var placeHay = null;       /* articles ka search text, pehli baar par banta hai */
+
+  function resolvePlace(raw){
+    var name = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!name) return null;
+    var hit = placeByKey[name.toLowerCase()];
+    if (hit) return {en:hit.en, hi:hit.hi, parent:hit.parent, aliases:hit.aliases, raw:name};
+    /* "Sikar, Rajasthan" jaisa likha ho to pehla hissa pehchano */
+    var first = name.split(",")[0].trim();
+    hit = placeByKey[first.toLowerCase()];
+    if (hit) return {en:hit.en, hi:hit.hi, parent:hit.parent, aliases:hit.aliases, raw:name};
+    return {en:name, hi:name, parent:null, aliases:[], raw:name};
+  }
+  function placeDisplay(p){ return lang === "hi" ? p.hi : p.en; }
+  function placeTerms(p){
+    /* US/UP/MP/UK sirf pehchan ke liye hain, search term nahi —
+       ye aam English shabdon se takra jate hain. */
+    var aliases = (p.aliases || []).filter(function(t){ return t.length >= 3; });
+    return [p.en, p.hi].concat(aliases).map(function(t){
+      return String(t).toLowerCase();
+    }).filter(function(t, i, arr){ return t && arr.indexOf(t) === i; });
+  }
+
+  /* "US"/"UP"/"Goa" jaise chhote English naam shabdon ke beech me
+     galti se na milein (us, up, goal) — ASCII naam poore shabd ke
+     roop me, Hindi naam seedha substring se milta hai. */
+  function termMatcher(terms){
+    var res = terms.map(function(t){
+      if (/^[a-z0-9 .&'-]+$/.test(t)){
+        var esc2 = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return new RegExp("(^|[^a-z0-9])" + esc2 + "([^a-z0-9]|$)");
+      }
+      return null;
+    });
+    return function(text){
+      for (var i = 0; i < terms.length; i++){
+        if (res[i] ? res[i].test(text) : text.indexOf(terms[i]) !== -1) return true;
+      }
+      return false;
+    };
+  }
+
+  /* ArticleHub ke articles jisme jagah ka zikr hai — title ko sabse
+     zyada weight, phir excerpt, phir poora body (dono bhasha). */
+  function hubArticlesForPlace(p){
+    if (!placeHay){
+      placeHay = ARTICLES.map(function(a){
+        return {
+          title:(a.en.title + " " + a.hi.title).toLowerCase(),
+          excerpt:(a.en.excerpt + " " + a.hi.excerpt + " " + a.cat + " " +
+            (CAT_HI[a.cat] || "")).toLowerCase(),
+          body:((a.en.body || []).join(" ") + " " + (a.hi.body || []).join(" ") +
+            " " + (a.meaning ? a.meaning.en + " " + a.meaning.hi : "")).toLowerCase()
+        };
+      });
+    }
+    var match = termMatcher(placeTerms(p));
+    var scored = [];
+    ARTICLES.forEach(function(a, i){
+      if (isHidden(a.id)) return;
+      var h = placeHay[i], score = 0;
+      if (match(h.title)) score = 3;
+      else if (match(h.excerpt)) score = 2;
+      else if (match(h.body)) score = 1;
+      if (score) scored.push({a:a, score:score});
+    });
+    /* India/Delhi jaisi badi jagah par body-me-zikr wale saikdon
+       article aa jate hain; title/excerpt wale kaafi hon to sirf
+       wahi dikhao, taaki list sach me us jagah ki lage. */
+    var strong = scored.filter(function(x){ return x.score >= 2; });
+    if (strong.length >= 8) scored = strong;
+    scored.sort(function(x, y){
+      if (y.score !== x.score) return y.score - x.score;
+      return x.a.date < y.a.date ? 1 : (x.a.date > y.a.date ? -1 : 0);
+    });
+    return scored.map(function(s){ return s.a; });
+  }
+
+  function placeAgo(ts){
+    var mins = Math.max(0, Math.round((Date.now() - ts) / 60000));
+    if (lang === "hi"){
+      if (mins < 2) return "अभी-अभी";
+      if (mins < 60) return mins + " मिनट पहले";
+      var hrs = Math.round(mins / 60);
+      if (hrs < 24) return hrs + " घंटे पहले";
+      var days = Math.round(hrs / 24);
+      if (days <= 7) return days + " दिन पहले";
+    } else {
+      if (mins < 2) return "just now";
+      if (mins < 60) return mins + " min ago";
+      var h2 = Math.round(mins / 60);
+      if (h2 < 24) return h2 + (h2 === 1 ? " hour ago" : " hours ago");
+      var d2 = Math.round(h2 / 24);
+      if (d2 <= 7) return d2 + (d2 === 1 ? " day ago" : " days ago");
+    }
+    var d = new Date(ts);
+    return fmtDate(d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()));
+  }
+
+  function fetchJSON(url, timeoutMs){
+    var opts = {};
+    var timer = null;
+    if (window.AbortController){
+      var ctl = new AbortController();
+      opts.signal = ctl.signal;
+      timer = setTimeout(function(){ ctl.abort(); }, timeoutMs || 14000);
+    }
+    return fetch(url, opts).then(function(r){
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }, function(err){
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /* Google News RSS (rss2json se JSON me): district tak ki Hindi/English
+     headlines milti hain. Query me parent state jodne se chhoti jagah
+     ki khabar sahi jagah se milti hai. */
+  function fetchGoogleNews(p){
+    var q, hl, gl, ceid;
+    if (lang === "hi"){
+      q = p.hi + (p.parent && placeByKey[p.parent.toLowerCase()]
+        ? " " + placeByKey[p.parent.toLowerCase()].hi : "");
+      hl = "hi"; gl = "IN"; ceid = "IN:hi";
+    } else {
+      q = p.en + (p.parent ? " " + p.parent : "");
+      hl = "en-IN"; gl = "IN"; ceid = "IN:en";
+    }
+    var rss = "https://news.google.com/rss/search?q=" + encodeURIComponent(q) +
+      "&hl=" + hl + "&gl=" + gl + "&ceid=" + ceid;
+    var url = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss);
+    return fetchJSON(url, 9000).then(function(data){
+      if (!data || data.status !== "ok" || !data.items) throw new Error("bad feed");
+      return data.items.map(function(it){
+        var title = String(it.title || "").trim();
+        var source = "";
+        var cut = title.lastIndexOf(" - ");
+        if (cut > 20 && title.length - cut <= 42){
+          source = title.slice(cut + 3).trim();
+          title = title.slice(0, cut).trim();
+        }
+        var ts = Date.parse(String(it.pubDate || "").replace(" ", "T") + "Z");
+        return {title:title, source:source, url:String(it.link || ""),
+          ts:isNaN(ts) ? 0 : ts, img:""};
+      }).filter(function(it){ return it.title && /^https?:\/\//.test(it.url); });
+    });
+  }
+
+  /* GDELT DOC API — dusra free source, pehla fail/empty ho tab. */
+  function fetchGdelt(p){
+    var q = '"' + p.en.replace(/"/g, "") + '"' + (p.parent ? " " + p.parent : "");
+    var url = "https://api.gdeltproject.org/api/v2/doc/doc?query=" +
+      encodeURIComponent(q) +
+      "&mode=artlist&maxrecords=25&format=json&sort=datedesc&timespan=3d";
+    return fetchJSON(url, 12000).then(function(data){
+      var arts = (data && data.articles) || [];
+      return arts.filter(function(a){
+        return !a.language || a.language === "English" || a.language === "Hindi";
+      }).map(function(a){
+        var m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(a.seendate || "");
+        var ts = m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : 0;
+        return {title:String(a.title || "").trim(), source:String(a.domain || ""),
+          url:String(a.url || ""), ts:ts,
+          img:/^https?:\/\//.test(a.socialimage || "") ? a.socialimage : ""};
+      }).filter(function(it){ return it.title && /^https?:\/\//.test(it.url); });
+    });
+  }
+
+  /* Title me jagah ka naam wali headlines pehle, baaki baad me;
+     ek hi khabar do baar nahi. */
+  function tidyHeadlines(items, p){
+    var match = termMatcher(placeTerms(p));
+    var seen = {}, relevant = [], rest = [];
+    items.slice().sort(function(x, y){ return y.ts - x.ts; }).forEach(function(it){
+      var key = it.title.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, " ").trim().slice(0, 70);
+      if (!key || seen[key]) return;
+      seen[key] = 1;
+      var hit = match(it.title.toLowerCase());
+      (hit ? relevant : rest).push(it);
+    });
+    var out = relevant.length >= 6 ? relevant : relevant.concat(rest);
+    return out.slice(0, 12);
+  }
+
+  function placeCacheRead(p){
+    try {
+      var raw = localStorage.getItem("ah-place-cache");
+      if (!raw) return null;
+      var c = JSON.parse(raw);
+      if (c.key !== p.en.toLowerCase() + "|" + lang) return null;
+      if (Date.now() - c.ts > 30 * 60 * 1000) return null;
+      return c;
+    } catch(e){ return null; }
+  }
+  function placeCacheWrite(p, state){
+    try {
+      localStorage.setItem("ah-place-cache", JSON.stringify({
+        key:p.en.toLowerCase() + "|" + lang, ts:Date.now(),
+        items:state.items, parentItems:state.parentItems,
+        parentEn:state.parentEntry ? state.parentEntry.en : null
+      }));
+    } catch(e){}
+  }
+
+  function loadPlaceHeadlines(p, seq){
+    var cached = placeCacheRead(p);
+    if (cached){
+      placeState = {status:cached.items.length ? "ok" : "empty",
+        items:cached.items, parentItems:cached.parentItems || [],
+        parentEntry:cached.parentEn ? resolvePlace(cached.parentEn) : null};
+      renderPlaceResults();
+      return;
+    }
+    placeState = {status:"loading", items:[], parentItems:[], parentEntry:null};
+    renderPlaceResults();
+    var parentEntry = p.parent ? resolvePlace(p.parent) : null;
+    function finish(items){
+      if (seq !== placeReqSeq) return;
+      var tidy = tidyHeadlines(items, p);
+      placeState = {status:tidy.length ? "ok" : "empty", items:tidy,
+        parentItems:[], parentEntry:null};
+      renderPlaceResults();
+      /* Chhoti jagah par kam headlines hon to parent state ki bhi
+         dikhao — alag label ke saath, chhupakar nahi. */
+      if (tidy.length < 4 && parentEntry){
+        fetchGoogleNews(parentEntry).then(function(pItems){
+          if (seq !== placeReqSeq) return;
+          var pTidy = tidyHeadlines(pItems, parentEntry).filter(function(it){
+            return !tidy.some(function(t){ return t.url === it.url; });
+          }).slice(0, 8);
+          if (pTidy.length){
+            placeState.parentItems = pTidy;
+            placeState.parentEntry = parentEntry;
+            if (placeState.status === "empty") placeState.status = "ok";
+            renderPlaceResults();
+          }
+          placeCacheWrite(p, placeState);
+        }, function(){ placeCacheWrite(p, placeState); });
+      } else {
+        placeCacheWrite(p, placeState);
+      }
+    }
+    fetchGoogleNews(p).then(function(items){
+      if (items.length){ finish(items); return; }
+      return fetchGdelt(p).then(finish, function(){ finish([]); });
+    }, function(){
+      if (seq !== placeReqSeq) return;
+      fetchGdelt(p).then(finish, function(){
+        if (seq !== placeReqSeq) return;
+        placeState = {status:"error", items:[], parentItems:[], parentEntry:null};
+        renderPlaceResults();
+      });
+    });
+  }
+
+  function extItemHTML(it){
+    return '<a class="ext-item" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+      (it.img ? '<img class="ext-thumb" src="' + esc(it.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
+      '<span class="ext-body"><span class="ext-title">' + esc(it.title) + "</span>" +
+      '<span class="ext-meta">' + esc([it.source, it.ts ? placeAgo(it.ts) : ""]
+        .filter(Boolean).join(" · ")) + "</span></span></a>";
+  }
+
+  function renderPlaceResults(){
+    var box = $("placeResults");
+    if (!box) return;
+    if (!currentPlace || !placeState){ box.hidden = true; box.innerHTML = ""; return; }
+    var s = STR[lang], p = currentPlace, name = placeDisplay(p);
+    var html = '<div class="place-res-head"><h3>' +
+      esc(s.placeResultsTitle.replace("{place}", name)) + "</h3>" +
+      '<button type="button" class="place-clear" id="placeClear">' +
+      esc(s.placeClear) + "</button></div>";
+    /* Bahar ki headlines */
+    html += '<div class="place-block"><h4>' + esc(s.placeHeadlines) + "</h4>";
+    if (placeState.status === "loading"){
+      html += '<p class="place-msg" role="status">' +
+        esc(s.placeLoading.replace("{place}", name)) + "</p>";
+    } else if (placeState.status === "error"){
+      html += '<p class="place-msg">' +
+        esc(s.placeFailWeb.replace("{place}", name)) + "</p>" +
+        '<button type="button" class="place-retry" id="placeRetry">' +
+        esc(s.placeRetry) + "</button>";
+    } else if (!placeState.items.length && !placeState.parentItems.length){
+      html += '<p class="place-msg">' +
+        esc(s.placeNoneWeb.replace("{place}", name)) + "</p>";
+    } else {
+      html += '<p class="place-note">' + esc(s.placeHeadlinesNote) + "</p>";
+      if (placeState.items.length)
+        html += '<div class="ext-list">' + placeState.items.map(extItemHTML).join("") + "</div>";
+      if (placeState.parentItems.length && placeState.parentEntry){
+        html += '<div class="place-block"><h4>' + esc(s.placeMoreFrom.replace(
+          "{place}", placeDisplay(placeState.parentEntry))) + "</h4>" +
+          '<div class="ext-list">' + placeState.parentItems.map(extItemHTML).join("") +
+          "</div></div>";
+      }
+    }
+    html += "</div>";
+    /* ArticleHub ke apne articles */
+    var hub = hubArticlesForPlace(p);
+    html += '<div class="place-block"><h4>' + esc(s.placeOnHub) +
+      (hub.length ? " (" + hub.length + ")" : "") + "</h4>";
+    if (hub.length){
+      html += '<div class="grid">' + hub.slice(0, 8).map(cardHTML).join("") + "</div>";
+    } else {
+      html += '<p class="place-msg">' +
+        esc(s.placeNoneHub.replace("{place}", name)) + "</p>";
+    }
+    html += "</div>";
+    box.innerHTML = html;
+    box.hidden = false;
+    var clearBtn = $("placeClear");
+    if (clearBtn) clearBtn.addEventListener("click", function(){ clearPlace(true); });
+    var retryBtn = $("placeRetry");
+    if (retryBtn) retryBtn.addEventListener("click", function(){
+      try { localStorage.removeItem("ah-place-cache"); } catch(e){}
+      loadPlaceHeadlines(currentPlace, ++placeReqSeq);
+    });
+  }
+
+  function renderPlaceLabels(){
+    var s = STR[lang];
+    if (!$("placeTitle")) return;
+    $("placeTitle").textContent = s.placeTitle;
+    $("placeSub").textContent = s.placeSub;
+    $("placeInput").placeholder = s.placePh;
+    $("placeInput").setAttribute("aria-label", s.placeTitle);
+    $("placeBtn").textContent = s.placeBtn;
+    $("placeQuickLabel").textContent = s.placeQuick;
+    $("placeQuick").innerHTML = PLACE_QUICK.map(function(name){
+      var entry = placeByKey[name.toLowerCase()];
+      var label = entry ? (lang === "hi" ? entry.hi : entry.en) : name;
+      var on = currentPlace && currentPlace.en === name;
+      return '<button type="button" class="chip' + (on ? " on" : "") +
+        '" data-place="' + esc(name) + '">' + esc(label) + "</button>";
+    }).join("");
+    var chips = $("placeQuick").querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++){
+      chips[i].addEventListener("click", function(){
+        openPlace(this.getAttribute("data-place"), {push:true, scroll:true});
+      });
+    }
+  }
+
+  function openPlace(raw, opts){
+    opts = opts || {};
+    var p = resolvePlace(raw);
+    if (!p) return;
+    currentPlace = p;
+    try { localStorage.setItem("ah-place", p.en); } catch(e){}
+    var input = $("placeInput");
+    if (input) input.value = placeDisplay(p);
+    if (opts.push && window.history && history.pushState)
+      history.pushState(null, "", window.location.pathname +
+        "?place=" + encodeURIComponent(p.en));
+    document.title = STR[lang].placeResultsTitle.replace("{place}", placeDisplay(p)) +
+      " | ArticleHub";
+    renderPlaceLabels();
+    loadPlaceHeadlines(p, ++placeReqSeq);
+    if (opts.scroll){
+      var sec = $("placeNews");
+      if (sec) sec.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  }
+
+  /* Results band karo; forget=true ho to yaad ki hui jagah bhi hatao. */
+  function closePlaceResults(forget){
+    placeReqSeq++;
+    currentPlace = null;
+    placeState = null;
+    if (forget){
+      try {
+        localStorage.removeItem("ah-place");
+        localStorage.removeItem("ah-place-cache");
+      } catch(e){}
+      var input = $("placeInput");
+      if (input) input.value = "";
+    }
+    renderPlaceResults();
+    renderPlaceLabels();
+    if (!$("homeView").hidden && !currentId && !currentPage && !currentCatPage)
+      seoHome();
+  }
+  function clearPlace(forget){
+    closePlaceResults(forget);
+    if (window.history && history.pushState &&
+        /[?&]place=/.test(window.location.search))
+      history.pushState(null, "", window.location.pathname);
+  }
+
+  function initPlace(){
+    var list = $("placeList");
+    if (list){
+      list.innerHTML = PLACES.map(function(p){
+        return '<option value="' + esc(p[0]) + '"></option>' +
+          (p[1] && p[1] !== p[0] ? '<option value="' + esc(p[1]) + '"></option>' : "");
+      }).join("");
+    }
+    var form = $("placeForm");
+    if (form) form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var val = $("placeInput").value.trim();
+      if (val) openPlace(val, {push:true, scroll:true});
+    });
+    renderPlaceLabels();
+    /* ?place= wala link route() pehle hi khol chuka hota hai. Warna
+       yaad ki hui jagah ki khabar home par apne aap pehle dikhao —
+       bina scroll jump ke, aur article/page khula ho to nahi. */
+    var saved = null;
+    try { saved = localStorage.getItem("ah-place"); } catch(e){}
+    if (saved && !currentPlace && !$("homeView").hidden &&
+        !currentId && !currentPage && !currentCatPage){
+      openPlace(saved, {push:false, scroll:false});
+    } else if (saved && $("placeInput") && !$("placeInput").value){
+      var entry = resolvePlace(saved);
+      if (entry) $("placeInput").value = placeDisplay(entry);
+    }
+  }
+
   function renderStatic(){
     var s = STR[lang];
     document.documentElement.lang = lang;
@@ -3558,6 +4185,7 @@ var ARTICLES = [
     $("exploreBtn").textContent = s.explore;
     $("latestTitle").textContent = s.latest;
     renderTop5();
+    renderPlaceLabels();
     $("viewAll").textContent = s.viewAll;
     $("relatedTitle").textContent = s.related;
     $("contactTitle").textContent = s.contactTitle;
@@ -3634,8 +4262,9 @@ var ARTICLES = [
     if (el) el.scrollIntoView({behavior: "smooth"});
   }
   function goHome(){
-    if (currentId || currentPage || currentCatPage || !$("ownerWrap").hidden){
+    if (currentId || currentPage || currentCatPage || currentPlace || !$("ownerWrap").hidden){
       currentId = null; currentPage = null; currentCatPage = null;
+      closePlaceResults(false);
       if (window.history && history.pushState)
         history.pushState(null, "", window.location.pathname);
       showHome();
@@ -4824,10 +5453,10 @@ var ARTICLES = [
       showOwnerPanel();
       return;
     }
-    var id = null, pg = null, ct = null;
+    var id = null, pg = null, ct = null, pl = null;
     try {
       var qs = new URLSearchParams(window.location.search);
-      id = qs.get("a"); pg = qs.get("page"); ct = qs.get("cat");
+      id = qs.get("a"); pg = qs.get("page"); ct = qs.get("cat"); pl = qs.get("place");
     } catch(e){}
     if (id){
       openArticle(id);
@@ -4841,6 +5470,13 @@ var ARTICLES = [
       openCategory(ct);
       return;
     }
+    if (pl){
+      if (!$("articleWrap").hidden || !$("ownerWrap").hidden ||
+          !$("pageWrap").hidden) showHome();
+      openPlace(pl, {push:false, scroll:true});
+      return;
+    }
+    if (currentPlace) closePlaceResults(false);
     /* Homepage (ya #latest jaisa in-page anchor): article/owner
        khula ho to band karo; pehle se home par hain to scroll
        browser ke anchor par chhod do. */
@@ -4852,7 +5488,12 @@ var ARTICLES = [
 
   function setLang(next){
     lang = next; /* not saved: next fresh visit starts in English again */
-    renderStatic(); renderChips(); renderDateFilter(); renderGrid(); renderSearchResults(); renderWelcome(); renderNotif(); renderFestival(); tickClock(); renderAssistantLabels();
+    renderStatic(); renderChips(); renderDateFilter(); renderGrid(); renderSearchResults(); renderWelcome();
+    if (currentPlace){
+      $("placeInput").value = placeDisplay(currentPlace);
+      document.title = STR[lang].placeResultsTitle.replace("{place}", placeDisplay(currentPlace)) + " | ArticleHub";
+      loadPlaceHeadlines(currentPlace, ++placeReqSeq);
+    } renderNotif(); renderFestival(); tickClock(); renderAssistantLabels();
     if (!$("ownerWrap").hidden){
       renderOwnerPanel();
       document.title = STR[lang].ownerPanel + " — ArticleHub";
@@ -4865,7 +5506,7 @@ var ARTICLES = [
       renderTrustPage(currentPage);
     } else if (currentCatPage){
       renderCategoryPage(currentCatPage);
-    } else if ($("ownerWrap").hidden){
+    } else if ($("ownerWrap").hidden && !currentPlace){
       seoHome();
     }
   }
@@ -5687,7 +6328,7 @@ var ARTICLES = [
   initGA();
   countSiteVisit();
   initTextSize();
-  renderStatic(); renderChips(); renderGrid(); route();
+  renderStatic(); renderChips(); renderGrid(); route(); initPlace();
   try {
     var initParams = new URLSearchParams(window.location.search);
     if (initParams.get("subscribed") === "1"){
