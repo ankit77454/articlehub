@@ -190,7 +190,20 @@ nav.main a.active{font-weight:600}
 .breadcrumb .bc-sep{opacity:.55}
 .breadcrumb .bc-current{max-width:min(48ch,72vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .article-view h1{font-family:var(--serif);font-size:calc(clamp(2rem,5vw,3rem)*var(--tscale));line-height:1.16;font-weight:700;margin:14px 0 14px;overflow-wrap:anywhere}
-.article-meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:calc(.92rem*var(--tscale));margin-bottom:22px;align-items:center}
+.article-meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:calc(.92rem*var(--tscale));margin-bottom:14px;align-items:center}
+/* Listen: title/meta ke neeche chhoti, shaant patti — koi bada button nahi. */
+.listen-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px}
+.listen-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:0 16px;font-weight:600;font-size:.9rem;min-height:40px;touch-action:manipulation}
+.listen-btn svg{width:16px;height:16px;flex:none}
+.listen-btn:hover,.listen-btn:focus-visible{background:var(--surface-alt)}
+.listen-btn.on{border-color:var(--accent);color:var(--accent)}
+.listen-icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);background:var(--surface);color:var(--dim);border-radius:50%;padding:0;touch-action:manipulation}
+.listen-icon-btn svg{width:15px;height:15px}
+.listen-icon-btn:hover,.listen-icon-btn:focus-visible{background:var(--surface-alt);color:var(--text)}
+.listen-icon-btn[disabled]{opacity:.38;cursor:default;background:var(--surface);color:var(--dim)}
+.listen-speed{border:1px solid var(--border);background:transparent;color:var(--dim);border-radius:999px;padding:0 13px;font-weight:600;font-size:.86rem;min-height:40px;font-variant-numeric:tabular-nums;touch-action:manipulation}
+.listen-speed:hover,.listen-speed:focus-visible{background:var(--surface-alt);color:var(--text)}
+.listen-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .article-hero{margin-bottom:30px}
 .article-hero .hero-frame{border-radius:16px;overflow:hidden}
 .article-hero img{width:100%;aspect-ratio:16/8.6;object-fit:cover}
@@ -1845,6 +1858,9 @@ var STR = {
     like:"पसंद करें", liked:"पसंद किया",
     bookmark:"सेव करें", bookmarked:"सेव किया",
     share:"शेयर करें",
+    listen:"सुनें", listenPause:"रोकें", listenResume:"फिर सुनें",
+    listenStop:"सुनना बंद करें", listenSpeed:"सुनने की गति",
+    listenPlaying:"आर्टिकल सुनाया जा रहा है", listenPaused:"सुनना रुका हुआ है",
     copied:"लिंक कॉपी हो गया!",
     related:"और पढ़ें",
     footerTagline:"जिज्ञासु मन के लिए — क्रिकेट, यात्रा, टेक्नोलॉजी और ज़िंदगी पर हिंदी और English में आर्टिकल।",
@@ -2000,6 +2016,9 @@ var STR = {
     like:"Like", liked:"Liked",
     bookmark:"Bookmark", bookmarked:"Saved",
     share:"Share",
+    listen:"Listen", listenPause:"Pause", listenResume:"Resume",
+    listenStop:"Stop listening", listenSpeed:"Listening speed",
+    listenPlaying:"Listening to the article", listenPaused:"Listening paused",
     copied:"Link copied!",
     related:"Keep Reading",
     footerTagline:"For curious minds — articles on cricket, travel, technology and life, in Hindi and English.",
@@ -2815,6 +2834,7 @@ var ARTICLES = [
         : '<div class="empty">' + esc(STR[lang].catEmpty) + '</div>');
   }
   function showPageView(){
+    stopSpeech();
     $("homeView").hidden = true;
     $("articleWrap").hidden = true;
     $("ownerWrap").hidden = true;
@@ -4642,6 +4662,7 @@ var ARTICLES = [
     }
   }
   function showHome(){
+    stopSpeech();
     currentPage = null; currentCatPage = null;
     $("homeView").hidden = false;
     $("articleWrap").hidden = true;
@@ -4651,7 +4672,249 @@ var ARTICLES = [
     gaPageView(document.title, "/articlehub/");
   }
 
+  /* ============================================================
+     LISTEN — article sunne ka option. Browser ki apni awaaz
+     (speechSynthesis), koi bahari service/API key nahi. Chuni
+     hui bhasha ka hi text: Hindi par hi-IN, English par en-IN.
+     Lamba text chhote tukdo (sentence, ~160 akshar) me bolta
+     hai taaki Chrome beech me band na kare. Pause par current
+     sentence rukta hai, Resume par wahi sentence phir se
+     shuru hota hai — iPhone Safari par bhi yahi sabse bharose-
+     mand tareeka hai. Article band / bhasha badli / doosra
+     page khula to awaaz turant band. Browser me speech na ho
+     to control dikhta hi nahi, koi error panel nahi.
+     ============================================================ */
+  var tts = {status:"idle", articleId:null, lang:null, rate:1,
+             chunks:[], idx:0, gen:0, keepAlive:null};
+  var TTS_RATES = [1, 1.25, 1.5];
+  function ttsSupported(){
+    return typeof window !== "undefined" &&
+      "speechSynthesis" in window &&
+      typeof window.SpeechSynthesisUtterance !== "undefined";
+  }
+  function ttsVoice(forLang){
+    if (!ttsSupported()) return null;
+    var voices = [];
+    try { voices = window.speechSynthesis.getVoices() || []; } catch(e){}
+    var want = forLang === "hi" ? "hi" : "en";
+    var exact = forLang === "hi" ? "hi-in" : "en-in";
+    var best = null, bestScore = -1;
+    for (var i = 0; i < voices.length; i++){
+      var v = voices[i];
+      var vl = String(v.lang || "").toLowerCase().replace("_", "-");
+      if (vl.indexOf(want) !== 0) continue;
+      var score = 1;
+      if (vl === exact) score += 4;
+      else if (want === "en" && (vl === "en-gb" || vl === "en-us")) score += 2;
+      if (v.default) score += 1;
+      if (/google|microsoft|natural|neural/i.test(v.name || "")) score += 1;
+      if (score > bestScore){ bestScore = score; best = v; }
+    }
+    return best;
+  }
+  if (ttsSupported() && window.speechSynthesis.addEventListener){
+    /* Awaazein der se load hon to agli baar sahi voice mile. */
+    window.speechSynthesis.addEventListener("voiceschanged", function(){});
+  }
+  function ttsClean(text, forLang){
+    return String(text || "")
+      .replace(/https?:\/\/\S+/g, " ")
+      .replace(/₹\s*/g, forLang === "hi" ? "रुपये " : "rupees ")
+      .replace(/%/g, forLang === "hi" ? " प्रतिशत" : " percent")
+      .replace(/[·•|]/g, ", ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function ttsChunks(a, forLang){
+    var c = a[forLang] || a.en;
+    var parts = [ttsClean(c.title, forLang)];
+    (c.body || []).forEach(function(p){ parts.push(ttsClean(p, forLang)); });
+    var chunks = [];
+    parts.forEach(function(part){
+      if (!part) return;
+      if (!/[.!?।…]["'”’)]?$/.test(part)) part += forLang === "hi" ? "।" : ".";
+      /* 2.5 jaisi sankhya sentence ke beech me na toote. */
+      part = part.replace(/(\d)\.(\d)/g, "$1\u0001$2");
+      var sentences = part.match(/[^.!?।…]+[.!?।…]+["'”’)]*\s*|[^.!?।…]+$/g) || [part];
+      sentences.forEach(function(sentence){
+        var rest = sentence.trim();
+        while (rest.length > 160){
+          var cut = rest.lastIndexOf(", ", 160);
+          if (cut < 60) cut = rest.lastIndexOf("; ", 160);
+          if (cut < 60) cut = rest.lastIndexOf(" ", 160);
+          if (cut < 40) cut = 160;
+          chunks.push(rest.slice(0, cut + 1).replace(/\u0001/g, ".").trim());
+          rest = rest.slice(cut + 1).trim();
+        }
+        if (rest) chunks.push(rest.replace(/\u0001/g, "."));
+      });
+    });
+    return chunks.filter(function(x){ return x.length > 0; });
+  }
+  var TTS_ICONS = {
+    listen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+    resume:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>',
+    stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>'
+  };
+  function listenBarHTML(){
+    if (!ttsSupported()) return "";
+    var s = STR[lang];
+    return '<div class="listen-bar">' +
+      '<button type="button" class="listen-btn" id="listenBtn" aria-pressed="false">' +
+        '<span id="listenIcon">' + TTS_ICONS.listen + '</span>' +
+        '<span id="listenLabel">' + esc(s.listen) + '</span></button>' +
+      '<button type="button" class="listen-icon-btn" id="listenStop" disabled ' +
+        'aria-label="' + esc(s.listenStop) + '" title="' + esc(s.listenStop) + '">' +
+        TTS_ICONS.stop + '</button>' +
+      '<button type="button" class="listen-speed" id="listenSpeed" ' +
+        'aria-label="' + esc(s.listenSpeed) + '" title="' + esc(s.listenSpeed) + '">' +
+        tts.rate + '×</button>' +
+      '<span class="listen-live" id="listenLive" aria-live="polite"></span>' +
+    '</div>';
+  }
+  function syncListenUI(){
+    var btn = $("listenBtn");
+    if (!btn) return;
+    var s = STR[lang];
+    var icon = $("listenIcon"), label = $("listenLabel"),
+        stop = $("listenStop"), speed = $("listenSpeed"), live = $("listenLive");
+    btn.classList.toggle("on", tts.status !== "idle");
+    btn.setAttribute("aria-pressed", tts.status === "playing" ? "true" : "false");
+    if (tts.status === "playing"){
+      if (icon) icon.innerHTML = TTS_ICONS.pause;
+      if (label) label.textContent = s.listenPause;
+      btn.setAttribute("aria-label", s.listenPause);
+      if (live) live.textContent = s.listenPlaying;
+    } else if (tts.status === "paused"){
+      if (icon) icon.innerHTML = TTS_ICONS.resume;
+      if (label) label.textContent = s.listenResume;
+      btn.setAttribute("aria-label", s.listenResume);
+      if (live) live.textContent = s.listenPaused;
+    } else {
+      if (icon) icon.innerHTML = TTS_ICONS.listen;
+      if (label) label.textContent = s.listen;
+      btn.setAttribute("aria-label", s.listen);
+      if (live) live.textContent = "";
+    }
+    if (stop) stop.disabled = tts.status === "idle";
+    if (speed) speed.textContent = tts.rate + "×";
+  }
+  function ttsClearKeepAlive(){
+    if (tts.keepAlive){ clearInterval(tts.keepAlive); tts.keepAlive = null; }
+  }
+  function ttsStartKeepAlive(){
+    /* Chrome lambi awaaz ~15 second me rok deta hai; chhote
+       tukdo ke saath ye halka pause/resume use jagaye rakhta
+       hai. iPhone par ye nahi chalate — wahan tukde hi kaafi. */
+    ttsClearKeepAlive();
+    if (/iP(hone|ad|od)/.test(navigator.userAgent || "")) return;
+    tts.keepAlive = setInterval(function(){
+      if (tts.status !== "playing" || !ttsSupported()) return;
+      var synth = window.speechSynthesis;
+      if (synth.speaking && !synth.paused){ synth.pause(); synth.resume(); }
+    }, 10000);
+  }
+  function ttsSpeakCurrent(){
+    if (!ttsSupported() || tts.status !== "playing") return;
+    if (tts.idx >= tts.chunks.length){ ttsFinish(); return; }
+    var gen = tts.gen;
+    var utter = new window.SpeechSynthesisUtterance(tts.chunks[tts.idx]);
+    utter.lang = tts.lang === "hi" ? "hi-IN" : "en-IN";
+    var voice = ttsVoice(tts.lang);
+    if (voice) utter.voice = voice;
+    utter.rate = tts.rate;
+    utter.pitch = 1;
+    var advance = function(){
+      if (gen !== tts.gen || tts.status !== "playing") return;
+      tts.idx++;
+      ttsSpeakCurrent();
+    };
+    utter.onend = advance;
+    utter.onerror = function(ev){
+      if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+      advance();
+    };
+    try { window.speechSynthesis.speak(utter); }
+    catch(e){ advance(); }
+  }
+  function ttsFinish(){
+    tts.gen++;
+    tts.status = "idle"; tts.articleId = null; tts.lang = null;
+    tts.chunks = []; tts.idx = 0;
+    ttsClearKeepAlive();
+    syncListenUI();
+  }
+  function stopSpeech(){
+    if (!tts || tts.status === "idle") return;
+    tts.gen++;
+    tts.status = "idle"; tts.articleId = null; tts.lang = null;
+    tts.chunks = []; tts.idx = 0;
+    ttsClearKeepAlive();
+    if (ttsSupported()){
+      try { window.speechSynthesis.cancel(); } catch(e){}
+    }
+    syncListenUI();
+  }
+  function wireListen(a){
+    var btn = $("listenBtn");
+    if (!btn) return;
+    btn.addEventListener("click", function(){
+      if (!ttsSupported()) return;
+      if (tts.status === "playing"){
+        /* Pause: current sentence rok do, jagah yaad rakho. */
+        tts.gen++;
+        tts.status = "paused";
+        ttsClearKeepAlive();
+        try { window.speechSynthesis.cancel(); } catch(e){}
+        syncListenUI();
+        return;
+      }
+      if (tts.status === "paused" && tts.articleId === a.id && tts.lang === lang){
+        tts.status = "playing";
+        syncListenUI();
+        ttsStartKeepAlive();
+        ttsSpeakCurrent();
+        return;
+      }
+      /* Shuruaat hamesha visitor ke tap se (iPhone ka niyam). */
+      stopSpeech();
+      tts.chunks = ttsChunks(a, lang);
+      if (!tts.chunks.length) return;
+      tts.articleId = a.id; tts.lang = lang; tts.idx = 0;
+      tts.gen++;
+      tts.status = "playing";
+      syncListenUI();
+      ttsStartKeepAlive();
+      ttsSpeakCurrent();
+    });
+    var stop = $("listenStop");
+    if (stop) stop.addEventListener("click", stopSpeech);
+    var speed = $("listenSpeed");
+    if (speed) speed.addEventListener("click", function(){
+      var i = TTS_RATES.indexOf(tts.rate);
+      tts.rate = TTS_RATES[(i + 1) % TTS_RATES.length];
+      if (tts.status === "playing"){
+        /* Nayi gati current sentence se hi lage. */
+        tts.gen++;
+        try { window.speechSynthesis.cancel(); } catch(e){}
+        syncListenUI();
+        ttsSpeakCurrent();
+      } else {
+        syncListenUI();
+      }
+    });
+    syncListenUI();
+  }
+  window.addEventListener("pagehide", stopSpeech);
+  window.addEventListener("beforeunload", stopSpeech);
+
   function renderArticle(a){
+    /* Doosra article ya doosri bhasha: purani awaaz band.
+       Wahi article dobara render ho (like/bookmark) to
+       sunna chalta rahe, control wahi haal dikhaye. */
+    if (tts.status !== "idle" && (tts.articleId !== a.id || tts.lang !== lang))
+      stopSpeech();
     var s = STR[lang];
     var c = a[lang];
     var me = currentUser();
@@ -4690,6 +4953,7 @@ var ARTICLES = [
         '<span class="view-count" id="articleViewCount" hidden aria-label="' + esc(s.viewsLabel) + '">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>' +
           '<span class="vc-num">…</span></span></div>' +
+      listenBarHTML() +
       '<figure class="article-hero"><div class="hero-frame"><img src="' + articleImg(a) + '" alt="' + esc(articleAlt(a, c.title)) + '" loading="lazy" decoding="async"' + imgStyle(a) + imgFallback(a) + '></div>' +
       creditHTML(a, "photo-credit", true) + '</figure>' +
       (a.meaning ? '<div class="meaning-box"><strong>' + esc(s.meaning) + '</strong><p>' + esc(a.meaning[lang]) + '</p></div>' : '') +
@@ -4771,6 +5035,7 @@ var ARTICLES = [
     });
     var clBtn = $("commentLoginBtn");
     if (clBtn) clBtn.addEventListener("click", function(){ openAuth("login"); });
+    wireListen(a);
 
     var related = ARTICLES.filter(function(x){ return x.id !== a.id && x.cat === a.cat && !isHidden(x.id); })
       .concat(ARTICLES.filter(function(x){ return x.id !== a.id && x.cat !== a.cat && !isHidden(x.id); }))
@@ -5758,6 +6023,7 @@ var ARTICLES = [
   }
 
   function showOwnerPanel(){
+    stopSpeech();
     currentId = null; currentPage = null; currentCatPage = null;
     $("homeView").hidden = true;
     $("articleWrap").hidden = true;
@@ -5857,6 +6123,7 @@ var ARTICLES = [
   }
 
   function setLang(next){
+    if (next !== lang) stopSpeech(); /* bhasha badli to purani awaaz band */
     lang = next; /* not saved: next fresh visit starts in English again */
     renderStatic(); renderChips(); renderDateFilter(); renderGrid(); renderSearchResults(); renderWelcome();
     if (currentPlace){
