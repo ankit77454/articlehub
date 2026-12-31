@@ -660,7 +660,6 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
           <button id="langEn" type="button">EN</button>
         </div>
         <div class="auth-area" id="authArea"></div>
-        <button class="subscribe-btn" id="subscribeBtn" type="button">Subscribe</button>
       </div>
     </div>
     <div class="search-bar" id="searchBar">
@@ -1800,7 +1799,8 @@ var STR = {
     placeLoading:"{place} की खबरें ला रहे हैं…",
     placeNoToday:"आज {place} की कोई खबर नहीं मिली। नीचे सबसे ताज़ा उपलब्ध खबरें हैं।",
     placeNoneWeb:"{place} के लिए अभी कोई खबर नहीं मिली। थोड़ी देर बाद फिर देखें।",
-    placeFailWeb:"अभी खबरें नहीं आ पाईं।",
+    placeFailWeb:"{place} की ताज़ा खबरें थोड़ी देर में यहाँ दिखेंगी।",
+    placeChooseState:"ऊपर राज्य चुनकर उसकी ताज़ा खबरें देखें, या {place} की खबरों के लिए थोड़ी देर रुकें।",
     placeArticlesAbout:"{place} पर आर्टिकल",
     placeNoneHub:"{place} पर अभी कोई आर्टिकल नहीं है। रोज़ सुबह नए आर्टिकल आते हैं।",
     placeMoreFrom:"{place} से और खबरें",
@@ -1954,7 +1954,8 @@ var STR = {
     placeLoading:"Bringing the latest news for {place}…",
     placeNoToday:"No news for {place} today yet. The latest available news is below.",
     placeNoneWeb:"No news found for {place} right now. Please check again in a little while.",
-    placeFailWeb:"News could not be loaded right now.",
+    placeFailWeb:"The latest news for {place} will appear here shortly.",
+    placeChooseState:"Select a state above to see its latest news, or wait a moment for {place} headlines.",
     placeArticlesAbout:"Articles about {place}",
     placeNoneHub:"No articles about {place} yet. Fresh articles arrive every morning.",
     placeMoreFrom:"More from {place}",
@@ -3893,7 +3894,7 @@ var ARTICLES = [
       d.getDate() === n.getDate();
   }
   function fetchText(url, timeoutMs, controllers){
-    var opts = {}, timer = null, ctl = null;
+    var opts = {cache:"no-store"}, timer = null, ctl = null;
     if (window.AbortController){
       ctl = new AbortController();
       opts.signal = ctl.signal;
@@ -3909,33 +3910,69 @@ var ARTICLES = [
       throw err;
     });
   }
-  /* Independent CORS routes, raced in parallel — first good feed
-     wins, the rest are aborted. Verified 2026-12-31: the three
-     corsproxy hosts return the full Google News feed with
-     Access-Control-Allow-Origin:* (~1s); allorigins is a slower
-     independent fallback. GDELT/rss2json/codetabs/corsproxy.io
-     returned 429/521/401 and Bing RSS returns HTML, so they are
-     not used. One silent retry round after a short pause. */
-  var PLACE_ROUTES = ["https://corsproxy.link/?url=",
-    "https://corsproxy.net/?url=", "https://corsproxy.site/?url=",
-    "https://api.allorigins.win/raw?url="];
+  /* Independent CORS routes raced in parallel — first route that
+     returns real headlines wins, the rest are aborted. The first
+     four start at once; the rest join after 1.5s (or immediately
+     if the first four all fail) so a slow connection is not
+     flooded with nine copies of a 200KB+ feed at the same time,
+     which starved district feeds on phones. Routes that fail
+     from a server (codetabs, corsproxy.io, cors.lol, rss2json,
+     allorigins-get) are still raced: they can work from a
+     visitor's browser even when a datacenter IP is refused.
+     Responses may be raw RSS XML or a JSON wrapper
+     (allorigins {contents}, rss2json {items}) — parseFeedAny
+     handles both. One silent retry round after a short pause. */
+  var PLACE_ROUTES = [
+    function(t){ return "https://corsproxy.link/?url=" + encodeURIComponent(t); },
+    function(t){ return "https://corsproxy.net/?url=" + encodeURIComponent(t); },
+    function(t){ return "https://corsproxy.site/?url=" + encodeURIComponent(t); },
+    function(t){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(t); },
+    function(t){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(t); },
+    function(t){ return "https://corsproxy.io/?url=" + encodeURIComponent(t); },
+    function(t){ return "https://api.cors.lol/?url=" + encodeURIComponent(t); },
+    function(t){ return "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(t); },
+    function(t){ return "https://api.allorigins.win/get?url=" + encodeURIComponent(t); }
+  ];
   function fetchFeedOnce(target){
     return new Promise(function(resolve, reject){
-      var controllers = [], pending = PLACE_ROUTES.length, done = false;
-      PLACE_ROUTES.forEach(function(route){
-        fetchText(route + encodeURIComponent(target), 7000, controllers)
+      var controllers = [], done = false, started = 0, failed = 0;
+      var staggerTimer = null;
+      function finish(items){
+        if (done) return;
+        done = true;
+        if (staggerTimer) clearTimeout(staggerTimer);
+        controllers.forEach(function(c){ try { c.abort(); } catch(e){} });
+        resolve(items);
+      }
+      function maybeReject(){
+        if (!done && started === PLACE_ROUTES.length &&
+            failed === PLACE_ROUTES.length)
+          reject(new Error("all routes failed"));
+      }
+      function startRoute(i){
+        if (done || i >= PLACE_ROUTES.length) return;
+        started++;
+        fetchText(PLACE_ROUTES[i](target), 12000, controllers)
           .then(function(text){
             if (done) return;
-            if (text.indexOf("<item") === -1) throw new Error("no items");
-            done = true;
-            controllers.forEach(function(c){ try { c.abort(); } catch(e){} });
-            resolve(text);
+            var items = parseFeedAny(text);
+            if (!items.length) throw new Error("no items");
+            finish(items);
           })
           .catch(function(){
             if (done) return;
-            if (--pending === 0) reject(new Error("all routes failed"));
+            failed++;
+            /* First wave all failed fast: bring the rest in now. */
+            if (failed === 4 && started === 4) startRest();
+            maybeReject();
           });
-      });
+      }
+      function startRest(){
+        if (staggerTimer){ clearTimeout(staggerTimer); staggerTimer = null; }
+        for (var i = 4; i < PLACE_ROUTES.length; i++) startRoute(i);
+      }
+      for (var i = 0; i < 4; i++) startRoute(i);
+      staggerTimer = setTimeout(startRest, 1500);
     });
   }
   function fetchFeed(target){
@@ -3956,6 +3993,10 @@ var ARTICLES = [
       };
       var title = pick("title"), link = pick("link");
       var source = pick("source") || pick("News:Source");
+      if (!source && node.getElementsByTagNameNS){
+        var ns = node.getElementsByTagNameNS("*", "Source")[0];
+        if (ns) source = (ns.textContent || "").trim();
+      }
       var ts = Date.parse(pick("pubDate"));
       if (source && title.slice(-(source.length + 3)) === " - " + source)
         title = title.slice(0, -(source.length + 3)).trim();
@@ -3968,6 +4009,35 @@ var ARTICLES = [
     }
     return out;
   }
+  /* A route may answer with raw RSS XML, an allorigins JSON
+     wrapper ({contents:"<rss…>"}) or rss2json JSON ({items:[…]}).
+     All three become the same headline list. */
+  function parseFeedAny(text){
+    if (!text) return [];
+    var t = String(text).trim();
+    if (t.charAt(0) === "{"){
+      var j = null;
+      try { j = JSON.parse(t); } catch(e){ return []; }
+      if (!j) return [];
+      if (typeof j.contents === "string") return parseFeedAny(j.contents);
+      if (typeof j.data === "string") return parseFeedAny(j.data);
+      if (j.items && j.items.length){
+        var feedTitle = (j.feed && j.feed.title) || "";
+        return j.items.map(function(it){
+          var ts = Date.parse(it.pubDate || it.published || "");
+          return {title:String(it.title || "").trim(),
+            source:String(it.author || it.source || feedTitle || "").trim(),
+            url:String(it.link || it.url || "").trim(),
+            ts:isNaN(ts) ? 0 : ts};
+        }).filter(function(it){
+          return it.title && /^https?:\/\//.test(it.url);
+        });
+      }
+      return [];
+    }
+    var lt = t.indexOf("<");
+    return parseFeed(lt > 0 ? t.slice(lt) : t);
+  }
   /* Hindi + English query variants with recency operators.
      The quoted Hindi district query is what actually surfaces
      today's small district items (verified for Sikar,
@@ -3978,27 +4048,39 @@ var ARTICLES = [
     var enHl = p.code === "US" ? "en-US" : (p.code === "IN" ? "en-IN" : "en");
     var en = function(q){ return {q:q, hl:enHl, gl:p.code, ceid:p.code + ":en"}; };
     var hi = function(q){ return {q:q, hl:"hi", gl:"IN", ceid:"IN:hi"}; };
+    var g = function(v){ return googleFeedUrl(v); };
+    var bing = function(q, hindi){
+      return "https://www.bing.com/news/search?q=" + encodeURIComponent(q) +
+        "&format=RSS&setlang=" + (hindi ? "hi" : enHl) + "&cc=" + p.code;
+    };
     if (p.country === "India"){
       if (p.level === "district") return [
-        hi('"' + p.hi + '" when:2d'),
-        hi(p.hi + " " + p.parentHi + " when:2d"),
-        en(p.en + " " + p.parentEn + " when:2d"),
-        hi(p.hi + " when:7d"),
-        en(p.en + " " + p.parentEn + " when:7d")];
+        g(hi('"' + p.hi + '" when:2d')),
+        g(hi(p.hi + " " + p.parentHi + " when:2d")),
+        g(en(p.en + " " + p.parentEn + " when:2d")),
+        bing(p.hi, true),
+        bing(p.en + " " + p.parentEn, false),
+        g(hi(p.hi + " when:7d")),
+        g(en(p.en + " " + p.parentEn + " when:7d"))];
       if (p.level === "state") return [
-        hi('"' + p.hi + '" when:2d'),
-        en(p.en + " India when:2d"),
-        hi(p.hi + " when:7d"),
-        en(p.en + " India when:7d")];
+        g(hi('"' + p.hi + '" when:2d')),
+        g(en(p.en + " India when:2d")),
+        bing(p.hi, true),
+        bing(p.en + " India", false),
+        g(hi(p.hi + " when:7d")),
+        g(en(p.en + " India when:7d"))];
       return [
-        hi('"' + p.hi + '" when:2d'),
-        en(p.en + " when:2d"),
-        hi(p.hi + " when:7d"),
-        en(p.en + " when:7d")];
+        g(hi('"' + p.hi + '" when:2d')),
+        g(en(p.en + " when:2d")),
+        bing(p.hi, true),
+        g(hi(p.hi + " when:7d")),
+        g(en(p.en + " when:7d"))];
     }
-    var out = [en((p.level === "state" ? p.en + " " + p.parentEn : p.en) + " when:2d")];
-    if (p.hi && p.hi !== p.en) out.push(hi('"' + p.hi + '" when:2d'));
-    out.push(en((p.level === "state" ? p.en + " " + p.parentEn : p.en) + " when:7d"));
+    var base = p.level === "state" ? p.en + " " + p.parentEn : p.en;
+    var out = [g(en(base + " when:2d"))];
+    if (p.hi && p.hi !== p.en) out.push(g(hi('"' + p.hi + '" when:2d')));
+    out.push(bing(base, false));
+    out.push(g(en(base + " when:7d")));
     return out;
   }
   function googleFeedUrl(v){
@@ -4040,25 +4122,32 @@ var ARTICLES = [
       if (gx !== gy) return gx - gy;
       return y.ts - x.ts;
     });
-    return out.slice(0, 80);
+    return out.slice(0, 60);
   }
-  /* Query variants in parallel, merged progressively: the first
-     good feed renders at once, later variants extend the list. */
+  /* The primary variant (for a district, the quoted Hindi query
+     that surfaces today's district items) is fetched ALONE first
+     and rendered the moment it lands — racing every variant at
+     once flooded the connection with a dozen 200KB+ feeds and
+     district headlines never arrived on phones. Later variants
+     then extend the list progressively. */
   function fetchHeadlinesFor(p, onProgress){
     var variants = placeQueries(p);
-    var lists = [], failures = 0;
-    function wave(list){
-      return Promise.all(list.map(function(v){
-        return fetchFeed(googleFeedUrl(v)).then(function(text){
-          lists.push(parseFeed(text));
-          if (onProgress) onProgress(mergeHeadlines(lists, p));
-        }, function(){ failures++; });
-      }));
+    var lists = [];
+    function one(target){
+      return fetchFeed(target).then(function(items){
+        lists.push(items);
+        if (onProgress) onProgress(mergeHeadlines(lists, p));
+      }, function(){});
     }
-    return wave(variants.slice(0, 3)).then(function(){
+    function wave(list){
+      return Promise.all(list.map(one));
+    }
+    return one(variants[0]).then(function(){
+      return wave(variants.slice(1, 4));
+    }).then(function(){
       var merged = mergeHeadlines(lists, p);
-      if (merged.length >= 30 || variants.length <= 3) return merged;
-      return wave(variants.slice(3)).then(function(){
+      if (merged.length >= 30 || variants.length <= 4) return merged;
+      return wave(variants.slice(4)).then(function(){
         return mergeHeadlines(lists, p);
       });
     }).then(function(merged){
@@ -4094,42 +4183,50 @@ var ARTICLES = [
       return {title:r[0], source:r[1], url:r[2], ts:r[3]};
     });
   }
+  function dedupeAgainst(items, against){
+    var seen = {};
+    (against || []).forEach(function(it){
+      seen[it.url] = 1;
+      seen[it.title.toLowerCase().slice(0, 80)] = 1;
+    });
+    return (items || []).filter(function(it){
+      return !seen[it.url] && !seen[it.title.toLowerCase().slice(0, 80)];
+    });
+  }
   function loadPlaceHeadlines(p, seq){
     placeShown = 20;
     var cached = placeCacheRead(p);
-    var items = cached ? cached.items
-      : (p.level === "district" ? [] : bakedItems(
-          p.level === "state" ? p.state : p.country));
-    /* District with no live/cached news yet: the state's baked
-       headlines, clearly labelled as state news below. */
-    var parentItems = (p.level === "district" && !items.length)
-      ? bakedItems(p.state) : [];
+    var baked = p.level === "district" ? []
+      : bakedItems(p.level === "state" ? p.state : p.country);
+    var items = cached ? cached.items : baked;
+    /* District: the state's baked headlines always sit BELOW the
+       district's own headlines, labelled "More from <state>" —
+       live district results merge above them, never replace them
+       and are never replaced by them. */
+    var parentBaked = p.level === "district" ? bakedItems(p.state) : [];
     placeState = {
-      status:(items.length || parentItems.length) ? "ok" : "loading",
-      items:items, parentItems:parentItems,
-      parentPlace:parentItems.length
+      status:(items.length || parentBaked.length) ? "ok" : "loading",
+      items:items,
+      parentItems:dedupeAgainst(parentBaked, items),
+      parentPlace:parentBaked.length
         ? {country:p.country, state:p.state, district:""} : null,
       fetchedAt:cached ? (cached.fetchedAt || cached.ts)
-        : ((items.length || parentItems.length) ? BAKED_NEWS.ts : 0)
+        : ((items.length || parentBaked.length) ? BAKED_NEWS.ts : 0)
     };
     renderPlaceResults();
-    fetchHeadlinesFor(p, function(merged){
+    function applyLive(merged){
       if (seq !== placeReqSeq || !merged.length) return;
-      placeState.items = merged;
+      /* Live first; baked headlines for this same place follow
+         after, deduped, so nothing on screen ever vanishes. */
+      placeState.items = merged.concat(
+        dedupeAgainst(baked, merged)).slice(0, 60);
+      placeState.parentItems = dedupeAgainst(parentBaked, placeState.items);
       placeState.status = "ok";
       placeState.fetchedAt = Date.now();
-      if (merged.length >= 6){ placeState.parentItems = []; placeState.parentPlace = null; }
       renderPlaceResults();
       placeCacheWrite(p, merged, placeState.fetchedAt);
-    }).then(function(merged){
-      if (seq !== placeReqSeq) return;
-      placeState.items = merged;
-      placeState.status = "ok";
-      placeState.fetchedAt = Date.now();
-      if (merged.length >= 6){ placeState.parentItems = []; placeState.parentPlace = null; }
-      renderPlaceResults();
-      placeCacheWrite(p, merged, placeState.fetchedAt);
-    }, function(){
+    }
+    fetchHeadlinesFor(p, applyLive).then(applyLive, function(){
       if (seq !== placeReqSeq) return;
       /* Silent failure: baked/cached headlines stay on screen.
          Only a place with neither shows one quiet line. */
@@ -4181,7 +4278,10 @@ var ARTICLES = [
       html += '<p class="place-msg" role="status">' +
         esc(s.placeLoading.replace("{place}", name)) + "</p>";
     } else if (placeState.status === "error"){
-      html += '<p class="place-msg">' + esc(s.placeFailWeb) + "</p>";
+      var quiet = (p.level === "country" && statesFor(p.country).length)
+        ? s.placeChooseState : s.placeFailWeb;
+      html += '<p class="place-msg">' +
+        esc(quiet.replace("{place}", name)) + "</p>";
     } else if (!placeState.items.length && !placeState.parentItems.length){
       html += '<p class="place-msg">' +
         esc(s.placeNoneWeb.replace("{place}", name)) + "</p>";
@@ -4201,7 +4301,7 @@ var ARTICLES = [
     box.hidden = false;
     var more = $("placeMore");
     if (more) more.addEventListener("click", function(){
-      placeShown += 20;
+      placeShown = Math.min(60, placeShown + 20);
       renderPlaceResults();
     });
   }
@@ -4348,8 +4448,7 @@ var ARTICLES = [
     for (i = 0; i < COUNTRIES.length; i++){
       if (COUNTRIES[i][0].toLowerCase() === lower || COUNTRIES[i][1] === name){
         selCountry = COUNTRIES[i][0]; selState = ""; selDistrict = "";
-        if (!statesFor(selCountry).length) openSelection({push:false, scroll:true});
-        else { clearPlaceResultsOnly(); renderPlaceLabels(); }
+        openSelection({push:false, scroll:true});
         return;
       }
     }
@@ -4397,22 +4496,19 @@ var ARTICLES = [
     } catch(e){}
     $("placeCountry").addEventListener("change", function(){
       selCountry = this.value || "India"; selState = ""; selDistrict = "";
-      if (!statesFor(selCountry).length){
-        openSelection({push:true});
-      } else if (selCountry === "India") {
+      if (selCountry === "India") {
         saveSelection();
         showDefaultCountryNews();
       } else {
-        saveSelection();
-        clearPlaceResultsOnly();
-        renderPlaceLabels();
+        /* Country headlines right away; state choice refines. */
+        openSelection({push:true});
       }
     });
     $("placeState").addEventListener("change", function(){
       selState = this.value; selDistrict = "";
       if (!selState){
         if (selCountry === "India") showDefaultCountryNews();
-        else { clearPlaceResultsOnly(); renderPlaceLabels(); }
+        else openSelection({push:true});
         return;
       }
       openSelection({push:true});
@@ -4434,7 +4530,7 @@ var ARTICLES = [
         selState = saved.state || "";
         selDistrict = saved.district || "";
         if (!$("homeView").hidden && !currentId && !currentPage && !currentCatPage &&
-            (selState || !statesFor(selCountry).length)){
+            (selState || selCountry !== "India")){
           openSelection({push:false, save:false});
         } else if (!$("homeView").hidden && !currentId && !currentPage &&
             !currentCatPage && selCountry === "India"){
@@ -4454,7 +4550,6 @@ var ARTICLES = [
     document.documentElement.lang = lang;
     $("langHi").classList.toggle("on", lang === "hi");
     $("langEn").classList.toggle("on", lang === "en");
-    $("subscribeBtn").textContent = s.subscribe;
     $("searchInput").placeholder = s.searchPh;
     $("heroTitle").innerHTML = s.heroTitle;
     $("heroSub").textContent = s.heroSub;
@@ -4692,7 +4787,6 @@ var ARTICLES = [
   function renderAuthArea(){
     var s = STR[lang];
     var u = currentUser();
-    $("subscribeBtn").style.display = u ? "none" : "";
     var area = $("authArea");
     if (u){
       area.innerHTML =
@@ -5875,10 +5969,6 @@ var ARTICLES = [
   $("loadMoreBtn").addEventListener("click", function(){
     visibleCount += PAGE_SIZE;
     renderGrid();
-  });
-  $("subscribeBtn").addEventListener("click", function(){
-    if (currentUser()){ scrollToLatest(); goHome(); }
-    else openSubscribe();
   });
   $("subscribeForm").addEventListener("submit", function(ev){
     submitSubscribe(ev, {name:"subscribeName", email:"subscribeEmail", error:"subscribeError"});
